@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Što kuhati?" />
-  <title>Što kuhati danas? — Pametni planer obroka</title>
+  <title>Što kuhati danas? / Was kochen wir heute?</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -116,7 +116,8 @@
       background-color: rgba(101, 125, 77, 0.22) !important;
       color: #cedac2 !important;
     }
-    html.dark .text-olive-700 {
+    html.dark .text-olive-700,
+    html.dark .text-olive-800 {
       color: #a3be8c !important;
     }
     html.dark .bg-emerald-50 {
@@ -124,10 +125,12 @@
       color: #6ee7b7 !important;
       border-color: rgba(16, 185, 129, 0.35) !important;
     }
-    html.dark .bg-amber-50\/80 {
+    html.dark .bg-amber-50\/80,
+    html.dark .bg-amber-50 {
       background-color: rgba(245, 158, 11, 0.14) !important;
       border-color: rgba(245, 158, 11, 0.3) !important;
     }
+    html.dark .text-amber-800,
     html.dark .text-amber-900,
     html.dark .text-amber-950,
     html.dark .text-amber-900\/90 {
@@ -180,31 +183,42 @@
           🍳
         </div>
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900 leading-tight">
+          <h1 id="app-title" class="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900 leading-tight">
             Što kuhati danas?
           </h1>
-          <p class="text-xs text-stone-500 hidden sm:block">
+          <p id="app-subtitle" class="text-xs text-stone-500 hidden sm:block">
             Klikni namirnice iz frižidera i pronađi idealan recept (100% bez svinjetine)
           </p>
         </div>
       </div>
 
       <!-- Akcijski gumbi -->
-      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- GUMB ZA PROMJENU JEZIKA (HR / DE) -->
+        <button
+          id="btn-lang-toggle"
+          type="button"
+          title="Promijeni jezik / Sprache wechseln (HR / DE)"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 hover:bg-stone-200/90 text-stone-800 border border-stone-200/90 shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>🌐</span>
+          <span id="lang-pill-hr" class="px-1.5 py-0.5 rounded-lg bg-olive-600 text-white transition-all">🇭🇷 HR</span>
+          <span class="text-stone-400 font-normal">|</span>
+          <span id="lang-pill-de" class="px-1.5 py-0.5 rounded-lg text-stone-600 transition-all">🇩🇪 DE</span>
+        </button>
+
         <button
           id="btn-install-pwa"
           type="button"
-          title="Instaliraj kao aplikaciju na mobitel"
           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-olive-50 hover:bg-olive-100 text-olive-800 border border-olive-200 transition-all flex items-center gap-1.5 cursor-pointer"
         >
           <span>📲</span>
-          <span class="hidden sm:inline">Instaliraj</span>
+          <span id="lbl-install" class="hidden sm:inline">Instaliraj</span>
         </button>
 
         <button
           id="btn-dark-mode"
           type="button"
-          title="Promijeni temu (Svijetlo / Tamno)"
           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-200/80 transition-all cursor-pointer"
         >
           <span id="dark-mode-icon">🌙</span>
@@ -216,7 +230,7 @@
           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-200/80 transition-all flex items-center gap-1.5 cursor-pointer"
         >
           <span>🛒</span>
-          <span class="hidden md:inline">Kupovina</span>
+          <span id="lbl-shopping" class="hidden md:inline">Kupovina</span>
           <span id="shopping-badge" class="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-olive-600 text-white">0</span>
         </button>
 
@@ -226,7 +240,7 @@
           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-200/80 transition-all flex items-center gap-1.5 cursor-pointer"
         >
           <span>📅</span>
-          <span class="hidden md:inline">Tjedni plan</span>
+          <span id="lbl-planner" class="hidden md:inline">Tjedni plan</span>
         </button>
 
         <button
@@ -235,7 +249,7 @@
           class="hidden px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 hover:bg-sky-700 text-white shadow-xs transition-all items-center gap-1.5 cursor-pointer"
         >
           <span>🌐</span>
-          <span class="hidden sm:inline">Baza</span>
+          <span id="lbl-cloud" class="hidden sm:inline">Baza</span>
         </button>
 
         <button
@@ -253,7 +267,7 @@
           class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-terracotta-500 hover:bg-terracotta-600 text-white shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
         >
           <span>🎲</span>
-          <span>Iznenadi me!</span>
+          <span id="lbl-surprise">Iznenadi me!</span>
         </button>
 
         <button
@@ -262,7 +276,7 @@
           class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-olive-600 hover:bg-olive-700 text-white shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
         >
           <span>+</span>
-          <span>Dodaj recept</span>
+          <span id="lbl-add-recipe">Dodaj recept</span>
         </button>
       </div>
     </div>
@@ -278,10 +292,12 @@
           <div>
             <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
               <span>🧊</span>
-              <span>Što imaš u frižideru?</span>
+              <span id="lbl-fridge-title">Što imaš u frižideru?</span>
             </h2>
             <p class="text-xs text-stone-500 mt-0.5">
-              Odabrano: <span id="selected-count" class="font-bold text-olive-700">0</span> namirnica
+              <span id="lbl-selected-prefix">Odabrano:</span>
+              <span id="selected-count" class="font-bold text-olive-700">0</span>
+              <span id="lbl-selected-suffix">namirnica</span>
             </p>
           </div>
 
@@ -310,7 +326,6 @@
           <button
             id="btn-clear-search"
             type="button"
-            title="Obriši pretragu"
             class="hidden absolute inset-y-0 right-0 flex items-center pr-3 text-stone-400 hover:text-stone-600 cursor-pointer"
           >
             ✕
@@ -330,7 +345,7 @@
         <div class="bg-white rounded-3xl border border-stone-200/80 shadow-xs p-4 sm:p-5 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-base sm:text-lg font-bold text-stone-900">
+              <h2 id="lbl-suggestions-title" class="text-base sm:text-lg font-bold text-stone-900">
                 Prijedlozi za kuhanje
               </h2>
               <p id="results-subtitle" class="text-xs text-stone-500">
@@ -362,6 +377,7 @@
             <button
               type="button"
               data-section-filter="all"
+              id="pill-sec-all"
               class="section-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-olive-600 text-white shadow-2xs transition-all cursor-pointer"
             >
               Sve sekcije
@@ -369,6 +385,7 @@
             <button
               type="button"
               data-section-filter="veg"
+              id="pill-sec-veg"
               class="section-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200/80 text-stone-700 transition-all cursor-pointer"
             >
               🥗 Vegetarijanska
@@ -376,6 +393,7 @@
             <button
               type="button"
               data-section-filter="meat_fish"
+              id="pill-sec-meat"
               class="section-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200/80 text-stone-700 transition-all cursor-pointer"
             >
               🍗 Meso i riba
@@ -383,6 +401,7 @@
             <button
               type="button"
               data-section-filter="sweet"
+              id="pill-sec-sweet"
               class="section-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200/80 text-stone-700 transition-all cursor-pointer"
             >
               🥞 Slatko
@@ -390,9 +409,10 @@
             <button
               type="button"
               data-section-filter="favorites"
+              id="pill-sec-fav"
               class="section-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200/80 text-stone-700 transition-all cursor-pointer"
             >
-              ❤️ Favoriti (<span id="fav-count-pill">0</span>)
+              ❤️ <span id="lbl-fav-pill">Favoriti</span> (<span id="fav-count-pill">0</span>)
             </button>
           </div>
 
@@ -408,13 +428,12 @@
               <input
                 id="recipe-search"
                 type="text"
-                placeholder="Pretraži 500 recepata po nazivu ili sastojku (npr. pašticada, lazanje, rižoto)..."
+                placeholder="Pretraži 500 recepata po nazivu ili sastojku..."
                 class="w-full pl-10 pr-9 py-2 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-olive-600/30 focus:border-olive-600 transition-all"
               />
               <button
                 id="btn-clear-recipe-search"
                 type="button"
-                title="Obriši pretragu recepata"
                 class="hidden absolute inset-y-0 right-0 flex items-center pr-3 text-stone-400 hover:text-stone-600 cursor-pointer"
               >
                 ✕
@@ -424,7 +443,7 @@
             <!-- Tri padajuća izbornika -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
-                <label for="filter-meal-type" class="block text-[11px] font-semibold text-stone-500 mb-1">
+                <label id="lbl-filter-meal" for="filter-meal-type" class="block text-[11px] font-semibold text-stone-500 mb-1">
                   Vrsta obroka
                 </label>
                 <select
@@ -440,7 +459,7 @@
               </div>
 
               <div>
-                <label for="filter-prep-style" class="block text-[11px] font-semibold text-stone-500 mb-1">
+                <label id="lbl-filter-prep" for="filter-prep-style" class="block text-[11px] font-semibold text-stone-500 mb-1">
                   Način pripreme
                 </label>
                 <select
@@ -456,7 +475,7 @@
               </div>
 
               <div>
-                <label for="filter-diet" class="block text-[11px] font-semibold text-stone-500 mb-1">
+                <label id="lbl-filter-diet" for="filter-diet" class="block text-[11px] font-semibold text-stone-500 mb-1">
                   Izbor namirnica
                 </label>
                 <select
@@ -472,7 +491,7 @@
 
             <!-- Traka za resetiranje aktivnih filtara -->
             <div id="dropdown-reset-bar" class="hidden items-center justify-between pt-1">
-              <span class="text-xs text-olive-700 font-medium">Aktivni su dodatni filtri pretrage</span>
+              <span id="lbl-active-filters" class="text-xs text-olive-700 font-medium">Aktivni su dodatni filtri pretrage</span>
               <button
                 id="btn-reset-dropdowns"
                 type="button"
@@ -487,8 +506,8 @@
         <!-- Prazno stanje ako nema rezultata -->
         <div id="empty-state" class="hidden bg-white rounded-3xl border border-stone-200/80 p-8 text-center space-y-3">
           <div class="text-4xl">🍽️</div>
-          <h3 class="text-base sm:text-lg font-bold text-stone-900">Nema recepata za ovaj odabir</h3>
-          <p class="text-xs sm:text-sm text-stone-500 max-w-md mx-auto">
+          <h3 id="lbl-empty-title" class="text-base sm:text-lg font-bold text-stone-900">Nema recepata za ovaj odabir</h3>
+          <p id="lbl-empty-desc" class="text-xs sm:text-sm text-stone-500 max-w-md mx-auto">
             Pokušaj označiti još neku namirnicu, prebaciti na prikaz „Svi recepti“ ili poništiti aktivne filtre.
           </p>
           <button
@@ -524,6 +543,9 @@
               <span id="modal-time" class="text-xs font-medium text-stone-500">
                 ⏱️ 25 min
               </span>
+              <span id="modal-kcal" class="text-xs font-medium text-stone-500">
+                🔥 420 kcal
+              </span>
             </div>
             <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold text-stone-900 leading-snug">
               Naziv recepta
@@ -545,7 +567,7 @@
           <div class="flex items-center gap-2">
             <span class="text-lg">⏱️</span>
             <div>
-              <span class="block text-[10px] font-bold uppercase tracking-wider text-stone-400">Kuhinjski tajmer</span>
+              <span id="lbl-timer-title" class="block text-[10px] font-bold uppercase tracking-wider text-stone-400">Kuhinjski tajmer</span>
               <span id="modal-timer-display" class="text-sm font-extrabold font-mono text-stone-900">25:00</span>
             </div>
           </div>
@@ -553,7 +575,6 @@
             <button
               id="btn-timer-minus"
               type="button"
-              title="Smanji za 1 minutu"
               class="w-7 h-7 rounded-lg bg-white border border-stone-200 text-xs font-bold text-stone-700 hover:bg-stone-100 cursor-pointer"
             >
               -1
@@ -561,7 +582,6 @@
             <button
               id="btn-timer-plus"
               type="button"
-              title="Dodaj 1 minutu"
               class="w-7 h-7 rounded-lg bg-white border border-stone-200 text-xs font-bold text-stone-700 hover:bg-stone-100 cursor-pointer"
             >
               +1
@@ -576,7 +596,6 @@
             <button
               id="btn-timer-reset"
               type="button"
-              title="Resetiraj tajmer"
               class="px-2 py-1.5 rounded-lg bg-stone-200/80 hover:bg-stone-300/80 text-stone-700 text-xs font-semibold cursor-pointer"
             >
               ↺
@@ -591,22 +610,14 @@
             class="px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-semibold text-stone-700 hover:border-rose-300 transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             <span id="modal-fav-icon">🤍</span>
-            <span>Favorit</span>
+            <span id="lbl-modal-fav">Favorit</span>
           </button>
 
           <select
             id="modal-plan-day"
-            aria-label="Dodaj u tjedni planer"
             class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-stone-200 text-xs font-semibold text-stone-700 cursor-pointer"
           >
-            <option value="">📅 Dodaj u plan...</option>
-            <option value="Ponedjeljak">Ponedjeljak</option>
-            <option value="Utorak">Utorak</option>
-            <option value="Srijeda">Srijeda</option>
-            <option value="Četvrtak">Četvrtak</option>
-            <option value="Petak">Petak</option>
-            <option value="Subota">Subota</option>
-            <option value="Nedjelja">Nedjelja</option>
+            <!-- Dinamički popunjeno -->
           </select>
         </div>
       </div>
@@ -614,7 +625,7 @@
       <!-- Popis sastojaka -->
       <div class="bg-stone-50 rounded-2xl p-4 border border-stone-200/70 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500">
+          <h4 id="lbl-modal-ings-title" class="text-xs font-bold uppercase tracking-wider text-stone-500">
             Potrebni sastojci
           </h4>
           <button
@@ -634,7 +645,7 @@
       <!-- Koraci pripreme -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-stone-500">
+          <h4 id="lbl-modal-steps-title" class="text-xs font-bold uppercase tracking-wider text-stone-500">
             Detaljan postupak pripreme
           </h4>
           <span id="modal-steps-count" class="text-[11px] font-semibold text-olive-700 bg-olive-50 px-2.5 py-0.5 rounded-full border border-olive-200/70">
@@ -650,7 +661,7 @@
       <div id="modal-tip-box" class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3.5 flex items-start gap-2.5 text-xs sm:text-sm text-amber-950">
         <span class="text-lg leading-none mt-0.5">💡</span>
         <div>
-          <span class="font-bold block text-amber-900 mb-0.5">Savjet za još bolji okus</span>
+          <span id="lbl-chef-tip-title" class="font-bold block text-amber-900 mb-0.5">Savjet za još bolji okus</span>
           <p id="modal-tip-text" class="text-amber-900/90 leading-relaxed"></p>
         </div>
       </div>
@@ -682,8 +693,8 @@
         <div class="flex items-center gap-2.5">
           <span class="w-10 h-10 rounded-2xl bg-stone-100 flex items-center justify-center text-xl">🔐</span>
           <div>
-            <h3 class="text-base font-extrabold text-stone-900">Admin provjera</h3>
-            <p class="text-xs text-stone-500">Zaštita dodavanja i brisanja recepata</p>
+            <h3 id="lbl-auth-title" class="text-base font-extrabold text-stone-900">Admin provjera</h3>
+            <p id="lbl-auth-desc" class="text-xs text-stone-500">Zaštita dodavanja i brisanja recepata</p>
           </div>
         </div>
         <button
@@ -697,7 +708,7 @@
 
       <form id="auth-form" class="space-y-3">
         <div>
-          <label for="auth-username" class="block text-xs font-semibold text-stone-700 mb-1">
+          <label id="lbl-auth-user" for="auth-username" class="block text-xs font-semibold text-stone-700 mb-1">
             Korisničko ime
           </label>
           <input
@@ -710,7 +721,7 @@
         </div>
 
         <div>
-          <label for="auth-pin" class="block text-xs font-semibold text-stone-700 mb-1">
+          <label id="lbl-auth-pin" for="auth-pin" class="block text-xs font-semibold text-stone-700 mb-1">
             PIN kod
           </label>
           <input
@@ -728,6 +739,7 @@
         </p>
 
         <button
+          id="btn-auth-submit"
           type="submit"
           class="w-full py-2.5 rounded-xl bg-olive-600 hover:bg-olive-700 text-white text-sm font-semibold transition-all cursor-pointer"
         >
@@ -742,8 +754,8 @@
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-lg font-extrabold text-stone-900">Dodaj novi recept</h3>
-          <p class="text-xs text-stone-500">Spremi svoje omiljeno jelo (bez svinjetine)</p>
+          <h3 id="lbl-add-modal-title" class="text-lg font-extrabold text-stone-900">Dodaj novi recept</h3>
+          <p id="lbl-add-modal-desc" class="text-xs text-stone-500">Spremi svoje omiljeno jelo (bez svinjetine)</p>
         </div>
         <button
           id="btn-close-add-modal"
@@ -756,7 +768,7 @@
 
       <form id="add-recipe-form" class="space-y-3.5">
         <div>
-          <label for="new-title" class="block text-xs font-semibold text-stone-700 mb-1">Naziv jela *</label>
+          <label id="lbl-new-title" for="new-title" class="block text-xs font-semibold text-stone-700 mb-1">Naziv jela *</label>
           <input
             id="new-title"
             type="text"
@@ -768,7 +780,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="new-section" class="block text-xs font-semibold text-stone-700 mb-1">Sekcija *</label>
+            <label id="lbl-new-section" for="new-section" class="block text-xs font-semibold text-stone-700 mb-1">Sekcija *</label>
             <select
               id="new-section"
               class="w-full px-3 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-olive-600/30 focus:border-olive-600"
@@ -780,7 +792,7 @@
           </div>
 
           <div>
-            <label for="new-meal-type" class="block text-xs font-semibold text-stone-700 mb-1">Vrsta obroka *</label>
+            <label id="lbl-new-meal" for="new-meal-type" class="block text-xs font-semibold text-stone-700 mb-1">Vrsta obroka *</label>
             <select
               id="new-meal-type"
               class="w-full px-3 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-olive-600/30 focus:border-olive-600"
@@ -795,7 +807,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="new-prep-style" class="block text-xs font-semibold text-stone-700 mb-1">Način pripreme *</label>
+            <label id="lbl-new-prep" for="new-prep-style" class="block text-xs font-semibold text-stone-700 mb-1">Način pripreme *</label>
             <select
               id="new-prep-style"
               class="w-full px-3 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-olive-600/30 focus:border-olive-600"
@@ -808,7 +820,7 @@
           </div>
 
           <div>
-            <label for="new-time" class="block text-xs font-semibold text-stone-700 mb-1">Vrijeme pripreme *</label>
+            <label id="lbl-new-time" for="new-time" class="block text-xs font-semibold text-stone-700 mb-1">Vrijeme pripreme *</label>
             <input
               id="new-time"
               type="text"
@@ -820,7 +832,7 @@
         </div>
 
         <div>
-          <label for="new-ingredients" class="block text-xs font-semibold text-stone-700 mb-1">
+          <label id="lbl-new-ings" for="new-ingredients" class="block text-xs font-semibold text-stone-700 mb-1">
             Sastojci (odvoji zarezom) *
           </label>
           <input
@@ -833,7 +845,7 @@
         </div>
 
         <div>
-          <label for="new-steps" class="block text-xs font-semibold text-stone-700 mb-1">
+          <label id="lbl-new-steps" for="new-steps" class="block text-xs font-semibold text-stone-700 mb-1">
             Koraci pripreme (svaki korak u novi red) *
           </label>
           <textarea
@@ -854,6 +866,7 @@
             Odustani
           </button>
           <button
+            id="btn-save-new-recipe"
             type="submit"
             class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-olive-600 hover:bg-olive-700 text-white cursor-pointer"
           >
@@ -871,9 +884,9 @@
         <div>
           <h3 class="text-lg font-extrabold text-stone-900 flex items-center gap-2">
             <span>🛒</span>
-            <span>Popis za kupovinu</span>
+            <span id="lbl-shop-modal-title">Popis za kupovinu</span>
           </h3>
-          <p class="text-xs text-stone-500">Označi kupljeno ili pošalji popis na WhatsApp</p>
+          <p id="lbl-shop-modal-desc" class="text-xs text-stone-500">Označi kupljeno ili pošalji popis na WhatsApp</p>
         </div>
         <button
           id="btn-close-shopping"
@@ -939,9 +952,9 @@
         <div>
           <h3 class="text-lg font-extrabold text-stone-900 flex items-center gap-2">
             <span>📅</span>
-            <span>Tjedni planer kuhanja</span>
+            <span id="lbl-plan-modal-title">Tjedni planer kuhanja</span>
           </h3>
-          <p class="text-xs text-stone-500">Isplaniraj obroke za cijeli tjedan unaprijed</p>
+          <p id="lbl-plan-modal-desc" class="text-xs text-stone-500">Isplaniraj obroke za cijeli tjedan unaprijed</p>
         </div>
         <button
           id="btn-close-planner"
@@ -992,9 +1005,9 @@
         <div>
           <h3 class="text-base font-extrabold text-stone-900 flex items-center gap-2">
             <span>🌐</span>
-            <span>Online baza recepata (Firebase)</span>
+            <span id="lbl-cloud-title">Online baza recepata (Firebase)</span>
           </h3>
-          <p class="text-xs text-stone-500">Da svi posjetitelji vide recepte koje doda Nagato</p>
+          <p id="lbl-cloud-desc" class="text-xs text-stone-500">Da svi posjetitelji vide recepte koje doda Nagato</p>
         </div>
         <button
           id="btn-close-cloud"
@@ -1005,7 +1018,7 @@
         </button>
       </div>
 
-      <div class="bg-stone-50 rounded-2xl p-3.5 border border-stone-200/70 text-xs text-stone-600 space-y-1.5">
+      <div id="lbl-cloud-guide" class="bg-stone-50 rounded-2xl p-3.5 border border-stone-200/70 text-xs text-stone-600 space-y-1.5">
         <p class="font-bold text-stone-800">Kako povezati u 3 koraka (besplatno):</p>
         <p>1. Otvori <strong>console.firebase.google.com</strong> i kreiraj novi projekt.</p>
         <p>2. U izborniku odaberi <strong>Realtime Database → Create Database</strong> (Test mode).</p>
@@ -1033,6 +1046,7 @@
             Odspoji
           </button>
           <button
+            id="btn-cloud-save"
             type="submit"
             class="px-4 py-2 rounded-xl text-xs font-semibold bg-olive-600 hover:bg-olive-700 text-white cursor-pointer"
           >
@@ -1069,12 +1083,12 @@
         <div class="flex items-center gap-3">
           <img
             id="pwa-preview-icon"
-            alt="Ikona aplikacije"
+            alt="App Icon"
             class="w-12 h-12 rounded-2xl shadow-sm border border-olive-200 shrink-0"
           />
           <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-stone-900">Instaliraj aplikaciju</h3>
-            <p class="text-xs text-stone-500">Radi preko cijelog zaslona i bez interneta</p>
+            <h3 id="lbl-pwa-title" class="text-base sm:text-lg font-extrabold text-stone-900">Instaliraj aplikaciju</h3>
+            <p id="lbl-pwa-desc" class="text-xs text-stone-500">Radi preko cijelog zaslona i bez interneta</p>
           </div>
         </div>
         <button
@@ -1094,31 +1108,13 @@
           class="w-full py-3 rounded-2xl bg-olive-600 hover:bg-olive-700 text-white text-sm font-bold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>📲</span>
-          <span>Instaliraj jednim klikom</span>
+          <span id="lbl-pwa-native-btn">Instaliraj jednim klikom</span>
         </button>
       </div>
 
       <!-- Upute za Android i iPhone -->
-      <div class="space-y-2.5 text-xs text-stone-700">
-        <div class="bg-stone-50 rounded-2xl p-3.5 border border-stone-200/70 space-y-1">
-          <p class="font-bold text-stone-900 flex items-center gap-1.5">
-            <span>🤖</span>
-            <span>Android (Chrome preglednik)</span>
-          </p>
-          <p>1. Otvori objavljenu web stranicu u <strong>Google Chromeu</strong>.</p>
-          <p>2. Dodirni <strong>tri točkice (⋮)</strong> u gornjem desnom kutu.</p>
-          <p>3. Odaberi <strong>„Instaliraj aplikaciju“</strong> ili <strong>„Dodaj na početni zaslon“</strong>.</p>
-        </div>
-
-        <div class="bg-stone-50 rounded-2xl p-3.5 border border-stone-200/70 space-y-1">
-          <p class="font-bold text-stone-900 flex items-center gap-1.5">
-            <span>🍎</span>
-            <span>iPhone / iPad (Safari preglednik)</span>
-          </p>
-          <p>1. Otvori objavljenu web stranicu u <strong>Safariju</strong>.</p>
-          <p>2. Dodirni ikonu za dijeljenje <strong>(kvadrat sa strelicom prema gore)</strong> na dnu ekrana.</p>
-          <p>3. Pomakni prema dolje i odaberi <strong>„Dodaj na početni zaslon“ (Add to Home Screen)</strong>.</p>
-        </div>
+      <div id="lbl-pwa-guides" class="space-y-2.5 text-xs text-stone-700">
+        <!-- Dinamički popunjeno na HR ili DE -->
       </div>
 
       <div class="flex items-center justify-between pt-2 border-t border-stone-100">
@@ -1145,7 +1141,7 @@
 
   <script>
     // =========================================================================
-    // 0. SIGURNOSNE POSTAVKE I KLJUČEVI POHRANE
+    // 0. SIGURNOSNE POSTAVKE, JEZIK (HR / DE) I KLJUČEVI POHRANE
     // =========================================================================
     const ADMIN_CONFIG = {
       username: 'Nagato',
@@ -1153,6 +1149,7 @@
       firebaseUrl: ''
     };
 
+    const STORAGE_KEY_LANG = 'sto_kuhati_lang_v1';
     const STORAGE_KEY_RECIPES = 'sto_kuhati_custom_recipes_v1';
     const STORAGE_KEY_AUTH = 'sto_kuhati_admin_unlocked_v1';
     const STORAGE_KEY_SHOPPING = 'sto_kuhati_shopping_v1';
@@ -1161,223 +1158,599 @@
     const STORAGE_KEY_DARK = 'sto_kuhati_dark_mode_v1';
     const STORAGE_KEY_CLOUD_URL = 'sto_kuhati_firebase_url_v1';
 
+    let currentLang = 'hr';
+    try {
+      const savedLang = localStorage.getItem(STORAGE_KEY_LANG);
+      if (savedLang === 'de' || savedLang === 'hr') currentLang = savedLang;
+    } catch (e) {}
+
     // =========================================================================
-    // 1. KATEGORIJE I POPIS NAMIRNICA (100% BEZ SVINJETINE)
+    // 1. KOMPLETAN RJEČNIK SUČELJA (HRVATSKI I NJEMAČKI — 100% PRIJEVOD)
+    // =========================================================================
+    const UI_TEXT = {
+      hr: {
+        appTitle: 'Što kuhati danas?',
+        appSubtitle: 'Klikni namirnice iz frižidera i pronađi idealan recept (100% bez svinjetine)',
+        install: 'Instaliraj',
+        shopping: 'Kupovina',
+        planner: 'Tjedni plan',
+        cloud: 'Baza',
+        adminLocked: 'Admin',
+        adminUnlocked: 'Nagato • Otključano',
+        surprise: 'Iznenadi me!',
+        addRecipe: 'Dodaj recept',
+        fridgeTitle: 'Što imaš u frižideru?',
+        selectedPrefix: 'Odabrano:',
+        selectedSuffix: 'namirnica',
+        clearAll: 'Očisti sve',
+        ingSearchPlaceholder: 'Pretraži namirnice (npr. piletina, jaja, sir)...',
+        noIngFound: (q) => `Nema namirnice pod pojmom „${q}“.`,
+        suggestionsTitle: 'Prijedlozi za kuhanje',
+        resultsCount: (shown, total) => `Prikazano ${shown} od ukupno ${total} recepata`,
+        modeAll: 'Svi recepti',
+        modeMatch: 'Mogu kuhati (0–1 fali)',
+        secAll: 'Sve sekcije',
+        secVeg: '🥗 Vegetarijanska',
+        secMeat: '🍗 Meso i riba',
+        secSweet: '🥞 Slatko',
+        secFav: 'Favoriti',
+        recipeSearchPlaceholder: 'Pretraži 500 recepata po nazivu ili sastojku...',
+        lblMealType: 'Vrsta obroka',
+        optMealAll: 'Svi obroci',
+        optMealBreakfast: '🌅 Doručak',
+        optMealLunch: '🍽️ Ručak',
+        optMealSnack: '🥪 Užina / Večera',
+        optMealSweet: '🍰 Slatko / Desert',
+        lblPrepStyle: 'Način pripreme',
+        optPrepAll: 'Sve pripreme',
+        optPrepFast: '⚡ Brzo i jednostavno',
+        optPrepSpoon: '🍲 Na žlicu (variva/juhe)',
+        optPrepPasta: '🍝 Tjestenina i rižoto',
+        optPrepOven: '🔥 Iz pećnice',
+        lblDiet: 'Izbor namirnica',
+        optDietAll: 'Sa i bez mesa',
+        optDietNoMeat: '🥗 Bez mesa (vegetarijansko/slatko)',
+        optDietWithMeat: '🍗 Sa mesom ili ribom',
+        activeFilters: 'Aktivni su dodatni filtri pretrage',
+        resetFilters: 'Poništi sve filtre ✕',
+        emptyTitle: 'Nema recepata za ovaj odabir',
+        emptyDesc: 'Pokušaj označiti još neku namirnicu, prebaciti na prikaz „Svi recepti“ ili poništiti aktivne filtre.',
+        emptyResetBtn: 'Prikaži sve recepte',
+        secHeadings: {
+          veg: { title: '🥗 Vegetarijanska jela', desc: 'Bez mesa i ribe — lagano, hranjivo i puno okusa' },
+          meat_fish: { title: '🍗 Jela s mesom i ribom', desc: 'Piletina, puretina, junetina, teletina, janjetina i morski specijaliteti (bez svinjetine)' },
+          sweet: { title: '🥞 Slatka jela i deserti', desc: 'Domaći kolači, palačinke, pite i slatki doručci' }
+        },
+        recipesBadge: (n) => `${n} recepata`,
+        showMoreBtn: (n) => `Prikaži preostalih ${n} recepata u ovoj sekciji ↓`,
+        badgeAllIngs: '✓ Imaš sve sastojke',
+        badgeMissingOne: (ing) => `Fali 1: ${ing}`,
+        badgeHaveCount: (have, total) => `Imaš ${have}/${total}`,
+        customRecipeTag: 'Tvoj recept',
+        viewStepsLink: 'Pogledaj detaljni postupak (5 koraka)',
+        mealLabels: { dorucak: 'Doručak', rucak: 'Ručak', uzina: 'Užina', slatko: 'Slatko' },
+        timerTitle: 'Kuhinjski tajmer',
+        timerStart: 'Start',
+        timerPause: 'Pauza',
+        timerStop: 'Zaustavi',
+        modalFav: 'Favorit',
+        planSelectPlaceholder: '📅 Dodaj u plan...',
+        modalIngsTitle: 'Potrebni sastojci',
+        addMissingBtn: (n) => `Dodaj fali (${n}) u kupovinu`,
+        addAllShopBtn: 'Dodaj sve u kupovinu',
+        modalStepsTitle: 'Detaljan postupak pripreme',
+        stepsCount: (n) => `${n} koraka`,
+        chefTipTitle: 'Savjet za još bolji okus',
+        deleteRecipeBtn: '🗑️ Obriši recept',
+        closeBtn: 'Zatvori',
+        authTitle: 'Admin provjera',
+        authDesc: 'Zaštita dodavanja i brisanja recepata',
+        authUserLbl: 'Korisničko ime',
+        authUserPh: 'Unesi korisničko ime',
+        authPinLbl: 'PIN kod',
+        authPinPh: 'Unesi PIN',
+        authError: 'Pogrešno korisničko ime ili PIN kod.',
+        authSubmit: 'Otključaj uređivanje',
+        addModalTitle: 'Dodaj novi recept',
+        addModalDesc: 'Spremi svoje omiljeno jelo (bez svinjetine)',
+        newTitleLbl: 'Naziv jela *',
+        newTitlePh: 'npr. Pileći rižoto s tikvicama',
+        newSecLbl: 'Sekcija *',
+        newSecVeg: '🥗 Vegetarijansko jelo',
+        newSecMeat: '🍗 Jelo s mesom ili ribom',
+        newSecSweet: '🥞 Slatko jelo / Desert',
+        newMealLbl: 'Vrsta obroka *',
+        newPrepLbl: 'Način pripreme *',
+        newTimeLbl: 'Vrijeme pripreme *',
+        newIngsLbl: 'Sastojci (odvoji zarezom) *',
+        newIngsPh: 'npr. piletina, riža, tikvice, luk, parmezan',
+        newStepsLbl: 'Koraci pripreme (svaki korak u novi red) *',
+        newStepsPh: 'Na ulju pirjaj sitno sjeckani luk i piletinu.\nDodaj tikvice i rižu pa podlijevaj toplom vodom 18 minuta.',
+        cancelBtn: 'Odustani',
+        saveRecipeBtn: 'Spremi recept',
+        shopTitle: 'Popis za kupovinu',
+        shopDesc: 'Označi kupljeno ili pošalji popis na WhatsApp',
+        shopInputPh: 'Dodaj namirnicu (npr. kruh, maslac)...',
+        shopEmpty: 'Popis za kupovinu je prazan. Dodaj sastojke iz recepta ili upiši iznad.',
+        clearBoughtBtn: 'Očisti kupljeno',
+        copyBtn: '📋 Kopiraj',
+        whatsappShareHeader: '🛒 Popis za kupovinu:\n',
+        planTitle: 'Tjedni planer kuhanja',
+        planDesc: 'Isplaniraj obroke za cijeli tjedan unaprijed',
+        days: ['Ponedjeljak', 'Utorak', 'Srijeda', 'Četvrtak', 'Petak', 'Subota', 'Nedjelja'],
+        noDishChosen: 'Nije odabrano jelo',
+        removeBtn: 'Ukloni',
+        planAutofillBtn: '🎲 Popuni prazne dane',
+        planClearBtn: 'Očisti tjedan',
+        planToShopBtn: '🛒 Sastojci u kupovinu',
+        cloudTitle: 'Online baza recepata (Firebase)',
+        cloudDesc: 'Da svi posjetitelji vide recepte koje doda Nagato',
+        cloudGuideHtml: `
+          <p class="font-bold text-stone-800">Kako povezati u 3 koraka (besplatno):</p>
+          <p>1. Otvori <strong>console.firebase.google.com</strong> i kreiraj novi projekt.</p>
+          <p>2. U izborniku odaberi <strong>Realtime Database → Create Database</strong> (Test mode).</p>
+          <p>3. Kopiraj dobiveni link (npr. <em>https://...firebaseio.com</em>) i zalijepi ispod:</p>
+        `,
+        cloudDisconnectBtn: 'Odspoji',
+        cloudSaveBtn: 'Spremi i sinkroniziraj',
+        pwaTitle: 'Instaliraj aplikaciju',
+        pwaDesc: 'Radi preko cijelog zaslona i bez interneta',
+        pwaNativeBtn: 'Instaliraj jednim klikom',
+        pwaGuidesHtml: `
+          <div class="bg-stone-50 rounded-2xl p-3.5 border border-stone-200/70 space-y-1">
+            <p class="font-bold text-stone-900 flex items-center gap-1.5"><span>🤖</span><span>Android (Chrome preglednik)</span></p>
+            <p>1. Otvori objavljenu web stranicu u <strong>Google Chromeu</strong>.</p>
+            <p>2. Dodirni <strong>tri točkice (⋮)</strong> u gornjem desnom kutu.</p>
+            <p>3. Odaberi <strong>„Instaliraj aplikaciju“</strong> ili <strong>„Dodaj na početni zaslon“</strong>.</p>
+          </div>
+          <div class="bg-stone-50 rounded-2xl p-3.5 border border-stone-200/70 space-y-1">
+            <p class="font-bold text-stone-900 flex items-center gap-1.5"><span>🍎</span><span>iPhone / iPad (Safari preglednik)</span></p>
+            <p>1. Otvori objavljenu web stranicu u <strong>Safariju</strong>.</p>
+            <p>2. Dodirni ikonu za dijeljenje <strong>(kvadrat sa strelicom prema gore)</strong> na dnu ekrana.</p>
+            <p>3. Pomakni prema dolje i odaberi <strong>„Dodaj na početni zaslon“ (Add to Home Screen)</strong>.</p>
+          </div>
+        `,
+        pwaOnlineStatus: '🟢 Online • Spremno za instalaciju',
+        pwaOfflineStatus: '🟠 Offline • Svih 500 recepata radi i bez interneta',
+        pwaOkBtn: 'Razumijem',
+        toasts: {
+          langSwitched: 'Jezik prebačen na hrvatski 🇭🇷',
+          selectIngFirst: 'Prvo označi barem jednu namirnicu s lijeve strane!',
+          adminLocked: 'Admin način je zaključan.',
+          adminWelcome: (u) => `Dobrodošao, ${u}! Uređivanje je otključano.`,
+          recipeDeleted: 'Recept je uspješno obrisan.',
+          noPorkAllowed: 'Aplikacija je 100% bez svinjetine — zamijeni taj sastojak.',
+          recipeAdded: (t) => `Recept „${t}“ je dodan!`,
+          favAdded: 'Spremljeno u favorite!',
+          favRemoved: 'Uklonjeno iz favorita.',
+          noUnbought: 'Nema nekupljenih stavki na popisu.',
+          copiedList: 'Popis kopiran u međuspremnik!',
+          addOneShop: 'Dodaj barem jednu namirnicu na popis.',
+          addedToShop: (n) => n > 0 ? `Dodano ${n} sastojaka na popis za kupovinu!` : 'Svi ti sastojci su već na popisu.',
+          addedToPlan: (d) => `Dodano u plan za: ${d}`,
+          planAutofilled: 'Prazni dani su popunjeni prijedlozima za ručak!',
+          planCleared: 'Tjedni plan je očišćen.',
+          noPlanShop: 'Nema dodatnih sastojaka za kupovinu iz plana.',
+          planAddedShop: (n) => `Dodano ${n} sastojaka iz tjednog plana u kupovinu!`,
+          timerDone: (t) => `Vrijeme je isteklo! (${t || 'Jelo je gotovo'})`,
+          cloudConnected: 'Online baza povezana i sinkronizirana!',
+          cloudDisconnected: 'Online baza je odspojena.',
+          pwaInstalled: 'Aplikacija je uspješno instalirana na početni zaslon!',
+          offlineMode: 'Nema interneta — aplikacija nastavlja raditi offline!',
+          onlineMode: 'Ponovno ste povezani s internetom.'
+        }
+      },
+      de: {
+        appTitle: 'Was kochen wir heute?',
+        appSubtitle: 'Wähle Zutaten aus deinem Kühlschrank und finde das perfekte Rezept (100% ohne Schweinefleisch)',
+        install: 'Installieren',
+        shopping: 'Einkaufsliste',
+        planner: 'Wochenplan',
+        cloud: 'Datenbank',
+        adminLocked: 'Admin',
+        adminUnlocked: 'Nagato • Entsperrt',
+        surprise: 'Überrasch mich!',
+        addRecipe: 'Rezept hinzufügen',
+        fridgeTitle: 'Was hast du im Kühlschrank?',
+        selectedPrefix: 'Ausgewählt:',
+        selectedSuffix: 'Zutaten',
+        clearAll: 'Alle löschen',
+        ingSearchPlaceholder: 'Zutaten suchen (z. B. Hähnchen, Eier, Käse)...',
+        noIngFound: (q) => `Keine Zutat unter „${q}“ gefunden.`,
+        suggestionsTitle: 'Kochvorschläge',
+        resultsCount: (shown, total) => `${shown} von insgesamt ${total} Rezepten angezeigt`,
+        modeAll: 'Alle Rezepte',
+        modeMatch: 'Sofort kochbar (0–1 fehlt)',
+        secAll: 'Alle Kategorien',
+        secVeg: '🥗 Vegetarisch',
+        secMeat: '🍗 Fleisch & Fisch',
+        secSweet: '🥞 Süßspeisen',
+        secFav: 'Favoriten',
+        recipeSearchPlaceholder: '500 Rezepte nach Name oder Zutat durchsuchen...',
+        lblMealType: 'Mahlzeit',
+        optMealAll: 'Alle Mahlzeiten',
+        optMealBreakfast: '🌅 Frühstück',
+        optMealLunch: '🍽️ Mittagessen',
+        optMealSnack: '🥪 Snack / Abendessen',
+        optMealSweet: '🍰 Süßes / Dessert',
+        lblPrepStyle: 'Zubereitungsart',
+        optPrepAll: 'Alle Zubereitungen',
+        optPrepFast: '⚡ Schnell & einfach',
+        optPrepSpoon: '🍲 Eintöpfe & Suppen',
+        optPrepPasta: '🍝 Pasta & Risotto',
+        optPrepOven: '🔥 Aus dem Ofen',
+        lblDiet: 'Ernährungsweise',
+        optDietAll: 'Mit & ohne Fleisch',
+        optDietNoMeat: '🥗 Ohne Fleisch (vegetarisch/süß)',
+        optDietWithMeat: '🍗 Mit Fleisch oder Fisch',
+        activeFilters: 'Zusätzliche Suchfilter sind aktiv',
+        resetFilters: 'Alle Filter zurücksetzen ✕',
+        emptyTitle: 'Keine Rezepte für diese Auswahl',
+        emptyDesc: 'Wähle eine weitere Zutat aus, wechsle auf „Alle Rezepte“ oder setze die aktiven Filter zurück.',
+        emptyResetBtn: 'Alle Rezepte anzeigen',
+        secHeadings: {
+          veg: { title: '🥗 Vegetarische Gerichte', desc: 'Ohne Fleisch und Fisch — leicht, nahrhaft und voller Geschmack' },
+          meat_fish: { title: '🍗 Gerichte mit Fleisch & Fisch', desc: 'Hähnchen, Pute, Rind, Kalb, Lamm und Meeresspezialitäten (ohne Schweinefleisch)' },
+          sweet: { title: '🥞 Süßspeisen & Desserts', desc: 'Hausgemachte Kuchen, Pfannkuchen, Strudel und süßes Frühstück' }
+        },
+        recipesBadge: (n) => `${n} Rezepte`,
+        showMoreBtn: (n) => `Restliche ${n} Rezepte in dieser Kategorie anzeigen ↓`,
+        badgeAllIngs: '✓ Alle Zutaten vorhanden',
+        badgeMissingOne: (ing) => `Es fehlt 1: ${ing}`,
+        badgeHaveCount: (have, total) => `${have}/${total} vorhanden`,
+        customRecipeTag: 'Dein Rezept',
+        viewStepsLink: 'Ausführliche Zubereitung ansehen (5 Schritte)',
+        mealLabels: { dorucak: 'Frühstück', rucak: 'Mittagessen', uzina: 'Snack', slatko: 'Süßspeise' },
+        timerTitle: 'Küchentimer',
+        timerStart: 'Start',
+        timerPause: 'Pause',
+        timerStop: 'Stopp',
+        modalFav: 'Favorit',
+        planSelectPlaceholder: '📅 Zum Wochenplan...',
+        modalIngsTitle: 'Benötigte Zutaten',
+        addMissingBtn: (n) => `Fehlende (${n}) auf Einkaufsliste`,
+        addAllShopBtn: 'Alle auf Einkaufsliste',
+        modalStepsTitle: 'Ausführliche Zubereitung',
+        stepsCount: (n) => `${n} Schritte`,
+        chefTipTitle: 'Kochtipp für noch besseren Geschmack',
+        deleteRecipeBtn: '🗑️ Rezept löschen',
+        closeBtn: 'Schließen',
+        authTitle: 'Admin-Anmeldung',
+        authDesc: 'Schutz für das Hinzufügen und Löschen von Rezepten',
+        authUserLbl: 'Benutzername',
+        authUserPh: 'Benutzernamen eingeben',
+        authPinLbl: 'PIN-Code',
+        authPinPh: 'PIN eingeben',
+        authError: 'Falscher Benutzername oder PIN-Code.',
+        authSubmit: 'Bearbeitung entsperren',
+        addModalTitle: 'Neues Rezept hinzufügen',
+        addModalDesc: 'Speichere dein Lieblingsgericht (ohne Schweinefleisch)',
+        newTitleLbl: 'Gerichtname *',
+        newTitlePh: 'z. B. Hähnchen-Risotto mit Zucchini',
+        newSecLbl: 'Kategorie *',
+        newSecVeg: '🥗 Vegetarisches Gericht',
+        newSecMeat: '🍗 Gericht mit Fleisch oder Fisch',
+        newSecSweet: '🥞 Süßspeise / Dessert',
+        newMealLbl: 'Mahlzeit *',
+        newPrepLbl: 'Zubereitungsart *',
+        newTimeLbl: 'Zubereitungszeit *',
+        newIngsLbl: 'Zutaten (mit Komma trennen) *',
+        newIngsPh: 'z. B. Hähnchen, Reis, Zucchini, Zwiebeln, Parmesan',
+        newStepsLbl: 'Zubereitungsschritte (jeder Schritt in eine neue Zeile) *',
+        newStepsPh: 'Fein gehackte Zwiebeln und Hähnchen in Öl anbraten.\nZucchini und Reis dazugeben und 18 Minuten mit heißer Brühe köcheln lassen.',
+        cancelBtn: 'Abbrechen',
+        saveRecipeBtn: 'Rezept speichern',
+        shopTitle: 'Einkaufsliste',
+        shopDesc: 'Erledigtes abhaken oder Liste per WhatsApp senden',
+        shopInputPh: 'Zutat hinzufügen (z. B. Brot, Butter)...',
+        shopEmpty: 'Die Einkaufsliste ist leer. Füge Zutaten aus einem Rezept hinzu oder gib sie oben ein.',
+        clearBoughtBtn: 'Gekauftes löschen',
+        copyBtn: '📋 Kopieren',
+        whatsappShareHeader: '🛒 Einkaufsliste:\n',
+        planTitle: 'Wochenplan zum Kochen',
+        planDesc: 'Plane deine Mahlzeiten für die ganze Woche im Voraus',
+        days: ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'],
+        noDishChosen: 'Kein Gericht ausgewählt',
+        removeBtn: 'Entfernen',
+        planAutofillBtn: '🎲 Freie Tage füllen',
+        planClearBtn: 'Woche leeren',
+        planToShopBtn: '🛒 Zutaten auf Einkaufsliste',
+        cloudTitle: 'Online-Rezeptdatenbank (Firebase)',
+        cloudDesc: 'Damit alle Besucher von Nagato hinzugefügte Rezepte sehen',
+        cloudGuideHtml: `
+          <p class="font-bold text-stone-800">So verbindest du sie in 3 Schritten (kostenlos):</p>
+          <p>1. Öffne <strong>console.firebase.google.com</strong> und erstelle ein neues Projekt.</p>
+          <p>2. Wähle im Menü <strong>Realtime Database → Create Database</strong> (Testmodus).</p>
+          <p>3. Kopiere den Link (z. B. <em>https://...firebaseio.com</em>) und füge ihn unten ein:</p>
+        `,
+        cloudDisconnectBtn: 'Trennen',
+        cloudSaveBtn: 'Speichern & synchronisieren',
+        pwaTitle: 'App installieren',
+        pwaDesc: 'Läuft im Vollbildmodus und komplett ohne Internet',
+        pwaNativeBtn: 'Mit einem Klick installieren',
+        pwaGuidesHtml: `
+          <div class="bg-stone-50 rounded-2xl p-3.5 border border-stone-200/70 space-y-1">
+            <p class="font-bold text-stone-900 flex items-center gap-1.5"><span>🤖</span><span>Android (Chrome-Browser)</span></p>
+            <p>1. Öffne die veröffentlichte Webseite in <strong>Google Chrome</strong>.</p>
+            <p>2. Tippe auf die <strong>drei Punkte (⋮)</strong> oben rechts.</p>
+            <p>3. Wähle <strong>„App installieren“</strong> oder <strong>„Zum Startbildschirm hinzufügen“</strong>.</p>
+          </div>
+          <div class="bg-stone-50 rounded-2xl p-3.5 border border-stone-200/70 space-y-1">
+            <p class="font-bold text-stone-900 flex items-center gap-1.5"><span>🍎</span><span>iPhone / iPad (Safari-Browser)</span></p>
+            <p>1. Öffne die veröffentlichte Webseite in <strong>Safari</strong>.</p>
+            <p>2. Tippe auf das Teilen-Symbol <strong>(Quadrat mit Pfeil nach oben)</strong> unten am Bildschirm.</p>
+            <p>3. Scrolle nach unten und wähle <strong>„Zum Home-Bildschirm“ (Add to Home Screen)</strong>.</p>
+          </div>
+        `,
+        pwaOnlineStatus: '🟢 Online • Bereit zur Installation',
+        pwaOfflineStatus: '🟠 Offline • Alle 500 Rezepte funktionieren ohne Internet',
+        pwaOkBtn: 'Verstanden',
+        toasts: {
+          langSwitched: 'Sprache auf Deutsch gewechselt 🇩🇪',
+          selectIngFirst: 'Bitte wähle zuerst mindestens eine Zutat auf der linken Seite aus!',
+          adminLocked: 'Admin-Modus wurde gesperrt.',
+          adminWelcome: (u) => `Willkommen, ${u}! Bearbeitung ist entsperrt.`,
+          recipeDeleted: 'Das Rezept wurde erfolgreich gelöscht.',
+          noPorkAllowed: 'Diese App ist 100% ohne Schweinefleisch — bitte ersetze diese Zutat.',
+          recipeAdded: (t) => `Rezept „${t}“ wurde hinzugefügt!`,
+          favAdded: 'Zu Favoriten hinzugefügt!',
+          favRemoved: 'Aus Favoriten entfernt.',
+          noUnbought: 'Keine offenen Artikel auf der Einkaufsliste.',
+          copiedList: 'Einkaufsliste in die Zwischenablage kopiert!',
+          addOneShop: 'Füge mindestens eine Zutat zur Liste hinzu.',
+          addedToShop: (n) => n > 0 ? `${n} Zutaten zur Einkaufsliste hinzugefügt!` : 'Diese Zutaten stehen bereits auf der Liste.',
+          addedToPlan: (d) => `Zum Wochenplan hinzugefügt: ${d}`,
+          planAutofilled: 'Freie Tage wurden mit Mittagessen-Vorschlägen gefüllt!',
+          planCleared: 'Der Wochenplan wurde geleert.',
+          noPlanShop: 'Keine zusätzlichen Zutaten aus dem Wochenplan nötig.',
+          planAddedShop: (n) => `${n} Zutaten aus dem Wochenplan auf die Einkaufsliste gesetzt!`,
+          timerDone: (t) => `Die Zeit ist abgelaufen! (${t || 'Das Essen ist fertig'})`,
+          cloudConnected: 'Online-Datenbank verbunden und synchronisiert!',
+          cloudDisconnected: 'Online-Datenbank wurde getrennt.',
+          pwaInstalled: 'Die App wurde erfolgreich auf dem Startbildschirm installiert!',
+          offlineMode: 'Keine Internetverbindung — die App läuft offline weiter!',
+          onlineMode: 'Sie sind wieder mit dem Internet verbunden.'
+        }
+      }
+    };
+
+    function t(key) {
+      return UI_TEXT[currentLang][key];
+    }
+
+    // =========================================================================
+    // 2. KATEGORIJE I DVOJEZIČNI POPIS NAMIRNICA (HR + DE, BEZ SVINJETINE)
     // =========================================================================
     const INGREDIENT_CATEGORIES = [
       {
-        title: 'Meso, riba i jaja',
+        title: { hr: 'Meso, riba i jaja', de: 'Fleisch, Fisch & Eier' },
         items: [
-          { id: 'piletina', name: 'Piletina', emoji: '🍗' },
-          { id: 'puretina', name: 'Puretina', emoji: '🦃' },
-          { id: 'mljeveno meso', name: 'Mljeveno meso (junetina)', emoji: '🥩' },
-          { id: 'junetina', name: 'Junetina (kockice/odresci)', emoji: '🥩' },
-          { id: 'teletina', name: 'Teletina', emoji: '🍖' },
-          { id: 'janjetina', name: 'Janjetina', emoji: '🍖' },
-          { id: 'tuna', name: 'Tuna (konzerva/odrezak)', emoji: '🐟' },
-          { id: 'oslić', name: 'Oslić / bijela riba', emoji: '🐠' },
-          { id: 'losos', name: 'Losos', emoji: '🍣' },
-          { id: 'lignje', name: 'Lignje / hobotnica', emoji: '🦑' },
-          { id: 'bakalar', name: 'Bakalar', emoji: '🐟' },
-          { id: 'kozice', name: 'Kozice / škampi', emoji: '🦐' },
-          { id: 'jaja', name: 'Jaja', emoji: '🥚' }
+          { id: 'piletina', name: { hr: 'Piletina', de: 'Hähnchen' }, emoji: '🍗' },
+          { id: 'puretina', name: { hr: 'Puretina', de: 'Pute' }, emoji: '🦃' },
+          { id: 'mljeveno meso', name: { hr: 'Mljeveno meso (junetina)', de: 'Rinderhackfleisch' }, emoji: '🥩' },
+          { id: 'junetina', name: { hr: 'Junetina (kockice/odresci)', de: 'Rindfleisch (Würfel/Steaks)' }, emoji: '🥩' },
+          { id: 'teletina', name: { hr: 'Teletina', de: 'Kalbfleisch' }, emoji: '🍖' },
+          { id: 'janjetina', name: { hr: 'Janjetina', de: 'Lammfleisch' }, emoji: '🍖' },
+          { id: 'tuna', name: { hr: 'Tuna (konzerva/odrezak)', de: 'Thunfisch' }, emoji: '🐟' },
+          { id: 'oslić', name: { hr: 'Oslić / bijela riba', de: 'Seehecht / Weißfisch' }, emoji: '🐠' },
+          { id: 'losos', name: { hr: 'Losos', de: 'Lachs' }, emoji: '🍣' },
+          { id: 'lignje', name: { hr: 'Lignje / hobotnica', de: 'Tintenfisch / Oktopus' }, emoji: '🦑' },
+          { id: 'bakalar', name: { hr: 'Bakalar', de: 'Kabeljau / Stockfisch' }, emoji: '🐟' },
+          { id: 'kozice', name: { hr: 'Kozice / škampi', de: 'Garnelen / Scampi' }, emoji: '🦐' },
+          { id: 'jaja', name: { hr: 'Jaja', de: 'Eier' }, emoji: '🥚' }
         ]
       },
       {
-        title: 'Povrće i mahunarke',
+        title: { hr: 'Povrće i mahunarke', de: 'Gemüse & Hülsenfrüchte' },
         items: [
-          { id: 'krumpir', name: 'Krumpir', emoji: '🥔' },
-          { id: 'luk', name: 'Luk', emoji: '🧅' },
-          { id: 'češnjak', name: 'Češnjak', emoji: '🧄' },
-          { id: 'rajčica', name: 'Rajčica / pelati', emoji: '🍅' },
-          { id: 'paprika', name: 'Paprika', emoji: '🫑' },
-          { id: 'tikvice', name: 'Tikvice', emoji: '🥒' },
-          { id: 'patlidžan', name: 'Patlidžan', emoji: '🍆' },
-          { id: 'mrkva', name: 'Mrkva', emoji: '🥕' },
-          { id: 'brokula', name: 'Brokula', emoji: '🥦' },
-          { id: 'cvjetača', name: 'Cvjetača', emoji: '🥬' },
-          { id: 'špinat', name: 'Špinat', emoji: '🌿' },
-          { id: 'blitva', name: 'Blitva', emoji: '🥬' },
-          { id: 'kupus', name: 'Kupus', emoji: '🥬' },
-          { id: 'kiseli kupus', name: 'Kiseli kupus', emoji: '🥬' },
-          { id: 'kelj', name: 'Kelj', emoji: '🥬' },
-          { id: 'mahune', name: 'Mahune', emoji: '🫛' },
-          { id: 'bundeva', name: 'Bundeva', emoji: '🎃' },
-          { id: 'poriluk', name: 'Poriluk', emoji: '🧅' },
-          { id: 'gljive', name: 'Šampinjoni / gljive', emoji: '🍄' },
-          { id: 'grah', name: 'Grah', emoji: '🫘' },
-          { id: 'leća', name: 'Leća', emoji: '🍲' },
-          { id: 'slanutak', name: 'Slanutak', emoji: '🧆' },
-          { id: 'grašak', name: 'Grašak', emoji: '🟢' },
-          { id: 'kukuruz', name: 'Kukuruz', emoji: '🌽' },
-          { id: 'masline', name: 'Masline', emoji: '🫒' },
-          { id: 'avokado', name: 'Avokado', emoji: '🥑' }
+          { id: 'krumpir', name: { hr: 'Krumpir', de: 'Kartoffeln' }, emoji: '🥔' },
+          { id: 'luk', name: { hr: 'Luk', de: 'Zwiebeln' }, emoji: '🧅' },
+          { id: 'češnjak', name: { hr: 'Češnjak', de: 'Knoblauch' }, emoji: '🧄' },
+          { id: 'rajčica', name: { hr: 'Rajčica / pelati', de: 'Tomaten / Passata' }, emoji: '🍅' },
+          { id: 'paprika', name: { hr: 'Paprika', de: 'Paprika' }, emoji: '🫑' },
+          { id: 'tikvice', name: { hr: 'Tikvice', de: 'Zucchini' }, emoji: '🥒' },
+          { id: 'patlidžan', name: { hr: 'Patlidžan', de: 'Aubergine' }, emoji: '🍆' },
+          { id: 'mrkva', name: { hr: 'Mrkva', de: 'Karotten' }, emoji: '🥕' },
+          { id: 'brokula', name: { hr: 'Brokula', de: 'Brokkoli' }, emoji: '🥦' },
+          { id: 'cvjetača', name: { hr: 'Cvjetača', de: 'Blumenkohl' }, emoji: '🥬' },
+          { id: 'špinat', name: { hr: 'Špinat', de: 'Spinat' }, emoji: '🌿' },
+          { id: 'blitva', name: { hr: 'Blitva', de: 'Mangold' }, emoji: '🥬' },
+          { id: 'kupus', name: { hr: 'Kupus', de: 'Weißkohl' }, emoji: '🥬' },
+          { id: 'kiseli kupus', name: { hr: 'Kiseli kupus', de: 'Sauerkraut' }, emoji: '🥬' },
+          { id: 'kelj', name: { hr: 'Kelj', de: 'Wirsing' }, emoji: '🥬' },
+          { id: 'mahune', name: { hr: 'Mahune', de: 'Grüne Bohnen' }, emoji: '🫛' },
+          { id: 'bundeva', name: { hr: 'Bundeva', de: 'Kürbis' }, emoji: '🎃' },
+          { id: 'poriluk', name: { hr: 'Poriluk', de: 'Lauch / Porree' }, emoji: '🧅' },
+          { id: 'gljive', name: { hr: 'Šampinjoni / gljive', de: 'Champignons / Pilze' }, emoji: '🍄' },
+          { id: 'grah', name: { hr: 'Grah', de: 'Bohnen' }, emoji: '🫘' },
+          { id: 'leća', name: { hr: 'Leća', de: 'Linsen' }, emoji: '🍲' },
+          { id: 'slanutak', name: { hr: 'Slanutak', de: 'Kichererbsen' }, emoji: '🧆' },
+          { id: 'grašak', name: { hr: 'Grašak', de: 'Erbsen' }, emoji: '🟢' },
+          { id: 'kukuruz', name: { hr: 'Kukuruz', de: 'Mais' }, emoji: '🌽' },
+          { id: 'masline', name: { hr: 'Masline', de: 'Oliven' }, emoji: '🫒' },
+          { id: 'avokado', name: { hr: 'Avokado', de: 'Avocado' }, emoji: '🥑' }
         ]
       },
       {
-        title: 'Prilozi, žitarice i tijesta',
+        title: { hr: 'Prilozi, žitarice i tijesta', de: 'Beilagen, Getreide & Teigwaren' },
         items: [
-          { id: 'tjestenina', name: 'Tjestenina', emoji: '🍝' },
-          { id: 'kore za lazanje', name: 'Kore za lazanje', emoji: '🍝' },
-          { id: 'njoki', name: 'Njoki', emoji: '🥟' },
-          { id: 'riža', name: 'Riža', emoji: '🍚' },
-          { id: 'bulgur', name: 'Bulgur / kvinoja', emoji: '🌾' },
-          { id: 'kus-kus', name: 'Kus-kus', emoji: '🌾' },
-          { id: 'palenta', name: 'Palenta (pura)', emoji: '🌽' },
-          { id: 'zobene pahuljice', name: 'Zobene pahuljice', emoji: '🥣' },
-          { id: 'griz', name: 'Pšenični griz', emoji: '🥣' },
-          { id: 'kruh', name: 'Kruh / tost', emoji: '🍞' },
-          { id: 'somun', name: 'Somun / lepinja', emoji: '🫓' },
-          { id: 'tortilje', name: 'Tortilje', emoji: '🌯' },
-          { id: 'kore za pitu', name: 'Kore za pitu / savijaču', emoji: '🥧' },
-          { id: 'lisnato tijesto', name: 'Lisnato tijesto', emoji: '🥐' },
-          { id: 'brašno', name: 'Brašno', emoji: '🌾' }
+          { id: 'tjestenina', name: { hr: 'Tjestenina', de: 'Nudeln / Pasta' }, emoji: '🍝' },
+          { id: 'kore za lazanje', name: { hr: 'Kore za lazanje', de: 'Lasagneblätter' }, emoji: '🍝' },
+          { id: 'njoki', name: { hr: 'Njoki', de: 'Gnocchi' }, emoji: '🥟' },
+          { id: 'riža', name: { hr: 'Riža', de: 'Reis' }, emoji: '🍚' },
+          { id: 'bulgur', name: { hr: 'Bulgur / kvinoja', de: 'Bulgur / Quinoa' }, emoji: '🌾' },
+          { id: 'kus-kus', name: { hr: 'Kus-kus', de: 'Couscous' }, emoji: '🌾' },
+          { id: 'palenta', name: { hr: 'Palenta (pura)', de: 'Polenta (Maisgrieß)' }, emoji: '🌽' },
+          { id: 'zobene pahuljice', name: { hr: 'Zobene pahuljice', de: 'Haferflocken' }, emoji: '🥣' },
+          { id: 'griz', name: { hr: 'Pšenični griz', de: 'Weizengrieß' }, emoji: '🥣' },
+          { id: 'kruh', name: { hr: 'Kruh / tost', de: 'Brot / Toast' }, emoji: '🍞' },
+          { id: 'somun', name: { hr: 'Somun / lepinja', de: 'Fladenbrot / Somun' }, emoji: '🫓' },
+          { id: 'tortilje', name: { hr: 'Tortilje', de: 'Tortillas' }, emoji: '🌯' },
+          { id: 'kore za pitu', name: { hr: 'Kore za pitu / savijaču', de: 'Strudelteig / Filoteig' }, emoji: '🥧' },
+          { id: 'lisnato tijesto', name: { hr: 'Lisnato tijesto', de: 'Blätterteig' }, emoji: '🥐' },
+          { id: 'brašno', name: { hr: 'Brašno', de: 'Mehl' }, emoji: '🌾' }
         ]
       },
       {
-        title: 'Mliječno i dodaci',
+        title: { hr: 'Mliječno i dodaci', de: 'Milchprodukte & Extras' },
         items: [
-          { id: 'sir', name: 'Tvrdi sir / gauda', emoji: '🧀' },
-          { id: 'parmezan', name: 'Parmezan', emoji: '🧀' },
-          { id: 'svježi sir', name: 'Svježi sir / skuta', emoji: '🥛' },
-          { id: 'mozzarella', name: 'Mozzarella', emoji: '⚪' },
-          { id: 'feta sir', name: 'Feta sir', emoji: '🧀' },
-          { id: 'kajmak', name: 'Kajmak', emoji: '🧈' },
-          { id: 'vrhnje za kuhanje', name: 'Vrhnje za kuhanje', emoji: '🥛' },
-          { id: 'kiselo vrhnje', name: 'Kiselo vrhnje', emoji: '🥣' },
-          { id: 'jogurt', name: 'Jogurt / grčki jogurt', emoji: '🥣' },
-          { id: 'mlijeko', name: 'Mlijeko', emoji: '🥛' },
-          { id: 'maslac', name: 'Maslac', emoji: '🧈' },
-          { id: 'limun', name: 'Limun', emoji: '🍋' }
+          { id: 'sir', name: { hr: 'Tvrdi sir / gauda', de: 'Hartkäse / Gouda' }, emoji: '🧀' },
+          { id: 'parmezan', name: { hr: 'Parmezan', de: 'Parmesan' }, emoji: '🧀' },
+          { id: 'svježi sir', name: { hr: 'Svježi sir / skuta', de: 'Frischkäse / Quark' }, emoji: '🥛' },
+          { id: 'mozzarella', name: { hr: 'Mozzarella', de: 'Mozzarella' }, emoji: '⚪' },
+          { id: 'feta sir', name: { hr: 'Feta sir', de: 'Feta-Käse' }, emoji: '🧀' },
+          { id: 'kajmak', name: { hr: 'Kajmak', de: 'Kajmak (Rahmaufstrich)' }, emoji: '🧈' },
+          { id: 'vrhnje za kuhanje', name: { hr: 'Vrhnje za kuhanje', de: 'Kochsahne' }, emoji: '🥛' },
+          { id: 'kiselo vrhnje', name: { hr: 'Kiselo vrhnje', de: 'Saure Sahne / Schmand' }, emoji: '🥣' },
+          { id: 'jogurt', name: { hr: 'Jogurt / grčki jogurt', de: 'Joghurt / Griechischer Joghurt' }, emoji: '🥣' },
+          { id: 'mlijeko', name: { hr: 'Mlijeko', de: 'Milch' }, emoji: '🥛' },
+          { id: 'maslac', name: { hr: 'Maslac', de: 'Butter' }, emoji: '🧈' },
+          { id: 'limun', name: { hr: 'Limun', de: 'Zitrone' }, emoji: '🍋' }
         ]
       },
       {
-        title: 'Voće i slatko',
+        title: { hr: 'Voće i slatko', de: 'Obst & Süßes' },
         items: [
-          { id: 'jabuke', name: 'Jabuke', emoji: '🍎' },
-          { id: 'banane', name: 'Banane', emoji: '🍌' },
-          { id: 'šumsko voće', name: 'Šumsko voće / jagode', emoji: '🍓' },
-          { id: 'čokolada', name: 'Čokolada / kakao', emoji: '🍫' },
-          { id: 'orasi', name: 'Orasi / lješnjaci', emoji: '🌰' },
-          { id: 'kokos', name: 'Kokosovo brašno', emoji: '🥥' },
-          { id: 'keksi', name: 'Keksi / piškote', emoji: '🍪' },
-          { id: 'med', name: 'Med', emoji: '🍯' },
-          { id: 'džem', name: 'Džem / marmelada', emoji: '🫙' }
+          { id: 'jabuke', name: { hr: 'Jabuke', de: 'Äpfel' }, emoji: '🍎' },
+          { id: 'banane', name: { hr: 'Banane', de: 'Bananen' }, emoji: '🍌' },
+          { id: 'šumsko voće', name: { hr: 'Šumsko voće / jagode', de: 'Waldbeeren / Erdbeeren' }, emoji: '🍓' },
+          { id: 'čokolada', name: { hr: 'Čokolada / kakao', de: 'Schokolade / Kakao' }, emoji: '🍫' },
+          { id: 'orasi', name: { hr: 'Orasi / lješnjaci', de: 'Walnüsse / Haselnüsse' }, emoji: '🌰' },
+          { id: 'kokos', name: { hr: 'Kokosovo brašno', de: 'Kokosraspeln' }, emoji: '🥥' },
+          { id: 'keksi', name: { hr: 'Keksi / piškote', de: 'Kekse / Löffelbiskuits' }, emoji: '🍪' },
+          { id: 'med', name: { hr: 'Med', de: 'Honig' }, emoji: '🍯' },
+          { id: 'džem', name: { hr: 'Džem / marmelada', de: 'Marmelade / Konfitüre' }, emoji: '🫙' }
         ]
       }
     ];
 
+    // Brzi rječnik za prijevod pojedinačnih namirnica iz HR ID-a u DE ili HR
+    const INGREDIENT_LABEL_MAP = {};
+    INGREDIENT_CATEGORIES.forEach(cat => {
+      cat.items.forEach(item => {
+        INGREDIENT_LABEL_MAP[item.id] = item.name;
+      });
+    });
+
+    function getIngredientDisplayName(ingId) {
+      const clean = ingId.trim().toLowerCase();
+      if (INGREDIENT_LABEL_MAP[clean]) {
+        return INGREDIENT_LABEL_MAP[clean][currentLang];
+      }
+      return ingId;
+    }
+
     // =========================================================================
-    // 2. BAZA OD 500 RECEPATA (100% BEZ SVINJETINE)
+    // 3. DVOJEZIČNA BAZA OD 500 RECEPATA (HR + DE, 100% BEZ SVINJETINE)
     // =========================================================================
     const BASE_CURATED_RECIPES = [
       // --- VEGETARIJANSKA JELA ---
-      { id: 'cur-1', title: 'Kremasti rižoto od šampinjona i parmezana', section: 'veg', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '30 min', emoji: '🍄', ingredients: ['riža', 'gljive', 'luk', 'češnjak', 'maslac', 'parmezan'] },
-      { id: 'cur-2', title: 'Šakšuka — jaja poširana u umaku od rajčice i paprike', section: 'veg', mealTypes: ['dorucak', 'uzina'], prepStyle: 'brzo', time: '20 min', emoji: '🍳', ingredients: ['jaja', 'rajčica', 'paprika', 'luk', 'češnjak', 'feta sir'] },
-      { id: 'cur-3', title: 'Zapečeni zagorski štrukli sa svježim sirom', section: 'veg', mealTypes: ['rucak', 'uzina'], prepStyle: 'pecnica', time: '45 min', emoji: '🧀', ingredients: ['kore za pitu', 'svježi sir', 'jaja', 'kiselo vrhnje', 'maslac'] },
-      { id: 'cur-4', title: 'Poljički soparnik s blitvom i češnjakom', section: 'veg', mealTypes: ['uzina', 'rucak'], prepStyle: 'pecnica', time: '45 min', emoji: '🥬', ingredients: ['blitva', 'brašno', 'luk', 'češnjak'] },
-      { id: 'cur-5', title: 'Domaće varivo od graha i korjenastog povrća', section: 'veg', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '40 min', emoji: '🫘', ingredients: ['grah', 'mrkva', 'luk', 'češnjak', 'krumpir'] },
-      { id: 'cur-6', title: 'Hrskavi popečci od tikvica, feta sira i jaja', section: 'veg', mealTypes: ['rucak', 'uzina'], prepStyle: 'brzo', time: '25 min', emoji: '🥒', ingredients: ['tikvice', 'jaja', 'feta sir', 'brašno', 'češnjak'] },
-      { id: 'cur-7', title: 'Krem juha od pečene bundeve s kiselim vrhnjem', section: 'veg', mealTypes: ['rucak', 'uzina'], prepStyle: 'na_zlicu', time: '35 min', emoji: '🎃', ingredients: ['bundeva', 'krumpir', 'luk', 'mrkva', 'kiselo vrhnje'] },
-      { id: 'cur-8', title: 'Tjestenina s umakom od rajčice, mozzarelle i bosiljka', section: 'veg', mealTypes: ['rucak', 'uzina'], prepStyle: 'tjestenina_rizoto', time: '20 min', emoji: '🍝', ingredients: ['tjestenina', 'rajčica', 'mozzarella', 'češnjak', 'parmezan'] },
-      { id: 'cur-9', title: 'Gusto varivo od crvene leće, rajčice i mrkve', section: 'veg', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '30 min', emoji: '🍲', ingredients: ['leća', 'mrkva', 'rajčica', 'luk', 'češnjak'] },
-      { id: 'cur-10', title: 'Zapečena cvjetača i brokula u umaku od sira', section: 'veg', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '35 min', emoji: '🥦', ingredients: ['cvjetača', 'brokula', 'vrhnje za kuhanje', 'sir', 'maslac'] },
-      { id: 'cur-11', title: 'Pita zeljanica sa špinatom i svježim sirom', section: 'veg', mealTypes: ['dorucak', 'uzina', 'rucak'], prepStyle: 'pecnica', time: '40 min', emoji: '🥧', ingredients: ['kore za pitu', 'špinat', 'svježi sir', 'jaja', 'jogurt'] },
-      { id: 'cur-12', title: 'Mediteranska salata sa slanutkom, fetom i maslinama', section: 'veg', mealTypes: ['uzina', 'rucak'], prepStyle: 'brzo', time: '15 min', emoji: '🥗', ingredients: ['slanutak', 'rajčica', 'feta sir', 'masline', 'limun'] },
-      { id: 'cur-13', title: 'Njoki u kremastom umaku od četiri vrste sira', section: 'veg', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '18 min', emoji: '🥟', ingredients: ['njoki', 'vrhnje za kuhanje', 'sir', 'parmezan', 'mozzarella'] },
-      { id: 'cur-14', title: 'Zapečeni patlidžani punjeni povrćem i mozzarellom', section: 'veg', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '45 min', emoji: '🍆', ingredients: ['patlidžan', 'rajčica', 'luk', 'češnjak', 'mozzarella'] },
-      { id: 'cur-15', title: 'Kremasta palenta s gljivama i parmezanom', section: 'veg', mealTypes: ['dorucak', 'uzina'], prepStyle: 'brzo', time: '20 min', emoji: '🌽', ingredients: ['palenta', 'gljive', 'maslac', 'parmezan', 'češnjak'] },
-      { id: 'cur-16', title: 'Varivo od mahuna, krumpira i mrkve na žlicu', section: 'veg', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '35 min', emoji: '🫛', ingredients: ['mahune', 'krumpir', 'mrkva', 'luk', 'rajčica'] },
-      { id: 'cur-17', title: 'Tortilje s grahom, kukuruzom, avokadom i sirom', section: 'veg', mealTypes: ['uzina', 'rucak'], prepStyle: 'brzo', time: '15 min', emoji: '🌯', ingredients: ['tortilje', 'grah', 'kukuruz', 'avokado', 'sir'] },
-      { id: 'cur-18', title: 'Omlet sa špinatom, šampinjonima i mladim sirom', section: 'veg', mealTypes: ['dorucak', 'uzina'], prepStyle: 'brzo', time: '12 min', emoji: '🍳', ingredients: ['jaja', 'špinat', 'gljive', 'svježi sir', 'maslac'] },
-      { id: 'cur-19', title: 'Varivo od kelja i krumpira s češnjakom', section: 'veg', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '35 min', emoji: '🥬', ingredients: ['kelj', 'krumpir', 'mrkva', 'luk', 'češnjak'] },
-      { id: 'cur-20', title: 'Krpice sa zeljem (karamelizirani kupus i tjestenina)', section: 'veg', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '30 min', emoji: '🍝', ingredients: ['tjestenina', 'kupus', 'luk'] },
-      { id: 'cur-21', title: 'Lazanje s tikvicama, špinatom i ricottom', section: 'veg', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '50 min', emoji: '🍝', ingredients: ['kore za lazanje', 'tikvice', 'špinat', 'svježi sir', 'mozzarella'] },
-      { id: 'cur-22', title: 'Kus-kus s pečenim povrćem i feta sirom', section: 'veg', mealTypes: ['rucak', 'uzina'], prepStyle: 'brzo', time: '20 min', emoji: '🌾', ingredients: ['kus-kus', 'tikvice', 'paprika', 'feta sir', 'limun'] },
-      { id: 'cur-23', title: 'Pita krumpiruša od tankih kora i začinjenog krumpira', section: 'veg', mealTypes: ['rucak', 'uzina'], prepStyle: 'pecnica', time: '45 min', emoji: '🥔', ingredients: ['kore za pitu', 'krumpir', 'luk'] },
-      { id: 'cur-24', title: 'Rižoto od bundeve i kadulje s maslacem', section: 'veg', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '30 min', emoji: '🎃', ingredients: ['riža', 'bundeva', 'luk', 'maslac', 'parmezan'] },
-      { id: 'cur-25', title: 'Tost sendvič s avokadom, poširanim jajetom i rajčicom', section: 'veg', mealTypes: ['dorucak', 'uzina'], prepStyle: 'brzo', time: '12 min', emoji: '🥑', ingredients: ['kruh', 'avokado', 'jaja', 'rajčica', 'limun'] },
+      { id: 'cur-1', title: { hr: 'Kremasti rižoto od šampinjona i parmezana', de: 'Cremiges Champignon-Risotto mit Parmesan' }, section: 'veg', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '30 min', kcal: 460, emoji: '🍄', ingredients: ['riža', 'gljive', 'luk', 'češnjak', 'maslac', 'parmezan'] },
+      { id: 'cur-2', title: { hr: 'Šakšuka — jaja poširana u umaku od rajčice i paprike', de: 'Shakshuka — Pochierte Eier in Tomaten-Paprika-Sauce' }, section: 'veg', mealTypes: ['dorucak', 'uzina'], prepStyle: 'brzo', time: '20 min', kcal: 340, emoji: '🍳', ingredients: ['jaja', 'rajčica', 'paprika', 'luk', 'češnjak', 'feta sir'] },
+      { id: 'cur-3', title: { hr: 'Zapečeni zagorski štrukli sa svježim sirom', de: 'Überbackene Zagorje-Štrukli mit Frischkäse' }, section: 'veg', mealTypes: ['rucak', 'uzina'], prepStyle: 'pecnica', time: '45 min', kcal: 510, emoji: '🧀', ingredients: ['kore za pitu', 'svježi sir', 'jaja', 'kiselo vrhnje', 'maslac'] },
+      { id: 'cur-4', title: { hr: 'Poljički soparnik s blitvom i češnjakom', de: 'Dalmatinischer Soparnik mit Mangold und Knoblauch' }, section: 'veg', mealTypes: ['uzina', 'rucak'], prepStyle: 'pecnica', time: '45 min', kcal: 380, emoji: '🥬', ingredients: ['blitva', 'brašno', 'luk', 'češnjak'] },
+      { id: 'cur-5', title: { hr: 'Domaće varivo od graha i korjenastog povrća', de: 'Hausgemachter Bohneneintopf mit Wurzelgemüse' }, section: 'veg', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '40 min', kcal: 410, emoji: '🫘', ingredients: ['grah', 'mrkva', 'luk', 'češnjak', 'krumpir'] },
+      { id: 'cur-6', title: { hr: 'Hrskavi popečci od tikvica, feta sira i jaja', de: 'Knusprige Zucchini-Puffer mit Feta-Käse und Ei' }, section: 'veg', mealTypes: ['rucak', 'uzina'], prepStyle: 'brzo', time: '25 min', kcal: 360, emoji: '🥒', ingredients: ['tikvice', 'jaja', 'feta sir', 'brašno', 'češnjak'] },
+      { id: 'cur-7', title: { hr: 'Krem juha od pečene bundeve s kiselim vrhnjem', de: 'Cremige Kürbissuppe mit saurer Sahne' }, section: 'veg', mealTypes: ['rucak', 'uzina'], prepStyle: 'na_zlicu', time: '35 min', kcal: 290, emoji: '🎃', ingredients: ['bundeva', 'krumpir', 'luk', 'mrkva', 'kiselo vrhnje'] },
+      { id: 'cur-8', title: { hr: 'Tjestenina s umakom od rajčice, mozzarelle i bosiljka', de: 'Pasta mit Tomatensauce, Mozzarella und Basilikum' }, section: 'veg', mealTypes: ['rucak', 'uzina'], prepStyle: 'tjestenina_rizoto', time: '20 min', kcal: 480, emoji: '🍝', ingredients: ['tjestenina', 'rajčica', 'mozzarella', 'češnjak', 'parmezan'] },
+      { id: 'cur-9', title: { hr: 'Gusto varivo od crvene leće, rajčice i mrkve', de: 'Herzhafter Eintopf aus roten Linsen, Tomaten und Karotten' }, section: 'veg', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '30 min', kcal: 390, emoji: '🍲', ingredients: ['leća', 'mrkva', 'rajčica', 'luk', 'češnjak'] },
+      { id: 'cur-10', title: { hr: 'Zapečena cvjetača i brokula u umaku od sira', de: 'Überbackener Blumenkohl und Brokkoli in Käsesauce' }, section: 'veg', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '35 min', kcal: 420, emoji: '🥦', ingredients: ['cvjetača', 'brokula', 'vrhnje za kuhanje', 'sir', 'maslac'] },
+      { id: 'cur-11', title: { hr: 'Pita zeljanica sa špinatom i svježim sirom', de: 'Knuspriger Spinat-Frischkäse-Strudel (Zeljanica)' }, section: 'veg', mealTypes: ['dorucak', 'uzina', 'rucak'], prepStyle: 'pecnica', time: '40 min', kcal: 450, emoji: '🥧', ingredients: ['kore za pitu', 'špinat', 'svježi sir', 'jaja', 'jogurt'] },
+      { id: 'cur-12', title: { hr: 'Mediteranska salata sa slanutkom, fetom i maslinama', de: 'Mediterraner Kichererbsensalat mit Feta und Oliven' }, section: 'veg', mealTypes: ['uzina', 'rucak'], prepStyle: 'brzo', time: '15 min', kcal: 350, emoji: '🥗', ingredients: ['slanutak', 'rajčica', 'feta sir', 'masline', 'limun'] },
+      { id: 'cur-13', title: { hr: 'Njoki u kremastom umaku od četiri vrste sira', de: 'Gnocchi in cremiger Vier-Käse-Sauce' }, section: 'veg', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '18 min', kcal: 540, emoji: '🥟', ingredients: ['njoki', 'vrhnje za kuhanje', 'sir', 'parmezan', 'mozzarella'] },
+      { id: 'cur-14', title: { hr: 'Zapečeni patlidžani punjeni povrćem i mozzarellom', de: 'Gefüllte Auberginen aus dem Ofen mit Gemüse und Mozzarella' }, section: 'veg', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '45 min', kcal: 370, emoji: '🍆', ingredients: ['patlidžan', 'rajčica', 'luk', 'češnjak', 'mozzarella'] },
+      { id: 'cur-15', title: { hr: 'Kremasta palenta s gljivama i parmezanom', de: 'Cremige Polenta mit gebratenen Pilzen und Parmesan' }, section: 'veg', mealTypes: ['dorucak', 'uzina'], prepStyle: 'brzo', time: '20 min', kcal: 390, emoji: '🌽', ingredients: ['palenta', 'gljive', 'maslac', 'parmezan', 'češnjak'] },
+      { id: 'cur-16', title: { hr: 'Varivo od mahuna, krumpira i mrkve na žlicu', de: 'Grüne-Bohnen-Eintopf mit Kartoffeln und Karotten' }, section: 'veg', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '35 min', kcal: 330, emoji: '🫛', ingredients: ['mahune', 'krumpir', 'mrkva', 'luk', 'rajčica'] },
+      { id: 'cur-17', title: { hr: 'Tortilje s grahom, kukuruzom, avokadom i sirom', de: 'Gemüse-Tortillas mit Bohnen, Mais, Avocado und Käse' }, section: 'veg', mealTypes: ['uzina', 'rucak'], prepStyle: 'brzo', time: '15 min', kcal: 470, emoji: '🌯', ingredients: ['tortilje', 'grah', 'kukuruz', 'avokado', 'sir'] },
+      { id: 'cur-18', title: { hr: 'Omlet sa špinatom, šampinjonima i mladim sirom', de: 'Omelett mit Spinat, Champignons und Frischkäse' }, section: 'veg', mealTypes: ['dorucak', 'uzina'], prepStyle: 'brzo', time: '12 min', kcal: 310, emoji: '🍳', ingredients: ['jaja', 'špinat', 'gljive', 'svježi sir', 'maslac'] },
+      { id: 'cur-19', title: { hr: 'Varivo od kelja i krumpira s češnjakom', de: 'Herzhafter Wirsing-Kartoffel-Eintopf mit Knoblauch' }, section: 'veg', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '35 min', kcal: 320, emoji: '🥬', ingredients: ['kelj', 'krumpir', 'mrkva', 'luk', 'češnjak'] },
+      { id: 'cur-20', title: { hr: 'Krpice sa zeljem (karamelizirani kupus i tjestenina)', de: 'Krautfleckerl (Karamellisierter Weißkohl mit Nudeln)' }, section: 'veg', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '30 min', kcal: 430, emoji: '🍝', ingredients: ['tjestenina', 'kupus', 'luk'] },
+      { id: 'cur-21', title: { hr: 'Lazanje s tikvicama, špinatom i ricottom', de: 'Gemüselasagne mit Zucchini, Spinat und Frischkäse' }, section: 'veg', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '50 min', kcal: 490, emoji: '🍝', ingredients: ['kore za lazanje', 'tikvice', 'špinat', 'svježi sir', 'mozzarella'] },
+      { id: 'cur-22', title: { hr: 'Kus-kus s pečenim povrćem i feta sirom', de: 'Couscous mit geröstetem Gemüse und Feta-Käse' }, section: 'veg', mealTypes: ['rucak', 'uzina'], prepStyle: 'brzo', time: '20 min', kcal: 410, emoji: '🌾', ingredients: ['kus-kus', 'tikvice', 'paprika', 'feta sir', 'limun'] },
+      { id: 'cur-23', title: { hr: 'Pita krumpiruša od tankih kora i začinjenog krumpira', de: 'Knuspriger Kartoffelstrudel (Krumpiruša)' }, section: 'veg', mealTypes: ['rucak', 'uzina'], prepStyle: 'pecnica', time: '45 min', kcal: 440, emoji: '🥔', ingredients: ['kore za pitu', 'krumpir', 'luk'] },
+      { id: 'cur-24', title: { hr: 'Rižoto od bundeve i kadulje s maslacem', de: 'Cremiges Kürbis-Risotto mit Butter und Parmesan' }, section: 'veg', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '30 min', kcal: 450, emoji: '🎃', ingredients: ['riža', 'bundeva', 'luk', 'maslac', 'parmezan'] },
+      { id: 'cur-25', title: { hr: 'Tost sendvič s avokadom, poširanim jajetom i rajčicom', de: 'Avocado-Toast mit pochiertem Ei und Tomaten' }, section: 'veg', mealTypes: ['dorucak', 'uzina'], prepStyle: 'brzo', time: '12 min', kcal: 360, emoji: '🥑', ingredients: ['kruh', 'avokado', 'jaja', 'rajčica', 'limun'] },
 
       // --- JELA S MESOM I RIBOM (BEZ SVINJETINE) ---
-      { id: 'cur-26', title: 'Dalmatinska pašticada s njokima', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '90 min', emoji: '🥩', ingredients: ['junetina', 'mrkva', 'luk', 'češnjak', 'rajčica', 'njoki'] },
-      { id: 'cur-27', title: 'Crni rižoto od lignji s češnjakom i parmezanom', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '35 min', emoji: '🦑', ingredients: ['lignje', 'riža', 'luk', 'češnjak', 'parmezan'] },
-      { id: 'cur-28', title: 'Dalmatinski brudet od miješane ribe s palentom', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '45 min', emoji: '🐠', ingredients: ['oslić', 'kozice', 'rajčica', 'luk', 'češnjak', 'palenta'] },
-      { id: 'cur-29', title: 'Bakalar na bijelo s krumpirom i maslinovim uljem', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '50 min', emoji: '🐟', ingredients: ['bakalar', 'krumpir', 'češnjak', 'limun'] },
-      { id: 'cur-30', title: 'Domaća sarma s junećim mesom i kiselim kupusom', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '80 min', emoji: '🥬', ingredients: ['mljeveno meso', 'kiseli kupus', 'riža', 'luk', 'češnjak'] },
-      { id: 'cur-31', title: 'Sarajevska begova čorba s piletinom i bamijom', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '50 min', emoji: '🍲', ingredients: ['piletina', 'mrkva', 'krumpir', 'kiselo vrhnje', 'jaja'] },
-      { id: 'cur-32', title: 'Bosanski lonac s junetinom i bogatim povrćem', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '85 min', emoji: '🍲', ingredients: ['junetina', 'krumpir', 'kupus', 'mrkva', 'paprika', 'rajčica'] },
-      { id: 'cur-33', title: 'Klasične lazanje bolonjez od junetine', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '55 min', emoji: '🍝', ingredients: ['kore za lazanje', 'mljeveno meso', 'rajčica', 'luk', 'mlijeko', 'sir'] },
-      { id: 'cur-34', title: 'Pileća Tikka Masala u kremastom umaku s rižom', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '35 min', emoji: '🍛', ingredients: ['piletina', 'rajčica', 'jogurt', 'vrhnje za kuhanje', 'riža', 'češnjak'] },
-      { id: 'cur-35', title: 'Goveđi Stroganoff sa šampinjonima i kiselim vrhnjem', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '35 min', emoji: '🥩', ingredients: ['junetina', 'gljive', 'luk', 'kiselo vrhnje', 'tjestenina'] },
-      { id: 'cur-36', title: 'Punjene paprike s junećim mesom u umaku od rajčice', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '55 min', emoji: '🫑', ingredients: ['paprika', 'mljeveno meso', 'riža', 'rajčica', 'luk'] },
-      { id: 'cur-37', title: 'Losos pečen u pećnici s limunom, blitvom i krumpirom', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '30 min', emoji: '🍣', ingredients: ['losos', 'krumpir', 'blitva', 'limun', 'češnjak'] },
-      { id: 'cur-38', title: 'Španjolska paella s piletinom, kozicama i graškom', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '40 min', emoji: '🥘', ingredients: ['riža', 'piletina', 'kozice', 'grašak', 'paprika', 'rajčica'] },
-      { id: 'cur-39', title: 'Juneći ćevapi u somunu s kajmakom i lukom', section: 'meat_fish', mealTypes: ['rucak', 'uzina'], prepStyle: 'brzo', time: '25 min', emoji: '🫓', ingredients: ['mljeveno meso', 'somun', 'kajmak', 'luk', 'češnjak'] },
-      { id: 'cur-40', title: 'Pastirska pita s mljevenom junetinom i pire krumpirom', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '45 min', emoji: '🥧', ingredients: ['mljeveno meso', 'krumpir', 'mrkva', 'grašak', 'maslac', 'sir'] },
-      { id: 'cur-41', title: 'Pileći paprikaš s domaćim njokima', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '40 min', emoji: '🍗', ingredients: ['piletina', 'luk', 'paprika', 'rajčica', 'njoki'] },
-      { id: 'cur-42', title: 'Tjestenina s kozicama, tikvicama i češnjakom', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '20 min', emoji: '🦐', ingredients: ['tjestenina', 'kozice', 'tikvice', 'češnjak', 'limun'] },
-      { id: 'cur-43', title: 'Meksički tacosi s pikantnom junetinom i avokadom', section: 'meat_fish', mealTypes: ['uzina', 'rucak'], prepStyle: 'brzo', time: '25 min', emoji: '🌮', ingredients: ['tortilje', 'mljeveno meso', 'rajčica', 'avokado', 'sir', 'kukuruz'] },
-      { id: 'cur-44', title: 'Piletina u kremastom umaku od gljiva i vrhnja', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'brzo', time: '25 min', emoji: '🍗', ingredients: ['piletina', 'gljive', 'vrhnje za kuhanje', 'luk', 'riža'] },
-      { id: 'cur-45', title: 'Teletina ispod peke (iz pećnice) s mladim krumpirom', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '75 min', emoji: '🍖', ingredients: ['teletina', 'krumpir', 'mrkva', 'paprika', 'luk', 'češnjak'] },
-      { id: 'cur-46', title: 'Hrskave polpete od tune, krumpira i limuna', section: 'meat_fish', mealTypes: ['rucak', 'uzina'], prepStyle: 'brzo', time: '25 min', emoji: '🐟', ingredients: ['tuna', 'krumpir', 'jaja', 'limun', 'češnjak'] },
-      { id: 'cur-47', title: 'Pureći medaljoni u umaku od povrća s bulgurom', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'brzo', time: '25 min', emoji: '🦃', ingredients: ['puretina', 'bulgur', 'tikvice', 'mrkva', 'vrhnje za kuhanje'] },
-      { id: 'cur-48', title: 'Janjeći gulaš s krumpirom i korjenastim povrćem', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '75 min', emoji: '🍖', ingredients: ['janjetina', 'krumpir', 'luk', 'mrkva', 'češnjak'] },
-      { id: 'cur-49', title: 'Kremasta tjestenina s tunom, maslinama i rajčicom', section: 'meat_fish', mealTypes: ['rucak', 'uzina'], prepStyle: 'tjestenina_rizoto', time: '18 min', emoji: '🍝', ingredients: ['tjestenina', 'tuna', 'rajčica', 'masline', 'češnjak'] },
-      { id: 'cur-50', title: 'Pečeni oslić u foliji s povrćem i maslinovim uljem', section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '30 min', emoji: '🐠', ingredients: ['oslić', 'tikvice', 'rajčica', 'krumpir', 'limun'] },
+      { id: 'cur-26', title: { hr: 'Dalmatinska pašticada s njokima', de: 'Dalmatinische Pašticada (Geschmortes Rindfleisch) mit Gnocchi' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '90 min', kcal: 620, emoji: '🥩', ingredients: ['junetina', 'mrkva', 'luk', 'češnjak', 'rajčica', 'njoki'] },
+      { id: 'cur-27', title: { hr: 'Crni rižoto od lignji s češnjakom i parmezanom', de: 'Schwarzes Tintenfisch-Risotto mit Knoblauch und Parmesan' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '35 min', kcal: 490, emoji: '🦑', ingredients: ['lignje', 'riža', 'luk', 'češnjak', 'parmezan'] },
+      { id: 'cur-28', title: { hr: 'Dalmatinski brudet od miješane ribe s palentom', de: 'Dalmatinischer Fischeintopf (Brudet) mit Polenta' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '45 min', kcal: 450, emoji: '🐠', ingredients: ['oslić', 'kozice', 'rajčica', 'luk', 'češnjak', 'palenta'] },
+      { id: 'cur-29', title: { hr: 'Bakalar na bijelo s krumpirom i maslinovim uljem', de: 'Cremiger Stockfisch (Bakalar na bijelo) mit Kartoffeln' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '50 min', kcal: 430, emoji: '🐟', ingredients: ['bakalar', 'krumpir', 'češnjak', 'limun'] },
+      { id: 'cur-30', title: { hr: 'Domaća sarma s junećim mesom i kiselim kupusom', de: 'Hausgemachte Sarma (Rinderhack-Kohlrouladen mit Sauerkraut)' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '80 min', kcal: 540, emoji: '🥬', ingredients: ['mljeveno meso', 'kiseli kupus', 'riža', 'luk', 'češnjak'] },
+      { id: 'cur-31', title: { hr: 'Sarajevska begova čorba s piletinom i povrćem', de: 'Sarajevo Beg-Suppe mit Hähnchen und Wurzelgemüse' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '50 min', kcal: 390, emoji: '🍲', ingredients: ['piletina', 'mrkva', 'krumpir', 'kiselo vrhnje', 'jaja'] },
+      { id: 'cur-32', title: { hr: 'Bosanski lonac s junetinom i bogatim povrćem', de: 'Bosnischer Eintopf (Bosanski lonac) mit Rindfleisch und Gemüse' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '85 min', kcal: 510, emoji: '🍲', ingredients: ['junetina', 'krumpir', 'kupus', 'mrkva', 'paprika', 'rajčica'] },
+      { id: 'cur-33', title: { hr: 'Klasične lazanje bolonjez od junetine', de: 'Klassische Rindfleisch-Lasagne Bolognese' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '55 min', kcal: 610, emoji: '🍝', ingredients: ['kore za lazanje', 'mljeveno meso', 'rajčica', 'luk', 'mlijeko', 'sir'] },
+      { id: 'cur-34', title: { hr: 'Pileća Tikka Masala u kremastom umaku s rižom', de: 'Hähnchen Tikka Masala in cremiger Sauce mit Reis' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '35 min', kcal: 550, emoji: '🍛', ingredients: ['piletina', 'rajčica', 'jogurt', 'vrhnje za kuhanje', 'riža', 'češnjak'] },
+      { id: 'cur-35', title: { hr: 'Goveđi Stroganoff sa šampinjonima i kiselim vrhnjem', de: 'Boeuf Stroganoff mit Champignons und saurer Sahne' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '35 min', kcal: 570, emoji: '🥩', ingredients: ['junetina', 'gljive', 'luk', 'kiselo vrhnje', 'tjestenina'] },
+      { id: 'cur-36', title: { hr: 'Punjene paprike s junećim mesom u umaku od rajčice', de: 'Gefüllte Paprika mit Rinderhackfleisch in Tomatensauce' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '55 min', kcal: 480, emoji: '🫑', ingredients: ['paprika', 'mljeveno meso', 'riža', 'rajčica', 'luk'] },
+      { id: 'cur-37', title: { hr: 'Losos pečen u pećnici s limunom, blitvom i krumpirom', de: 'Ofenlachs mit Zitrone, Mangold und Kartoffeln' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '30 min', kcal: 520, emoji: '🍣', ingredients: ['losos', 'krumpir', 'blitva', 'limun', 'češnjak'] },
+      { id: 'cur-38', title: { hr: 'Španjolska paella s piletinom, kozicama i graškom', de: 'Spanische Paella mit Hähnchen, Garnelen und Erbsen' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '40 min', kcal: 530, emoji: '🥘', ingredients: ['riža', 'piletina', 'kozice', 'grašak', 'paprika', 'rajčica'] },
+      { id: 'cur-39', title: { hr: 'Juneći ćevapi u somunu s kajmakom i lukom', de: 'Rinder-Ćevapi im Fladenbrot mit Kajmak und Zwiebeln' }, section: 'meat_fish', mealTypes: ['rucak', 'uzina'], prepStyle: 'brzo', time: '25 min', kcal: 640, emoji: '🫓', ingredients: ['mljeveno meso', 'somun', 'kajmak', 'luk', 'češnjak'] },
+      { id: 'cur-40', title: { hr: 'Pastirska pita s mljevenom junetinom i pire krumpirom', de: 'Shepherd’s Pie mit Rinderhackfleisch und Kartoffelpüree' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '45 min', kcal: 560, emoji: '🥧', ingredients: ['mljeveno meso', 'krumpir', 'mrkva', 'grašak', 'maslac', 'sir'] },
+      { id: 'cur-41', title: { hr: 'Pileći paprikaš s domaćim njokima', de: 'Hähnchen-Paprikasch mit Gnocchi' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '40 min', kcal: 510, emoji: '🍗', ingredients: ['piletina', 'luk', 'paprika', 'rajčica', 'njoki'] },
+      { id: 'cur-42', title: { hr: 'Tjestenina s kozicama, tikvicama i češnjakom', de: 'Pasta mit Garnelen, Zucchini und Knoblauch' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'tjestenina_rizoto', time: '20 min', kcal: 470, emoji: '🦐', ingredients: ['tjestenina', 'kozice', 'tikvice', 'češnjak', 'limun'] },
+      { id: 'cur-43', title: { hr: 'Meksički tacosi s pikantnom junetinom i avokadom', de: 'Mexikanische Tacos mit würzigem Rindfleisch und Avocado' }, section: 'meat_fish', mealTypes: ['uzina', 'rucak'], prepStyle: 'brzo', time: '25 min', kcal: 530, emoji: '🌮', ingredients: ['tortilje', 'mljeveno meso', 'rajčica', 'avokado', 'sir', 'kukuruz'] },
+      { id: 'cur-44', title: { hr: 'Piletina u kremastom umaku od gljiva i vrhnja', de: 'Hähnchen in cremiger Pilz-Sahne-Sauce mit Reis' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'brzo', time: '25 min', kcal: 520, emoji: '🍗', ingredients: ['piletina', 'gljive', 'vrhnje za kuhanje', 'luk', 'riža'] },
+      { id: 'cur-45', title: { hr: 'Teletina ispod peke (iz pećnice) s mladim krumpirom', de: 'Geschmortes Kalbfleisch aus dem Ofen mit jungen Kartoffeln' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '75 min', kcal: 580, emoji: '🍖', ingredients: ['teletina', 'krumpir', 'mrkva', 'paprika', 'luk', 'češnjak'] },
+      { id: 'cur-46', title: { hr: 'Hrskave polpete od tune, krumpira i limuna', de: 'Knusprige Thunfisch-Kartoffel-Puffer mit Zitrone' }, section: 'meat_fish', mealTypes: ['rucak', 'uzina'], prepStyle: 'brzo', time: '25 min', kcal: 390, emoji: '🐟', ingredients: ['tuna', 'krumpir', 'jaja', 'limun', 'češnjak'] },
+      { id: 'cur-47', title: { hr: 'Pureći medaljoni u umaku od povrća s bulgurom', de: 'Putenmedaillons in Gemüsesauce mit Bulgur' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'brzo', time: '25 min', kcal: 440, emoji: '🦃', ingredients: ['puretina', 'bulgur', 'tikvice', 'mrkva', 'vrhnje za kuhanje'] },
+      { id: 'cur-48', title: { hr: 'Janjeći gulaš s krumpirom i korjenastim povrćem', de: 'Lammgulasch mit Kartoffeln und Wurzelgemüse' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'na_zlicu', time: '75 min', kcal: 590, emoji: '🍖', ingredients: ['janjetina', 'krumpir', 'luk', 'mrkva', 'češnjak'] },
+      { id: 'cur-49', title: { hr: 'Kremasta tjestenina s tunom, maslinama i rajčicom', de: 'Cremige Pasta mit Thunfisch, Oliven und Tomaten' }, section: 'meat_fish', mealTypes: ['rucak', 'uzina'], prepStyle: 'tjestenina_rizoto', time: '18 min', kcal: 480, emoji: '🍝', ingredients: ['tjestenina', 'tuna', 'rajčica', 'masline', 'češnjak'] },
+      { id: 'cur-50', title: { hr: 'Pečeni oslić u foliji s povrćem i maslinovim uljem', de: 'Seehecht-Filet aus dem Ofen mit Gemüse und Zitrone' }, section: 'meat_fish', mealTypes: ['rucak'], prepStyle: 'pecnica', time: '30 min', kcal: 380, emoji: '🐠', ingredients: ['oslić', 'tikvice', 'rajčica', 'krumpir', 'limun'] },
 
       // --- SLATKA JELA I DESERTI ---
-      { id: 'cur-51', title: 'Domaće palačinke s džemom, čokoladom ili orasima', section: 'sweet', mealTypes: ['dorucak', 'uzina', 'slatko'], prepStyle: 'brzo', time: '20 min', emoji: '🥞', ingredients: ['jaja', 'mlijeko', 'brašno', 'džem', 'čokolada'] },
-      { id: 'cur-52', title: 'Talijanski Tiramisu s piškotama i kakaom', section: 'sweet', mealTypes: ['slatko'], prepStyle: 'brzo', time: '25 min', emoji: '🍰', ingredients: ['keksi', 'jaja', 'svježi sir', 'vrhnje za kuhanje', 'čokolada'] },
-      { id: 'cur-53', title: 'Dubrovačka rožata s karamel preljevom', section: 'sweet', mealTypes: ['slatko'], prepStyle: 'pecnica', time: '50 min', emoji: '🍮', ingredients: ['jaja', 'mlijeko', 'limun'] },
-      { id: 'cur-54', title: 'Međimurska gibanica s jabukama, sirom i orasima', section: 'sweet', mealTypes: ['slatko', 'uzina'], prepStyle: 'pecnica', time: '60 min', emoji: '🥧', ingredients: ['kore za pitu', 'jabuke', 'svježi sir', 'orasi', 'jaja', 'kiselo vrhnje'] },
-      { id: 'cur-55', title: 'Sočni čupavci s čokoladom i kokosom', section: 'sweet', mealTypes: ['slatko', 'uzina'], prepStyle: 'pecnica', time: '40 min', emoji: '🥥', ingredients: ['jaja', 'brašno', 'mlijeko', 'maslac', 'čokolada', 'kokos'] },
-      { id: 'cur-56', title: 'Hrskava pita savijača od jabuka i cimeta', section: 'sweet', mealTypes: ['slatko', 'uzina'], prepStyle: 'pecnica', time: '40 min', emoji: '🍎', ingredients: ['kore za pitu', 'jabuke', 'maslac', 'orasi'] },
-      { id: 'cur-57', title: 'Carski drobljenac (Kaiserschmarrn) sa šumskim voćem', section: 'sweet', mealTypes: ['dorucak', 'slatko'], prepStyle: 'brzo', time: '20 min', emoji: '🥞', ingredients: ['jaja', 'mlijeko', 'brašno', 'maslac', 'šumsko voće'] },
-      { id: 'cur-58', title: 'Tradicionalna baklava s orasima i medom', section: 'sweet', mealTypes: ['slatko'], prepStyle: 'pecnica', time: '55 min', emoji: '🍯', ingredients: ['kore za pitu', 'orasi', 'maslac', 'med', 'limun'] },
-      { id: 'cur-59', title: 'Kremasti griz na mlijeku s čokoladom i bananom', section: 'sweet', mealTypes: ['dorucak', 'slatko'], prepStyle: 'brzo', time: '12 min', emoji: '🥣', ingredients: ['griz', 'mlijeko', 'čokolada', 'banane'] },
-      { id: 'cur-60', title: 'Zobena kaša s jabukom, orasima i medom', section: 'sweet', mealTypes: ['dorucak'], prepStyle: 'brzo', time: '10 min', emoji: '🥣', ingredients: ['zobene pahuljice', 'mlijeko', 'jabuke', 'orasi', 'med'] },
-      { id: 'cur-61', title: 'Brze fritule s jogurtom i limunovom koricom', section: 'sweet', mealTypes: ['uzina', 'slatko'], prepStyle: 'brzo', time: '20 min', emoji: '🍩', ingredients: ['brašno', 'jogurt', 'jaja', 'jabuke', 'limun'] },
-      { id: 'cur-62', title: 'Lisnate rolice s džemom od šljiva i orasima', section: 'sweet', mealTypes: ['dorucak', 'uzina', 'slatko'], prepStyle: 'pecnica', time: '25 min', emoji: '🥐', ingredients: ['lisnato tijesto', 'džem', 'orasi', 'jaja'] },
-      { id: 'cur-63', title: 'Kolač od sira (Cheesecake) sa šumskim voćem', section: 'sweet', mealTypes: ['slatko'], prepStyle: 'pecnica', time: '50 min', emoji: '🍓', ingredients: ['keksi', 'maslac', 'svježi sir', 'jaja', 'šumsko voće'] },
-      { id: 'cur-64', title: 'Sutlijaš — kremasta riža na mlijeku s cimetom', section: 'sweet', mealTypes: ['dorucak', 'slatko'], prepStyle: 'brzo', time: '25 min', emoji: '🍚', ingredients: ['riža', 'mlijeko', 'maslac', 'limun'] },
-      { id: 'cur-65', title: 'Knedle sa šljivama ili džemom u krušnim mrvicama', section: 'sweet', mealTypes: ['rucak', 'slatko'], prepStyle: 'brzo', time: '35 min', emoji: '🥟', ingredients: ['krumpir', 'brašno', 'jaja', 'maslac', 'džem'] }
+      { id: 'cur-51', title: { hr: 'Domaće palačinke s džemom, čokoladom ili orasima', de: 'Hausgemachte Pfannkuchen mit Marmelade oder Schokolade' }, section: 'sweet', mealTypes: ['dorucak', 'uzina', 'slatko'], prepStyle: 'brzo', time: '20 min', kcal: 410, emoji: '🥞', ingredients: ['jaja', 'mlijeko', 'brašno', 'džem', 'čokolada'] },
+      { id: 'cur-52', title: { hr: 'Talijanski Tiramisu s piškotama i kakaom', de: 'Italienisches Tiramisu mit Löffelbiskuits und Kakao' }, section: 'sweet', mealTypes: ['slatko'], prepStyle: 'brzo', time: '25 min', kcal: 480, emoji: '🍰', ingredients: ['keksi', 'jaja', 'svježi sir', 'vrhnje za kuhanje', 'čokolada'] },
+      { id: 'cur-53', title: { hr: 'Dubrovačka rožata s karamel preljevom', de: 'Dubrovniker Karamellpudding (Rožata)' }, section: 'sweet', mealTypes: ['slatko'], prepStyle: 'pecnica', time: '50 min', kcal: 360, emoji: '🍮', ingredients: ['jaja', 'mlijeko', 'limun'] },
+      { id: 'cur-54', title: { hr: 'Međimurska gibanica s jabukama, sirom i orasima', de: 'Međimurje-Schichtkuchen mit Äpfeln, Quark und Walnüssen' }, section: 'sweet', mealTypes: ['slatko', 'uzina'], prepStyle: 'pecnica', time: '60 min', kcal: 520, emoji: '🥧', ingredients: ['kore za pitu', 'jabuke', 'svježi sir', 'orasi', 'jaja', 'kiselo vrhnje'] },
+      { id: 'cur-55', title: { hr: 'Sočni čupavci s čokoladom i kokosom', de: 'Saftige Schoko-Kokos-Würfel (Čupavci)' }, section: 'sweet', mealTypes: ['slatko', 'uzina'], prepStyle: 'pecnica', time: '40 min', kcal: 450, emoji: '🥥', ingredients: ['jaja', 'brašno', 'mlijeko', 'maslac', 'čokolada', 'kokos'] },
+      { id: 'cur-56', title: { hr: 'Hrskava pita savijača od jabuka i cimeta', de: 'Knuspriger Apfelstrudel mit Zimt und Walnüssen' }, section: 'sweet', mealTypes: ['slatko', 'uzina'], prepStyle: 'pecnica', time: '40 min', kcal: 390, emoji: '🍎', ingredients: ['kore za pitu', 'jabuke', 'maslac', 'orasi'] },
+      { id: 'cur-57', title: { hr: 'Carski drobljenac (Kaiserschmarrn) sa šumskim voćem', de: 'Kaiserschmarrn mit Waldbeeren' }, section: 'sweet', mealTypes: ['dorucak', 'slatko'], prepStyle: 'brzo', time: '20 min', kcal: 460, emoji: '🥞', ingredients: ['jaja', 'mlijeko', 'brašno', 'maslac', 'šumsko voće'] },
+      { id: 'cur-58', title: { hr: 'Tradicionalna baklava s orasima i medom', de: 'Traditionelle Baklava mit Walnüssen und Honig' }, section: 'sweet', mealTypes: ['slatko'], prepStyle: 'pecnica', time: '55 min', kcal: 540, emoji: '🍯', ingredients: ['kore za pitu', 'orasi', 'maslac', 'med', 'limun'] },
+      { id: 'cur-59', title: { hr: 'Kremasti griz na mlijeku s čokoladom i bananom', de: 'Cremiger Grießbrei mit Schokolade und Banane' }, section: 'sweet', mealTypes: ['dorucak', 'slatko'], prepStyle: 'brzo', time: '12 min', kcal: 370, emoji: '🥣', ingredients: ['griz', 'mlijeko', 'čokolada', 'banane'] },
+      { id: 'cur-60', title: { hr: 'Zobena kaša s jabukom, orasima i medom', de: 'Warmer Haferbrei (Porridge) mit Apfel, Walnüssen und Honig' }, section: 'sweet', mealTypes: ['dorucak'], prepStyle: 'brzo', time: '10 min', kcal: 340, emoji: '🥣', ingredients: ['zobene pahuljice', 'mlijeko', 'jabuke', 'orasi', 'med'] },
+      { id: 'cur-61', title: { hr: 'Brze fritule s jogurtom i limunovom koricom', de: 'Schnelle Joghurt-Krapfen (Fritule) mit Zitronenschale' }, section: 'sweet', mealTypes: ['uzina', 'slatko'], prepStyle: 'brzo', time: '20 min', kcal: 420, emoji: '🍩', ingredients: ['brašno', 'jogurt', 'jaja', 'jabuke', 'limun'] },
+      { id: 'cur-62', title: { hr: 'Lisnate rolice s džemom od šljiva i orasima', de: 'Blätterteig-Schnecken mit Pflaumenmus und Walnüssen' }, section: 'sweet', mealTypes: ['dorucak', 'uzina', 'slatko'], prepStyle: 'pecnica', time: '25 min', kcal: 410, emoji: '🥐', ingredients: ['lisnato tijesto', 'džem', 'orasi', 'jaja'] },
+      { id: 'cur-63', title: { hr: 'Kolač od sira (Cheesecake) sa šumskim voćem', de: 'Cremiger Käsekuchen (Cheesecake) mit Waldbeeren' }, section: 'sweet', mealTypes: ['slatko'], prepStyle: 'pecnica', time: '50 min', kcal: 470, emoji: '🍓', ingredients: ['keksi', 'maslac', 'svježi sir', 'jaja', 'šumsko voće'] },
+      { id: 'cur-64', title: { hr: 'Sutlijaš — kremasta riža na mlijeku s cimetom', de: 'Cremiger Milchreis mit Zimt und Zitronenschale' }, section: 'sweet', mealTypes: ['dorucak', 'slatko'], prepStyle: 'brzo', time: '25 min', kcal: 350, emoji: '🍚', ingredients: ['riža', 'mlijeko', 'maslac', 'limun'] },
+      { id: 'cur-65', title: { hr: 'Knedle sa šljivama ili džemom u krušnim mrvicama', de: 'Kartoffelknödel mit Pflaumenmus in Butterbröseln' }, section: 'sweet', mealTypes: ['rucak', 'slatko'], prepStyle: 'brzo', time: '35 min', kcal: 440, emoji: '🥟', ingredients: ['krumpir', 'brašno', 'jaja', 'maslac', 'džem'] }
     ];
 
-    // Deterministički generator preostalih 435 recepata kako bismo imali točno 500 unikatnih jela (bez svinjetine)
+    // Deterministički generator preostalih 435 dvojezičnih recepata (ukupno točno 500 jela, bez svinjetine)
     function buildFull500Catalog() {
       const catalog = [...BASE_CURATED_RECIPES];
       let counter = catalog.length + 1;
 
       const meatTemplates = [
-        { base: 'Piletina', ing: 'piletina', emoji: '🍗' },
-        { base: 'Puretina', ing: 'puretina', emoji: '🦃' },
-        { base: 'Junetina', ing: 'junetina', emoji: '🥩' },
-        { base: 'Teletina', ing: 'teletina', emoji: '🍖' },
-        { base: 'Mljevena junetina', ing: 'mljeveno meso', emoji: '🥩' },
-        { base: 'File lososa', ing: 'losos', emoji: '🍣' },
-        { base: 'Medaljoni oslića', ing: 'oslić', emoji: '🐠' },
-        { base: 'Jadranske kozice', ing: 'kozice', emoji: '🦐' },
-        { base: 'Jadranske lignje', ing: 'lignje', emoji: '🦑' },
-        { base: 'Odrezak tune', ing: 'tuna', emoji: '🐟' }
+        { hr: 'Piletina', de: 'Hähnchen', ing: 'piletina', emoji: '🍗' },
+        { hr: 'Puretina', de: 'Pute', ing: 'puretina', emoji: '🦃' },
+        { hr: 'Junetina', de: 'Rindfleisch', ing: 'junetina', emoji: '🥩' },
+        { hr: 'Teletina', de: 'Kalbfleisch', ing: 'teletina', emoji: '🍖' },
+        { hr: 'Mljevena junetina', de: 'Rinderhackfleisch', ing: 'mljeveno meso', emoji: '🥩' },
+        { hr: 'File lososa', de: 'Lachsfilet', ing: 'losos', emoji: '🍣' },
+        { hr: 'Medaljoni oslića', de: 'Seehecht-Medaillons', ing: 'oslić', emoji: '🐠' },
+        { hr: 'Jadranske kozice', de: 'Adria-Garnelen', ing: 'kozice', emoji: '🦐' },
+        { hr: 'Jadranske lignje', de: 'Adria-Tintenfisch', ing: 'lignje', emoji: '🦑' },
+        { hr: 'Odrezak tune', de: 'Thunfischsteak', ing: 'tuna', emoji: '🐟' }
       ];
 
       const meatStyles = [
-        { suffix: 'u kremastom umaku od gljiva s rižom', extra: ['gljive', 'vrhnje za kuhanje', 'riža', 'luk'], meal: ['rucak'], prep: 'tjestenina_rizoto', time: '30 min' },
-        { suffix: 'pečena u pećnici s krumpirom i mrkvom', extra: ['krumpir', 'mrkva', 'luk', 'češnjak'], meal: ['rucak'], prep: 'pecnica', time: '45 min' },
-        { suffix: 's tjesteninom u umaku od rajčice i bosiljka', extra: ['tjestenina', 'rajčica', 'češnjak', 'parmezan'], meal: ['rucak'], prep: 'tjestenina_rizoto', time: '25 min' },
-        { suffix: 'na naglo s grilanim tikvicama i feta sirom', extra: ['tikvice', 'feta sir', 'limun', 'češnjak'], meal: ['rucak', 'uzina'], prep: 'brzo', time: '20 min' },
-        { suffix: 'u bogatom varivu s povrćem na žlicu', extra: ['krumpir', 'mrkva', 'grašak', 'luk'], meal: ['rucak'], prep: 'na_zlicu', time: '45 min' },
-        { suffix: 'u tortilji s avokadom, kukuruzom i sirom', extra: ['tortilje', 'avokado', 'kukuruz', 'sir'], meal: ['uzina', 'rucak'], prep: 'brzo', time: '20 min' },
-        { suffix: 's njokima u umaku od špinata i parmezana', extra: ['njoki', 'špinat', 'vrhnje za kuhanje', 'parmezan'], meal: ['rucak'], prep: 'tjestenina_rizoto', time: '25 min' },
-        { suffix: 'zapečena sa sirom i brokulom iz pećnice', extra: ['brokula', 'sir', 'kiselo vrhnje', 'češnjak'], meal: ['rucak'], prep: 'pecnica', time: '35 min' },
-        { suffix: 'na mediteranski način s maslinama i rajčicom', extra: ['rajčica', 'masline', 'luk', 'limun'], meal: ['rucak'], prep: 'brzo', time: '25 min' },
-        { suffix: 's kremastom palentom i pirjanim porilukom', extra: ['palenta', 'poriluk', 'maslac', 'parmezan'], meal: ['rucak'], prep: 'brzo', time: '25 min' },
-        { suffix: 'u rižotu s tikvicama i limunovom koricom', extra: ['riža', 'tikvice', 'limun', 'maslac'], meal: ['rucak'], prep: 'tjestenina_rizoto', time: '30 min' },
-        { suffix: 's pečenim patlidžanom i mozzarellom', extra: ['patlidžan', 'mozzarella', 'rajčica', 'češnjak'], meal: ['rucak'], prep: 'pecnica', time: '40 min' },
-        { suffix: 'u salati s bulgurom, rajčicom i jogurt dresingom', extra: ['bulgur', 'rajčica', 'jogurt', 'limun'], meal: ['uzina', 'rucak'], prep: 'brzo', time: '20 min' },
-        { suffix: 'u gustom gulašu s paprikom i krumpirom', extra: ['paprika', 'krumpir', 'luk', 'rajčica'], meal: ['rucak'], prep: 'na_zlicu', time: '50 min' },
-        { suffix: 's mahunama i mladim krumpirom na maslacu', extra: ['mahune', 'krumpir', 'maslac', 'češnjak'], meal: ['rucak'], prep: 'brzo', time: '30 min' },
-        { suffix: 'u somunu s kajmakom i pečenom paprikom', extra: ['somun', 'kajmak', 'paprika', 'luk'], meal: ['uzina', 'rucak'], prep: 'brzo', time: '20 min' }
+        { hr: 'u kremastom umaku od gljiva s rižom', de: 'in cremiger Pilzsauce mit Reis', extra: ['gljive', 'vrhnje za kuhanje', 'riža', 'luk'], meal: ['rucak'], prep: 'tjestenina_rizoto', time: '30 min', kcal: 510 },
+        { hr: 'pečena u pećnici s krumpirom i mrkvom', de: 'aus dem Ofen mit Kartoffeln und Karotten', extra: ['krumpir', 'mrkva', 'luk', 'češnjak'], meal: ['rucak'], prep: 'pecnica', time: '45 min', kcal: 490 },
+        { hr: 's tjesteninom u umaku od rajčice i bosiljka', de: 'mit Pasta in Tomaten-Basilikum-Sauce', extra: ['tjestenina', 'rajčica', 'češnjak', 'parmezan'], meal: ['rucak'], prep: 'tjestenina_rizoto', time: '25 min', kcal: 520 },
+        { hr: 'na naglo s grilanim tikvicama i feta sirom', de: 'kurz gebraten mit gegrillten Zucchini und Feta', extra: ['tikvice', 'feta sir', 'limun', 'češnjak'], meal: ['rucak', 'uzina'], prep: 'brzo', time: '20 min', kcal: 410 },
+        { hr: 'u bogatom varivu s povrćem na žlicu', de: 'im herzhaften Gemüseeintopf', extra: ['krumpir', 'mrkva', 'grašak', 'luk'], meal: ['rucak'], prep: 'na_zlicu', time: '45 min', kcal: 440 },
+        { hr: 'u tortilji s avokadom, kukuruzom i sirom', de: 'in der Tortilla mit Avocado, Mais und Käse', extra: ['tortilje', 'avokado', 'kukuruz', 'sir'], meal: ['uzina', 'rucak'], prep: 'brzo', time: '20 min', kcal: 530 },
+        { hr: 's njokima u umaku od špinata i parmezana', de: 'mit Gnocchi in Spinat-Parmesan-Sauce', extra: ['njoki', 'špinat', 'vrhnje za kuhanje', 'parmezan'], meal: ['rucak'], prep: 'tjestenina_rizoto', time: '25 min', kcal: 540 },
+        { hr: 'zapečena sa sirom i brokulom iz pećnice', de: 'mit Käse und Brokkoli im Ofen überbacken', extra: ['brokula', 'sir', 'kiselo vrhnje', 'češnjak'], meal: ['rucak'], prep: 'pecnica', time: '35 min', kcal: 480 },
+        { hr: 'na mediteranski način s maslinama i rajčicom', de: 'nach mediterraner Art mit Oliven und Tomaten', extra: ['rajčica', 'masline', 'luk', 'limun'], meal: ['rucak'], prep: 'brzo', time: '25 min', kcal: 420 },
+        { hr: 's kremastom palentom i pirjanim porilukom', de: 'mit cremiger Polenta und geschmortem Lauch', extra: ['palenta', 'poriluk', 'maslac', 'parmezan'], meal: ['rucak'], prep: 'brzo', time: '25 min', kcal: 460 },
+        { hr: 'u rižotu s tikvicama i limunovom koricom', de: 'im Zucchini-Risotto mit Zitronenschale', extra: ['riža', 'tikvice', 'limun', 'maslac'], meal: ['rucak'], prep: 'tjestenina_rizoto', time: '30 min', kcal: 490 },
+        { hr: 's pečenim patlidžanom i mozzarellom', de: 'mit gebackener Aubergine und Mozzarella', extra: ['patlidžan', 'mozzarella', 'rajčica', 'češnjak'], meal: ['rucak'], prep: 'pecnica', time: '40 min', kcal: 470 },
+        { hr: 'u salati s bulgurom, rajčicom i jogurt dresingom', de: 'im Bulgursalat mit Tomaten und Joghurtdressing', extra: ['bulgur', 'rajčica', 'jogurt', 'limun'], meal: ['uzina', 'rucak'], prep: 'brzo', time: '20 min', kcal: 400 },
+        { hr: 'u gustom gulašu s paprikom i krumpirom', de: 'im kräftigen Gulasch mit Paprika und Kartoffeln', extra: ['paprika', 'krumpir', 'luk', 'rajčica'], meal: ['rucak'], prep: 'na_zlicu', time: '50 min', kcal: 510 },
+        { hr: 's mahunama i mladim krumpirom na maslacu', de: 'mit grünen Bohnen und jungen Butterkartoffeln', extra: ['mahune', 'krumpir', 'maslac', 'češnjak'], meal: ['rucak'], prep: 'brzo', time: '30 min', kcal: 430 },
+        { hr: 'u somunu s kajmakom i pečenom paprikom', de: 'im Fladenbrot mit Kajmak und gerösteter Paprika', extra: ['somun', 'kajmak', 'paprika', 'luk'], meal: ['uzina', 'rucak'], prep: 'brzo', time: '20 min', kcal: 560 }
       ];
 
       for (const m of meatTemplates) {
@@ -1385,11 +1758,12 @@
           if (counter > 235) break;
           catalog.push({
             id: `gen-${counter++}`,
-            title: `${m.base} ${s.suffix}`,
+            title: { hr: `${m.hr} ${s.hr}`, de: `${m.de} ${s.de}` },
             section: 'meat_fish',
             mealTypes: s.meal,
             prepStyle: s.prep,
             time: s.time,
+            kcal: s.kcal,
             emoji: m.emoji,
             ingredients: [m.ing, ...s.extra]
           });
@@ -1397,33 +1771,33 @@
       }
 
       const vegBases = [
-        { base: 'Tikvice', ing: 'tikvice', emoji: '🥒' },
-        { base: 'Šampinjoni', ing: 'gljive', emoji: '🍄' },
-        { base: 'Brokula', ing: 'brokula', emoji: '🥦' },
-        { base: 'Cvjetača', ing: 'cvjetača', emoji: '🥬' },
-        { base: 'Špinat', ing: 'špinat', emoji: '🌿' },
-        { base: 'Blitva', ing: 'blitva', emoji: '🥬' },
-        { base: 'Patlidžan', ing: 'patlidžan', emoji: '🍆' },
-        { base: 'Crvena leća', ing: 'leća', emoji: '🍲' },
-        { base: 'Slanutak', ing: 'slanutak', emoji: '🧆' },
-        { base: 'Mladi grah', ing: 'grah', emoji: '🫘' },
-        { base: 'Bundeva', ing: 'bundeva', emoji: '🎃' },
-        { base: 'Poriluk', ing: 'poriluk', emoji: '🧅' }
+        { hr: 'Tikvice', de: 'Zucchini', ing: 'tikvice', emoji: '🥒' },
+        { hr: 'Šampinjoni', de: 'Champignons', ing: 'gljive', emoji: '🍄' },
+        { hr: 'Brokula', de: 'Brokkoli', ing: 'brokula', emoji: '🥦' },
+        { hr: 'Cvjetača', de: 'Blumenkohl', ing: 'cvjetača', emoji: '🥬' },
+        { hr: 'Špinat', de: 'Spinat', ing: 'špinat', emoji: '🌿' },
+        { hr: 'Blitva', de: 'Mangold', ing: 'blitva', emoji: '🥬' },
+        { hr: 'Patlidžan', de: 'Aubergine', ing: 'patlidžan', emoji: '🍆' },
+        { hr: 'Crvena leća', de: 'Rote Linsen', ing: 'leća', emoji: '🍲' },
+        { hr: 'Slanutak', de: 'Kichererbsen', ing: 'slanutak', emoji: '🧆' },
+        { hr: 'Mladi grah', de: 'Junge Bohnen', ing: 'grah', emoji: '🫘' },
+        { hr: 'Bundeva', de: 'Kürbis', ing: 'bundeva', emoji: '🎃' },
+        { hr: 'Poriluk', de: 'Lauch', ing: 'poriluk', emoji: '🧅' }
       ];
 
       const vegStyles = [
-        { suffix: 'u kremastom rižotu s parmezanom i maslacem', extra: ['riža', 'parmezan', 'maslac', 'luk'], meal: ['rucak'], prep: 'tjestenina_rizoto', time: '28 min' },
-        { suffix: 'zapečeno u pećnici sa sirom i kiselim vrhnjem', extra: ['sir', 'kiselo vrhnje', 'jaja', 'češnjak'], meal: ['rucak'], prep: 'pecnica', time: '35 min' },
-        { suffix: 'u finom varivu s krumpirom i mrkvom na žlicu', extra: ['krumpir', 'mrkva', 'luk', 'češnjak'], meal: ['rucak'], prep: 'na_zlicu', time: '35 min' },
-        { suffix: 's tjesteninom u umaku od rajčice i mozzarelle', extra: ['tjestenina', 'rajčica', 'mozzarella', 'češnjak'], meal: ['rucak'], prep: 'tjestenina_rizoto', time: '22 min' },
-        { suffix: 'u hrskavoj piti od tankih kora sa svježim sirom', extra: ['kore za pitu', 'svježi sir', 'jaja', 'jogurt'], meal: ['dorucak', 'uzina', 'rucak'], prep: 'pecnica', time: '40 min' },
-        { suffix: 'u mekanoj fritaji s jajima i feta sirom', extra: ['jaja', 'feta sir', 'luk', 'maslac'], meal: ['dorucak', 'uzina'], prep: 'brzo', time: '15 min' },
-        { suffix: 's njokima u laganom umaku od vrhnja i parmezana', extra: ['njoki', 'vrhnje za kuhanje', 'parmezan', 'češnjak'], meal: ['rucak'], prep: 'tjestenina_rizoto', time: '20 min' },
-        { suffix: 'u toploj tortilji s grahom, kukuruzom i avokadom', extra: ['tortilje', 'grah', 'kukuruz', 'avokado'], meal: ['uzina', 'rucak'], prep: 'brzo', time: '18 min' },
-        { suffix: 's kus-kusom, maslinama i limunovim sokom', extra: ['kus-kus', 'masline', 'limun', 'rajčica'], meal: ['rucak', 'uzina'], prep: 'brzo', time: '18 min' },
-        { suffix: 'u krem juhi s krumpirima i tostiranim kruhom', extra: ['krumpir', 'luk', 'vrhnje za kuhanje', 'kruh'], meal: ['rucak', 'uzina'], prep: 'na_zlicu', time: '30 min' },
-        { suffix: 'u lisnatom tijestu sa sirom i sezamom', extra: ['lisnato tijesto', 'svježi sir', 'jaja', 'sir'], meal: ['dorucak', 'uzina'], prep: 'pecnica', time: '25 min' },
-        { suffix: 's palentom i pečenom rajčicom', extra: ['palenta', 'rajčica', 'češnjak', 'maslac'], meal: ['dorucak', 'rucak'], prep: 'brzo', time: '20 min' }
+        { hr: 'u kremastom rižotu s parmezanom i maslacem', de: 'im cremigen Risotto mit Parmesan und Butter', extra: ['riža', 'parmezan', 'maslac', 'luk'], meal: ['rucak'], prep: 'tjestenina_rizoto', time: '28 min', kcal: 440 },
+        { hr: 'zapečeno u pećnici sa sirom i kiselim vrhnjem', de: 'im Ofen mit Käse und saurer Sahne überbacken', extra: ['sir', 'kiselo vrhnje', 'jaja', 'češnjak'], meal: ['rucak'], prep: 'pecnica', time: '35 min', kcal: 420 },
+        { hr: 'u finom varivu s krumpirom i mrkvom na žlicu', de: 'im feinen Eintopf mit Kartoffeln und Karotten', extra: ['krumpir', 'mrkva', 'luk', 'češnjak'], meal: ['rucak'], prep: 'na_zlicu', time: '35 min', kcal: 340 },
+        { hr: 's tjesteninom u umaku od rajčice i mozzarelle', de: 'mit Pasta in Tomaten-Mozzarella-Sauce', extra: ['tjestenina', 'rajčica', 'mozzarella', 'češnjak'], meal: ['rucak'], prep: 'tjestenina_rizoto', time: '22 min', kcal: 460 },
+        { hr: 'u hrskavoj piti od tankih kora sa svježim sirom', de: 'im knusprigen Filoteig-Strudel mit Frischkäse', extra: ['kore za pitu', 'svježi sir', 'jaja', 'jogurt'], meal: ['dorucak', 'uzina', 'rucak'], prep: 'pecnica', time: '40 min', kcal: 430 },
+        { hr: 'u mekanoj fritaji s jajima i feta sirom', de: 'in einer luftigen Frittata mit Eiern und Feta', extra: ['jaja', 'feta sir', 'luk', 'maslac'], meal: ['dorucak', 'uzina'], prep: 'brzo', time: '15 min', kcal: 330 },
+        { hr: 's njokima u laganom umaku od vrhnja i parmezana', de: 'mit Gnocchi in leichter Sahne-Parmesan-Sauce', extra: ['njoki', 'vrhnje za kuhanje', 'parmezan', 'češnjak'], meal: ['rucak'], prep: 'tjestenina_rizoto', time: '20 min', kcal: 480 },
+        { hr: 'u toploj tortilji s grahom, kukuruzom i avokadom', de: 'in der warmen Tortilla mit Bohnen, Mais und Avocado', extra: ['tortilje', 'grah', 'kukuruz', 'avokado'], meal: ['uzina', 'rucak'], prep: 'brzo', time: '18 min', kcal: 450 },
+        { hr: 's kus-kusom, maslinama i limunovim sokom', de: 'mit Couscous, Oliven und Zitronensaft', extra: ['kus-kus', 'masline', 'limun', 'rajčica'], meal: ['rucak', 'uzina'], prep: 'brzo', time: '18 min', kcal: 380 },
+        { hr: 'u krem juhi s krumpirima i tostiranim kruhom', de: 'in einer Cremesuppe mit Kartoffeln und geröstetem Brot', extra: ['krumpir', 'luk', 'vrhnje za kuhanje', 'kruh'], meal: ['rucak', 'uzina'], prep: 'na_zlicu', time: '30 min', kcal: 320 },
+        { hr: 'u lisnatom tijestu sa sirom i sezamom', de: 'im Blätterteig mit Frischkäse und Gouda', extra: ['lisnato tijesto', 'svježi sir', 'jaja', 'sir'], meal: ['dorucak', 'uzina'], prep: 'pecnica', time: '25 min', kcal: 440 },
+        { hr: 's palentom i pečenom rajčicom', de: 'mit cremiger Polenta und gerösteten Tomaten', extra: ['palenta', 'rajčica', 'češnjak', 'maslac'], meal: ['dorucak', 'rucak'], prep: 'brzo', time: '20 min', kcal: 370 }
       ];
 
       for (const v of vegBases) {
@@ -1431,11 +1805,12 @@
           if (counter > 380) break;
           catalog.push({
             id: `gen-${counter++}`,
-            title: `${v.base} ${s.suffix}`,
+            title: { hr: `${v.hr} ${s.hr}`, de: `${v.de} ${s.de}` },
             section: 'veg',
             mealTypes: s.meal,
             prepStyle: s.prep,
             time: s.time,
+            kcal: s.kcal,
             emoji: v.emoji,
             ingredients: [v.ing, ...s.extra]
           });
@@ -1443,31 +1818,31 @@
       }
 
       const sweetBases = [
-        { base: 'Jabuke', ing: 'jabuke', emoji: '🍎' },
-        { base: 'Banane', ing: 'banane', emoji: '🍌' },
-        { base: 'Šumsko voće', ing: 'šumsko voće', emoji: '🍓' },
-        { base: 'Tamna čokolada', ing: 'čokolada', emoji: '🍫' },
-        { base: 'Mljeveni orasi', ing: 'orasi', emoji: '🌰' },
-        { base: 'Kokos', ing: 'kokos', emoji: '🥥' },
-        { base: 'Domaći džem', ing: 'džem', emoji: '🫙' },
-        { base: 'Med i limun', ing: 'med', emoji: '🍯' },
-        { base: 'Svježi sir i vanilija', ing: 'svježi sir', emoji: '🍰' },
-        { base: 'Hrskavi keksi', ing: 'keksi', emoji: '🍪' }
+        { hr: 'Jabuke', de: 'Äpfel', ing: 'jabuke', emoji: '🍎' },
+        { hr: 'Banane', de: 'Bananen', ing: 'banane', emoji: '🍌' },
+        { hr: 'Šumsko voće', de: 'Waldbeeren', ing: 'šumsko voće', emoji: '🍓' },
+        { hr: 'Tamna čokolada', de: 'Zartbitterschokolade', ing: 'čokolada', emoji: '🍫' },
+        { hr: 'Mljeveni orasi', de: 'Gemahlene Walnüsse', ing: 'orasi', emoji: '🌰' },
+        { hr: 'Kokos', de: 'Kokos', ing: 'kokos', emoji: '🥥' },
+        { hr: 'Domaći džem', de: 'Hausgemachte Marmelade', ing: 'džem', emoji: '🫙' },
+        { hr: 'Med i limun', de: 'Honig und Zitrone', ing: 'med', emoji: '🍯' },
+        { hr: 'Svježi sir i vanilija', de: 'Frischkäse und Vanille', ing: 'svježi sir', emoji: '🍰' },
+        { hr: 'Hrskavi keksi', de: 'Knusprige Kekse', ing: 'keksi', emoji: '🍪' }
       ];
 
       const sweetStyles = [
-        { suffix: '— američke palačinke s jogurtom i preljevom', extra: ['jaja', 'brašno', 'jogurt', 'mlijeko'], meal: ['dorucak', 'slatko'], prep: 'brzo', time: '20 min' },
-        { suffix: '— pečeni kolač iz pećnice s maslacem i jajima', extra: ['jaja', 'brašno', 'maslac', 'mlijeko'], meal: ['slatko', 'uzina'], prep: 'pecnica', time: '35 min' },
-        { suffix: '— kremasta zobena kaša za brzi doručak', extra: ['zobene pahuljice', 'mlijeko', 'jogurt'], meal: ['dorucak'], prep: 'brzo', time: '10 min' },
-        { suffix: '— hrskavi jastučići od lisnatog tijesta', extra: ['lisnato tijesto', 'jaja', 'maslac'], meal: ['uzina', 'slatko'], prep: 'pecnica', time: '22 min' },
-        { suffix: '— topli griz na mlijeku s maslacem', extra: ['griz', 'mlijeko', 'maslac'], meal: ['dorucak', 'slatko'], prep: 'brzo', time: '12 min' },
-        { suffix: '— brzi desert u čaši s keksima i svježim sirom', extra: ['keksi', 'svježi sir', 'vrhnje za kuhanje'], meal: ['slatko'], prep: 'brzo', time: '15 min' },
-        { suffix: '— domaća savijača od tankih kora iz pećnice', extra: ['kore za pitu', 'maslac', 'kiselo vrhnje'], meal: ['slatko', 'uzina'], prep: 'pecnica', time: '35 min' },
-        { suffix: '— mekani muffini s jogurtom za svaki dan', extra: ['brašno', 'jaja', 'jogurt', 'maslac'], meal: ['dorucak', 'uzina', 'slatko'], prep: 'pecnica', time: '25 min' },
-        { suffix: '— francuski tost (pohani kruh) na maslacu', extra: ['kruh', 'jaja', 'mlijeko', 'maslac'], meal: ['dorucak', 'slatko'], prep: 'brzo', time: '15 min' },
-        { suffix: '— kremasti puding od riže na mlijeku', extra: ['riža', 'mlijeko', 'maslac'], meal: ['dorucak', 'slatko'], prep: 'brzo', time: '25 min' },
-        { suffix: '— bezglutenske palačinke od zobenih pahuljica i jaja', extra: ['zobene pahuljice', 'jaja', 'mlijeko'], meal: ['dorucak', 'slatko'], prep: 'brzo', time: '15 min' },
-        { suffix: '— pečeni crumble s hrskavim posipom od zobi i maslaca', extra: ['zobene pahuljice', 'maslac', 'brašno'], meal: ['slatko'], prep: 'pecnica', time: '30 min' }
+        { hr: '— američke palačinke s jogurtom i preljevom', de: '— Fluffige Joghurt-Pancakes', extra: ['jaja', 'brašno', 'jogurt', 'mlijeko'], meal: ['dorucak', 'slatko'], prep: 'brzo', time: '20 min', kcal: 420 },
+        { hr: '— pečeni kolač iz pećnice s maslacem i jajima', de: '— Saftiger Rührkuchen aus dem Ofen', extra: ['jaja', 'brašno', 'maslac', 'mlijeko'], meal: ['slatko', 'uzina'], prep: 'pecnica', time: '35 min', kcal: 460 },
+        { hr: '— kremasta zobena kaša za brzi doručak', de: '— Cremiges Porridge für ein schnelles Frühstück', extra: ['zobene pahuljice', 'mlijeko', 'jogurt'], meal: ['dorucak'], prep: 'brzo', time: '10 min', kcal: 330 },
+        { hr: '— hrskavi jastučići od lisnatog tijesta', de: '— Knusprige Blätterteigtaschen', extra: ['lisnato tijesto', 'jaja', 'maslac'], meal: ['uzina', 'slatko'], prep: 'pecnica', time: '22 min', kcal: 410 },
+        { hr: '— topli griz na mlijeku s maslacem', de: '— Warmer Milchgrieß mit Butter', extra: ['griz', 'mlijeko', 'maslac'], meal: ['dorucak', 'slatko'], prep: 'brzo', time: '12 min', kcal: 350 },
+        { hr: '— brzi desert u čaši s keksima i svježim sirom', de: '— Schnelles Schichtdessert im Glas mit Frischkäse', extra: ['keksi', 'svježi sir', 'vrhnje za kuhanje'], meal: ['slatko'], prep: 'brzo', time: '15 min', kcal: 440 },
+        { hr: '— domaća savijača od tankih kora iz pećnice', de: '— Hausgemachter Strudel aus dem Backofen', extra: ['kore za pitu', 'maslac', 'kiselo vrhnje'], meal: ['slatko', 'uzina'], prep: 'pecnica', time: '35 min', kcal: 400 },
+        { hr: '— mekani muffini s jogurtom za svaki dan', de: '— Lockere Joghurt-Muffins für jeden Tag', extra: ['brašno', 'jaja', 'jogurt', 'maslac'], meal: ['dorucak', 'uzina', 'slatko'], prep: 'pecnica', time: '25 min', kcal: 380 },
+        { hr: '— francuski tost (pohani kruh) na maslacu', de: '— Goldbrauner French Toast in Butter gebraten', extra: ['kruh', 'jaja', 'mlijeko', 'maslac'], meal: ['dorucak', 'slatko'], prep: 'brzo', time: '15 min', kcal: 410 },
+        { hr: '— kremasti puding od riže na mlijeku', de: '— Cremiger Milchreispudding', extra: ['riža', 'mlijeko', 'maslac'], meal: ['dorucak', 'slatko'], prep: 'brzo', time: '25 min', kcal: 360 },
+        { hr: '— palačinke od zobenih pahuljica i jaja', de: '— Gesunde Haferflocken-Pfannkuchen', extra: ['zobene pahuljice', 'jaja', 'mlijeko'], meal: ['dorucak', 'slatko'], prep: 'brzo', time: '15 min', kcal: 340 },
+        { hr: '— pečeni crumble s hrskavim posipom od zobi i maslaca', de: '— Knuspriger Haferflocken-Crumble aus dem Ofen', extra: ['zobene pahuljice', 'maslac', 'brašno'], meal: ['slatko'], prep: 'pecnica', time: '30 min', kcal: 430 }
       ];
 
       for (const sb of sweetBases) {
@@ -1475,11 +1850,12 @@
           if (counter > 500) break;
           catalog.push({
             id: `gen-${counter++}`,
-            title: `${sb.base} ${ss.suffix}`,
+            title: { hr: `${sb.hr} ${ss.hr}`, de: `${sb.de} ${ss.de}` },
             section: 'sweet',
             mealTypes: ss.meal,
             prepStyle: ss.prep,
             time: ss.time,
+            kcal: ss.kcal,
             emoji: sb.emoji,
             ingredients: [sb.ing, ...ss.extra]
           });
@@ -1491,19 +1867,86 @@
 
     const INITIAL_RECIPES = buildFull500Catalog();
 
+    function getRecipeTitle(recipe) {
+      if (typeof recipe.title === 'object' && recipe.title !== null) {
+        return recipe.title[currentLang] || recipe.title.hr || '';
+      }
+      return recipe.title || '';
+    }
+
     // =========================================================================
-    // 3. GENERATOR DETALJNIH UPUTA U 5 KORAKA I SAVJETA KUHARA
+    // 4. GENERATOR DETALJNIH UPUTA U 5 KORAKA I SAVJETA KUHARA (HR + DE)
     // =========================================================================
     function getDetailedSteps(recipe) {
       if (recipe.steps && recipe.steps.length >= 4) {
         return recipe.steps;
       }
 
-      const ings = recipe.ingredients;
-      const mainIng = ings[0] || 'glavnu namirnicu';
-      const secondIng = ings[1] || 'ostale sastojke';
-      const restIngs = ings.slice(2).join(', ') || 'začine po želji';
+      const translatedIngs = recipe.ingredients.map(i => getIngredientDisplayName(i));
+      const mainIng = translatedIngs[0] || (currentLang === 'de' ? 'Hauptzutat' : 'glavnu namirnicu');
+      const secondIng = translatedIngs[1] || (currentLang === 'de' ? 'weitere Zutaten' : 'ostale sastojke');
+      const restIngs = translatedIngs.slice(2).join(', ') || (currentLang === 'de' ? 'Gewürze nach Geschmack' : 'začine po želji');
 
+      if (currentLang === 'de') {
+        if (recipe.section === 'sweet') {
+          if (recipe.prepStyle === 'pecnica') {
+            return [
+              `Vorbereitung von Zutaten und Backofen: Heize den Backofen auf 180 °C vor und lege eine Backform mit Backpapier aus oder fette sie leicht mit Butter ein. Bereite ${mainIng} und ${secondIng} bei Zimmertemperatur vor.`,
+              `Teig zubereiten: Verrühre die flüssigen Zutaten (${restIngs}) in einer großen Schüssel schaumig und hebe dann nach und nach die trockenen Zutaten unter, bis ein glatter, klümpchenfreier Teig entsteht.`,
+              `Schichten und Füllen: Verteile die Masse gleichmäßig in der Form und gib die vorbereiteten Stücke (${mainIng} und ${secondIng}) hinzu, damit sich alle Aromen harmonisch verbinden.`,
+              `Goldbraun backen: Backe das Gebäck 25 bis 40 Minuten (je nach Höhe), bis die Oberfläche goldbraun ist und bei der Stäbchenprobe kein Teig mehr kleben bleibt.`,
+              `Abkühlen und Servieren: Lasse den Kuchen vor dem Anschneiden mindestens 10 Minuten ruhen, damit er stabil bleibt, und serviere ihn warm oder kalt nach Belieben.`
+            ];
+          }
+          return [
+            `Arbeitsfläche und Zutaten vorbereiten: Wiege und bereite ${mainIng}, ${secondIng} sowie die übrigen Zutaten (${restIngs}) vor, damit bei der schnellen Zubereitung alles griffbereit ist.`,
+            `Basis anrühren: Verrühre die Grundzutaten in einer tiefen Schüssel mit dem Schneebesen oder Mixer, bis eine völlig glatte, seidige Masse entsteht.`,
+            `Sanftes Garen: Erhitze eine Pfanne oder einen Topf auf mittlerer bis niedriger Stufe, gib die Masse hinein und gare sie unter regelmäßigem Rühren, damit nichts anbrennt.`,
+            `Aromen und Früchte hinzufügen: Hebe kurz vor Ende ${mainIng} und ${secondIng} unter, damit sie ihre natürliche Süße entfalten und die Textur saftig bleibt.`,
+            `Servieren: Sofort warm und duftend servieren, nach Wunsch mit einer Prise Zimt, Honig oder frischen Früchten garnieren.`
+          ];
+        }
+
+        if (recipe.prepStyle === 'na_zlicu') {
+          return [
+            `Gemüse und Fleisch vorbereiten: Wasche, putze und schneide alle Zutaten (${translatedIngs.join(', ')}) in gleichmäßige Würfel, damit sie gleichzeitig gar werden.`,
+            `Aromatische Basis anschwitzen: Erhitze etwas Öl oder Butter in einem großen Topf und dünste Zwiebeln und Knoblauch 5–7 Minuten bei mittlerer Hitze glasig an.`,
+            `Hauptzutaten anbraten: Gib ${mainIng} und ${secondIng} hinzu, brate alles unter Rühren kurz von allen Seiten an und würze mit Salz, Pfeffer und edelsüßem Paprikapulver.`,
+            `Langsam köcheln lassen: Gieße heiße Brühe oder Wasser an, bis alle Zutaten bedeckt sind, reduziere die Hitze und lasse den Eintopf halb abgedeckt weich köcheln.`,
+            `Abschmecken und Ruhen lassen: Prüfe zum Schluss Konsistenz und Würze, schalte den Herd aus und lasse das Gericht 5–10 Minuten zugedeckt ziehen, bevor es in tiefen Tellern serviert wird.`
+          ];
+        }
+
+        if (recipe.prepStyle === 'tjestenina_rizoto') {
+          return [
+            `Zutaten rechtzeitig schneiden: Schneide ${mainIng} und ${secondIng} in mundgerechte Stücke und stelle die übrigen Zutaten (${restIngs}) neben den Herd, da die Zubereitung zügig geht.`,
+            `Basis garen (Pasta oder Risotto): Koche Nudeln oder Gnocchi in reichlich kochendem Salzwasser bissfest (al dente); für Risotto halte heiße Gemüse- oder Fleischbrühe bereit.`,
+            `Würzige Sauce zubereiten: Brate ${mainIng} und ${secondIng} in einer breiten Pfanne bei mittlerer Hitze an, bis sie leicht gebräunt sind und ihr Aroma entfalten.`,
+            `Aromen in der Pfanne verbinden: Gib die abgetropfte Pasta (mit etwas Nudelwasser) oder den nach und nach mit Brühe aufgegossenen Reis hinzu, füge ${restIngs} bei und schwenke alles 2–3 Minuten.`,
+            `Cremiges Finish: Nimm die Pfanne vom Herd, rühre etwas Butter oder geriebenen Käse für volle Cremigkeit unter und serviere das Gericht sofort heiß.`
+          ];
+        }
+
+        if (recipe.prepStyle === 'pecnica') {
+          return [
+            `Backofen vorheizen und Form vorbereiten: Heize den Backofen auf 190–200 °C vor und fette eine Auflaufform oder ein Backblech leicht mit Öl ein.`,
+            `Zutaten schneiden und würzen: Schneide ${mainIng}, ${secondIng} und die übrigen Zutaten (${restIngs}), vermenge sie in einer Schüssel gründlich mit Gewürzen und etwas Öl.`,
+            `In die Form schichten: Verteile die Zutaten gleichmäßig in der Auflaufform, ohne sie zu dicht zu stapeln, damit sie rundum schön bräunen.`,
+            `Im Ofen backen: Backe das Gericht zuerst abgedeckt, damit es saftig bleibt, und entferne die Abdeckung für die letzten 10–15 Minuten für eine goldene Kruste.`,
+            `Kurz ruhen lassen: Nimm die Form aus dem Ofen, lasse das Gericht 5 Minuten ruhen und serviere es mit einem frischen Beilagensalat.`
+          ];
+        }
+
+        return [
+          `Schnelle Vorbereitung: Wasche und schneide ${mainIng}, ${secondIng} sowie die restlichen Zutaten (${restIngs}) in dünne Streifen oder kleine Würfel für eine kurze Garzeit.`,
+          `Pfanne vorheizen: Erhitze eine breite Pfanne mit etwas Olivenöl oder Butter auf mittelhoher Stufe.`,
+          `Hauptzutaten anbraten: Gib ${mainIng} und ${secondIng} in die heiße Pfanne, würze mit Salz und Pfeffer und brate sie unter Wenden goldbraun an.`,
+          `Sauce und Beilagen ergänzen: Reduziere die Hitze, gib die übrigen Zutaten (${restIngs}) dazu und schmore alles 3–5 Minuten, bis sich die Aromen verbinden.`,
+          `Servieren: Sofort heiß servieren und nach Geschmack mit frischen Kräutern oder ein paar Spritzern Zitronensaft verfeinern.`
+        ];
+      }
+
+      // HRVATSKI POSTUPAK (5 KORAKA)
       if (recipe.section === 'sweet') {
         if (recipe.prepStyle === 'pecnica') {
           return [
@@ -1525,7 +1968,7 @@
 
       if (recipe.prepStyle === 'na_zlicu') {
         return [
-          `Priprema povrća i mesa: Sve namirnice (${ings.join(', ')}) dobro operi, očisti i nareži na podjednake kockice kako bi se ravnomjerno skuhale.`,
+          `Priprema povrća i mesa: Sve namirnice (${translatedIngs.join(', ')}) dobro operi, očisti i nareži na podjednake kockice kako bi se ravnomjerno skuhale.`,
           `Dinstanje aromatične baze: U dubokom loncu zagrij malo ulja ili maslaca, pa na srednjoj vatri pirjaj luk i češnjak 5–7 minuta dok ne postanu staklasti i mirisni.`,
           `Zatvaranje glavnih sastojaka: Dodaj ${mainIng} i ${secondIng}, kratko zapeci sa svih strana uz miješanje te začini solju, paprom i crvenom paprikom.`,
           `Polagano krčkanje na žlicu: Podlij toplom vodom ili temeljcem tako da svi sastojci budu prekriveni, smanji vatru i kuhaj polupokriveno dok sve potpuno ne omekša.`,
@@ -1563,6 +2006,22 @@
     }
 
     function getChefTip(recipe) {
+      if (currentLang === 'de') {
+        if (recipe.section === 'sweet') {
+          return 'Eine kleine Prise Salz in jedem süßen Teig oder jeder Creme hebt das Aroma von Schokolade, Früchten und Vanille noch intensiver hervor.';
+        }
+        if (recipe.prepStyle === 'tjestenina_rizoto') {
+          return 'Hebe immer eine halbe Tasse vom stärkehaltigen Nudelwasser auf — gib es am Ende in die Sauce für perfekte Cremigkeit ohne Klümpchen.';
+        }
+        if (recipe.prepStyle === 'na_zlicu') {
+          return 'Eintöpfe und Gulasch schmecken noch besser, wenn sie vor dem Servieren 15 Minuten ruhen oder am nächsten Tag aufgewärmt werden.';
+        }
+        if (recipe.prepStyle === 'pecnica') {
+          return 'Schalte in den letzten 5 Minuten die Grillfunktion des Backofens ein, damit Käse oder Kruste besonders knusprig werden.';
+        }
+        return 'Überfülle die Pfanne nicht auf einmal — lasse etwas Platz zwischen den Stücken, damit alles schön anbrät statt im eigenen Saft zu dünsten.';
+      }
+
       if (recipe.section === 'sweet') {
         return 'Prstohvat soli u svakom slatkom tijestu ili kremi dodatno naglašava aromu čokolade, voća i vanilije.';
       }
@@ -1579,7 +2038,7 @@
     }
 
     // =========================================================================
-    // 4. STANJE APLIKACIJE I UČITAVANJE SPREMLJENIH PODATAKA
+    // 5. STANJE APLIKACIJE I UČITAVANJE SPREMLJENIH PODATAKA
     // =========================================================================
     let selectedIngredients = new Set();
     let ingredientSearchQuery = '';
@@ -1616,7 +2075,6 @@
       if (savedFavs) favoriteIds = new Set(JSON.parse(savedFavs));
     } catch (e) {}
 
-    const DAYS_OF_WEEK = ['Ponedjeljak', 'Utorak', 'Srijeda', 'Četvrtak', 'Petak', 'Subota', 'Nedjelja'];
     let weeklyPlan = {};
     try {
       const savedPlan = localStorage.getItem(STORAGE_KEY_PLANNER);
@@ -1632,14 +2090,201 @@
     let timerSeconds = 25 * 60;
     let timerInterval = null;
     let timerRunning = false;
-    let timerRecipeTitle = '';
+    let timerRecipeRef = null;
 
     function getAllRecipes() {
       return [...customRecipes, ...INITIAL_RECIPES];
     }
 
     // =========================================================================
-    // 5. TOAST OBAVIJESTI I ADMIN PROVJERA
+    // 6. POTPUNO AŽURIRANJE CIJELOG SUČELJA PRI PROMJENI JEZIKA (HR <-> DE)
+    // =========================================================================
+    function applyLanguageToEntireApp() {
+      document.documentElement.lang = currentLang;
+      document.title = currentLang === 'de'
+        ? 'Was kochen wir heute? — Intelligenter Essensplaner'
+        : 'Što kuhati danas? — Pametni planer obroka';
+
+      // Vizualni isticaj aktivnog jezika na gumbu 🌐 🇭🇷 HR | 🇩🇪 DE
+      const pillHr = document.getElementById('lang-pill-hr');
+      const pillDe = document.getElementById('lang-pill-de');
+      if (currentLang === 'hr') {
+        pillHr.className = 'px-1.5 py-0.5 rounded-lg bg-olive-600 text-white transition-all';
+        pillDe.className = 'px-1.5 py-0.5 rounded-lg text-stone-600 transition-all';
+      } else {
+        pillDe.className = 'px-1.5 py-0.5 rounded-lg bg-olive-600 text-white transition-all';
+        pillHr.className = 'px-1.5 py-0.5 rounded-lg text-stone-600 transition-all';
+      }
+
+      // Zaglavlje
+      document.getElementById('app-title').textContent = t('appTitle');
+      document.getElementById('app-subtitle').textContent = t('appSubtitle');
+      document.getElementById('lbl-install').textContent = t('install');
+      document.getElementById('lbl-shopping').textContent = t('shopping');
+      document.getElementById('lbl-planner').textContent = t('planner');
+      document.getElementById('lbl-cloud').textContent = t('cloud');
+      document.getElementById('lbl-surprise').textContent = t('surprise');
+      document.getElementById('lbl-add-recipe').textContent = t('addRecipe');
+      updateAdminUI();
+
+      // Lijevi stupac (Frižider)
+      document.getElementById('lbl-fridge-title').textContent = t('fridgeTitle');
+      document.getElementById('lbl-selected-prefix').textContent = t('selectedPrefix');
+      document.getElementById('lbl-selected-suffix').textContent = t('selectedSuffix');
+      document.getElementById('btn-clear-ingredients').textContent = t('clearAll');
+      document.getElementById('ingredient-search').placeholder = t('ingSearchPlaceholder');
+
+      // Desni stupac (Filteri)
+      document.getElementById('lbl-suggestions-title').textContent = t('suggestionsTitle');
+      document.getElementById('mode-all').textContent = t('modeAll');
+      document.getElementById('mode-match').textContent = t('modeMatch');
+      document.getElementById('pill-sec-all').textContent = t('secAll');
+      document.getElementById('pill-sec-veg').textContent = t('secVeg');
+      document.getElementById('pill-sec-meat').textContent = t('secMeat');
+      document.getElementById('pill-sec-sweet').textContent = t('secSweet');
+      document.getElementById('lbl-fav-pill').textContent = t('secFav');
+      document.getElementById('recipe-search').placeholder = t('recipeSearchPlaceholder');
+
+      // Padajući izbornici
+      document.getElementById('lbl-filter-meal').textContent = t('lblMealType');
+      const selMeal = document.getElementById('filter-meal-type');
+      selMeal.options[0].text = t('optMealAll');
+      selMeal.options[1].text = t('optMealBreakfast');
+      selMeal.options[2].text = t('optMealLunch');
+      selMeal.options[3].text = t('optMealSnack');
+      selMeal.options[4].text = t('optMealSweet');
+
+      document.getElementById('lbl-filter-prep').textContent = t('lblPrepStyle');
+      const selPrep = document.getElementById('filter-prep-style');
+      selPrep.options[0].text = t('optPrepAll');
+      selPrep.options[1].text = t('optPrepFast');
+      selPrep.options[2].text = t('optPrepSpoon');
+      selPrep.options[3].text = t('optPrepPasta');
+      selPrep.options[4].text = t('optPrepOven');
+
+      document.getElementById('lbl-filter-diet').textContent = t('lblDiet');
+      const selDiet = document.getElementById('filter-diet');
+      selDiet.options[0].text = t('optDietAll');
+      selDiet.options[1].text = t('optDietNoMeat');
+      selDiet.options[2].text = t('optDietWithMeat');
+
+      document.getElementById('lbl-active-filters').textContent = t('activeFilters');
+      document.getElementById('btn-reset-dropdowns').textContent = t('resetFilters');
+      document.getElementById('lbl-empty-title').textContent = t('emptyTitle');
+      document.getElementById('lbl-empty-desc').textContent = t('emptyDesc');
+      document.getElementById('btn-empty-reset').textContent = t('emptyResetBtn');
+
+      // Modal detalja recepta
+      document.getElementById('lbl-timer-title').textContent = t('timerTitle');
+      document.getElementById('lbl-modal-fav').textContent = t('modalFav');
+      document.getElementById('lbl-modal-ings-title').textContent = t('modalIngsTitle');
+      document.getElementById('lbl-modal-steps-title').textContent = t('modalStepsTitle');
+      document.getElementById('lbl-chef-tip-title').textContent = t('chefTipTitle');
+      document.getElementById('btn-delete-recipe').textContent = t('deleteRecipeBtn');
+      document.getElementById('btn-modal-done').textContent = t('closeBtn');
+
+      const planDaySelect = document.getElementById('modal-plan-day');
+      const currentPlanVal = planDaySelect.value;
+      planDaySelect.innerHTML = `<option value="">${t('planSelectPlaceholder')}</option>` +
+        t('days').map((dayLabel, idx) => `<option value="${idx}">${dayLabel}</option>`).join('');
+      planDaySelect.value = currentPlanVal;
+
+      // Modal Admin prijave
+      document.getElementById('lbl-auth-title').textContent = t('authTitle');
+      document.getElementById('lbl-auth-desc').textContent = t('authDesc');
+      document.getElementById('lbl-auth-user').textContent = t('authUserLbl');
+      document.getElementById('auth-username').placeholder = t('authUserPh');
+      document.getElementById('lbl-auth-pin').textContent = t('authPinLbl');
+      document.getElementById('auth-pin').placeholder = t('authPinPh');
+      document.getElementById('auth-error').textContent = t('authError');
+      document.getElementById('btn-auth-submit').textContent = t('authSubmit');
+
+      // Modal dodavanja recepta
+      document.getElementById('lbl-add-modal-title').textContent = t('addModalTitle');
+      document.getElementById('lbl-add-modal-desc').textContent = t('addModalDesc');
+      document.getElementById('lbl-new-title').textContent = t('newTitleLbl');
+      document.getElementById('new-title').placeholder = t('newTitlePh');
+      document.getElementById('lbl-new-section').textContent = t('newSecLbl');
+      const newSec = document.getElementById('new-section');
+      newSec.options[0].text = t('newSecVeg');
+      newSec.options[1].text = t('newSecMeat');
+      newSec.options[2].text = t('newSecSweet');
+
+      document.getElementById('lbl-new-meal').textContent = t('newMealLbl');
+      const newMeal = document.getElementById('new-meal-type');
+      newMeal.options[0].text = t('optMealLunch');
+      newMeal.options[1].text = t('optMealBreakfast');
+      newMeal.options[2].text = t('optMealSnack');
+      newMeal.options[3].text = t('optMealSweet');
+
+      document.getElementById('lbl-new-prep').textContent = t('newPrepLbl');
+      const newPrep = document.getElementById('new-prep-style');
+      newPrep.options[0].text = t('optPrepFast');
+      newPrep.options[1].text = t('optPrepSpoon');
+      newPrep.options[2].text = t('optPrepPasta');
+      newPrep.options[3].text = t('optPrepOven');
+
+      document.getElementById('lbl-new-time').textContent = t('newTimeLbl');
+      document.getElementById('lbl-new-ings').textContent = t('newIngsLbl');
+      document.getElementById('new-ingredients').placeholder = t('newIngsPh');
+      document.getElementById('lbl-new-steps').textContent = t('newStepsLbl');
+      document.getElementById('new-steps').placeholder = t('newStepsPh');
+      document.getElementById('btn-cancel-add').textContent = t('cancelBtn');
+      document.getElementById('btn-save-new-recipe').textContent = t('saveRecipeBtn');
+
+      // Modal Kupovina
+      document.getElementById('lbl-shop-modal-title').textContent = t('shopTitle');
+      document.getElementById('lbl-shop-modal-desc').textContent = t('shopDesc');
+      document.getElementById('shopping-new-item').placeholder = t('shopInputPh');
+      document.getElementById('btn-clear-bought').textContent = t('clearBoughtBtn');
+      document.getElementById('btn-copy-shopping').textContent = t('copyBtn');
+
+      // Modal Tjedni planer
+      document.getElementById('lbl-plan-modal-title').textContent = t('planTitle');
+      document.getElementById('lbl-plan-modal-desc').textContent = t('planDesc');
+      document.getElementById('btn-planner-autofill').textContent = t('planAutofillBtn');
+      document.getElementById('btn-planner-clear').textContent = t('planClearBtn');
+      document.getElementById('btn-planner-to-shop').textContent = t('planToShopBtn');
+
+      // Modal Cloud
+      document.getElementById('lbl-cloud-title').textContent = t('cloudTitle');
+      document.getElementById('lbl-cloud-desc').textContent = t('cloudDesc');
+      document.getElementById('lbl-cloud-guide').innerHTML = t('cloudGuideHtml');
+      document.getElementById('btn-cloud-disconnect').textContent = t('cloudDisconnectBtn');
+      document.getElementById('btn-cloud-save').textContent = t('cloudSaveBtn');
+
+      // Modal PWA
+      document.getElementById('lbl-pwa-title').textContent = t('pwaTitle');
+      document.getElementById('lbl-pwa-desc').textContent = t('pwaDesc');
+      document.getElementById('lbl-pwa-native-btn').textContent = t('pwaNativeBtn');
+      document.getElementById('lbl-pwa-guides').innerHTML = t('pwaGuidesHtml');
+      document.getElementById('btn-pwa-ok').textContent = t('pwaOkBtn');
+
+      // Lebdeći tajmer
+      document.getElementById('btn-floating-timer-stop').textContent = t('timerStop');
+      updateTimerDisplays();
+
+      // Ponovno iscrtaj sve dinamičke dijelove
+      renderIngredients();
+      renderRecipes();
+      renderShoppingList();
+      renderWeeklyPlanner();
+      if (activeModalRecipe && !recipeModal.classList.contains('hidden')) {
+        openRecipeModal(activeModalRecipe);
+      }
+    }
+
+    document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+      currentLang = currentLang === 'hr' ? 'de' : 'hr';
+      try {
+        localStorage.setItem(STORAGE_KEY_LANG, currentLang);
+      } catch (e) {}
+      applyLanguageToEntireApp();
+      showToast(t('toasts').langSwitched, '🌐');
+    });
+
+    // =========================================================================
+    // 7. TOAST OBAVIJESTI I ADMIN PROVJERA
     // =========================================================================
     let toastTimeout = null;
     function showToast(message, icon = '✅') {
@@ -1661,7 +2306,7 @@
 
       if (isAdminUnlocked) {
         lockIcon.textContent = '🔓';
-        statusText.textContent = 'Nagato • Otključano';
+        statusText.textContent = t('adminUnlocked');
         btnCloud.classList.remove('hidden');
         btnCloud.classList.add('flex');
         btnAdmin.classList.remove(
@@ -1672,7 +2317,7 @@
         );
       } else {
         lockIcon.textContent = '🔒';
-        statusText.textContent = 'Admin';
+        statusText.textContent = t('adminLocked');
         btnCloud.classList.add('hidden');
         btnCloud.classList.remove('flex');
         btnAdmin.classList.add(
@@ -1697,7 +2342,7 @@
     }
 
     // =========================================================================
-    // 6. PRIKAZ I FILTRIRANJE NAMIRNICA (LIJEVI STUPAC)
+    // 8. PRIKAZ I FILTRIRANJE NAMIRNICA (LIJEVI STUPAC)
     // =========================================================================
     function renderIngredients() {
       const container = document.getElementById('ingredients-container');
@@ -1708,7 +2353,9 @@
 
       INGREDIENT_CATEGORIES.forEach(cat => {
         const filteredItems = cat.items.filter(item =>
-          item.name.toLowerCase().includes(query) || item.id.toLowerCase().includes(query)
+          item.name.hr.toLowerCase().includes(query) ||
+          item.name.de.toLowerCase().includes(query) ||
+          item.id.toLowerCase().includes(query)
         );
         if (filteredItems.length === 0) return;
         anyVisible = true;
@@ -1718,7 +2365,7 @@
 
         const heading = document.createElement('h3');
         heading.className = 'text-[11px] font-bold uppercase tracking-wider text-stone-400';
-        heading.textContent = cat.title;
+        heading.textContent = cat.title[currentLang];
         block.appendChild(heading);
 
         const grid = document.createElement('div');
@@ -1733,7 +2380,7 @@
               ? 'bg-olive-600 text-white border-olive-600 shadow-2xs'
               : 'bg-stone-50 hover:bg-olive-50 text-stone-700 border-stone-200/80'
           }`;
-          btn.innerHTML = `<span>${item.emoji}</span><span>${item.name}</span>`;
+          btn.innerHTML = `<span>${item.emoji}</span><span>${item.name[currentLang]}</span>`;
           btn.addEventListener('click', () => {
             if (selectedIngredients.has(item.id)) {
               selectedIngredients.delete(item.id);
@@ -1754,7 +2401,7 @@
       if (!anyVisible) {
         container.innerHTML = `
           <p class="text-xs text-stone-400 text-center py-6">
-            Nema namirnice pod pojmom „${ingredientSearchQuery}“.
+            ${t('noIngFound')(ingredientSearchQuery)}
           </p>
         `;
       }
@@ -1772,7 +2419,7 @@
     }
 
     // =========================================================================
-    // 7. IZRAČUN PODUDARANJA I RENDERIRANJE RECEPATA PO SEKCIJAMA
+    // 9. IZRAČUN PODUDARANJA I RENDERIRANJE RECEPATA PO SEKCIJAMA
     // =========================================================================
     function evaluateRecipeMatch(recipe) {
       const total = recipe.ingredients.length;
@@ -1788,14 +2435,8 @@
     }
 
     function getMealBadgeLabel(recipe) {
-      const map = {
-        dorucak: 'Doručak',
-        rucak: 'Ručak',
-        uzina: 'Užina',
-        slatko: 'Slatko'
-      };
       const first = (recipe.mealTypes && recipe.mealTypes[0]) || 'rucak';
-      return map[first] || 'Ručak';
+      return t('mealLabels')[first] || t('mealLabels').rucak;
     }
 
     function createRecipeCard(recipe, match) {
@@ -1805,11 +2446,12 @@
       let statusBadge = '';
       if (selectedIngredients.size > 0) {
         if (match.missingCount === 0) {
-          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Imaš sve sastojke</span>`;
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">${t('badgeAllIngs')}</span>`;
         } else if (match.missingCount === 1) {
-          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Fali 1: ${match.missingList[0]}</span>`;
+          const missingLabel = getIngredientDisplayName(match.missingList[0]);
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">${t('badgeMissingOne')(missingLabel)}</span>`;
         } else {
-          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600">Imaš ${match.haveCount}/${match.total}</span>`;
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600">${t('badgeHaveCount')(match.haveCount, match.total)}</span>`;
         }
       }
 
@@ -1827,14 +2469,14 @@
                 <span class="text-[11px] font-medium text-stone-500">
                   ⏱️ ${recipe.time}
                 </span>
+                ${recipe.kcal ? `<span class="text-[11px] font-medium text-stone-400">• ${recipe.kcal} kcal</span>` : ''}
               </div>
             </div>
             <div class="flex items-center gap-1.5">
-              ${recipe.isCustom ? '<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-terracotta-50 text-terracotta-600 border border-terracotta-100">Tvoj recept</span>' : ''}
+              ${recipe.isCustom ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-terracotta-50 text-terracotta-600 border border-terracotta-100">${t('customRecipeTag')}</span>` : ''}
               <button
                 type="button"
                 data-fav-id="${recipe.id}"
-                title="Spremi u favorite"
                 class="card-fav-btn w-8 h-8 rounded-xl bg-stone-50 hover:bg-rose-50 border border-stone-200/80 flex items-center justify-center text-sm transition-transform active:scale-90 cursor-pointer shrink-0"
               >
                 ${favoriteIds.has(recipe.id) ? '❤️' : '🤍'}
@@ -1845,19 +2487,20 @@
           ${statusBadge ? `<div>${statusBadge}</div>` : ''}
 
           <h3 class="text-sm sm:text-base font-bold text-stone-900 group-hover:text-olive-700 transition-colors leading-snug">
-            ${recipe.title}
+            ${getRecipeTitle(recipe)}
           </h3>
 
           <div class="flex flex-wrap gap-1.5">
             ${recipe.ingredients.map(ing => {
               const owned = selectedIngredients.has(ing);
+              const label = getIngredientDisplayName(ing);
               return `
-                <span class="px-2 py-0.5 rounded-lg text-[11px] capitalize ${
+                <span class="px-2 py-0.5 rounded-lg text-[11px] ${
                   owned
                     ? 'bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200/70'
                     : 'bg-stone-50 text-stone-600 border border-stone-200/60'
                 }">
-                  ${owned ? '✓ ' : ''}${ing}
+                  ${owned ? '✓ ' : ''}${label}
                 </span>
               `;
             }).join('')}
@@ -1865,7 +2508,7 @@
         </div>
 
         <div class="pt-2.5 border-t border-stone-100 flex items-center justify-between text-xs font-semibold text-olive-700">
-          <span>Pogledaj detaljni postupak (5 koraka)</span>
+          <span>${t('viewStepsLink')}</span>
           <span class="group-hover:translate-x-1 transition-transform">→</span>
         </div>
       `;
@@ -1891,24 +2534,20 @@
       const allEvaluated = getAllRecipes()
         .map(recipe => ({ recipe, match: evaluateRecipeMatch(recipe) }))
         .filter(({ recipe, match }) => {
-          // 1. Sekcija ili Favoriti
           if (filterSection === 'favorites') {
             if (!favoriteIds.has(recipe.id)) return false;
           } else if (filterSection !== 'all' && recipe.section !== filterSection) {
             return false;
           }
 
-          // 2. Vrsta obroka
           if (filterMealType !== 'all' && !(recipe.mealTypes || []).includes(filterMealType)) {
             return false;
           }
 
-          // 3. Način pripreme
           if (filterPrepStyle !== 'all' && recipe.prepStyle !== filterPrepStyle) {
             return false;
           }
 
-          // 4. Sa / bez mesa
           if (filterDiet === 'bez_mesa' && recipe.section === 'meat_fish') {
             return false;
           }
@@ -1916,14 +2555,16 @@
             return false;
           }
 
-          // 5. Tražilica po nazivu ili sastojku
           if (query) {
-            const inTitle = recipe.title.toLowerCase().includes(query);
-            const inIngs = recipe.ingredients.some(i => i.toLowerCase().includes(query));
+            const titleHr = (typeof recipe.title === 'object' ? recipe.title.hr : recipe.title || '').toLowerCase();
+            const titleDe = (typeof recipe.title === 'object' ? recipe.title.de : recipe.title || '').toLowerCase();
+            const inTitle = titleHr.includes(query) || titleDe.includes(query);
+            const inIngs = recipe.ingredients.some(i =>
+              i.toLowerCase().includes(query) || getIngredientDisplayName(i).toLowerCase().includes(query)
+            );
             if (!inTitle && !inIngs) return false;
           }
 
-          // 6. Način prikaza (Mogu kuhati: 0-1 fali)
           if (viewMode === 'match' && selectedIngredients.size > 0) {
             if (match.haveCount === 0 || match.missingCount > 1) return false;
           }
@@ -1931,7 +2572,6 @@
           return true;
         });
 
-      // Sortiranje po podudaranju namirnica kad su odabrane
       if (selectedIngredients.size > 0) {
         allEvaluated.sort((a, b) => {
           if (a.match.missingCount !== b.match.missingCount) {
@@ -1941,9 +2581,8 @@
         });
       }
 
-      subtitle.textContent = `Prikazano ${allEvaluated.length} od ukupno ${getAllRecipes().length} recepata`;
+      subtitle.textContent = t('resultsCount')(allEvaluated.length, getAllRecipes().length);
 
-      // Pokaži ili sakrij traku za poništavanje filtara
       const hasExtraFilters =
         filterSection !== 'all' ||
         filterMealType !== 'all' ||
@@ -1969,14 +2608,11 @@
       }
       emptyState.classList.add('hidden');
 
-      const sectionsMeta = [
-        { key: 'veg', title: '🥗 Vegetarijanska jela', desc: 'Bez mesa i ribe — lagano, hranjivo i puno okusa' },
-        { key: 'meat_fish', title: '🍗 Jela s mesom i ribom', desc: 'Piletina, puretina, junetina, teletina, janjetina i morski specijaliteti (bez svinjetine)' },
-        { key: 'sweet', title: '🥞 Slatka jela i deserti', desc: 'Domaći kolači, palačinke, pite i slatki doručci' }
-      ];
+      const secHeadings = t('secHeadings');
+      const sectionKeys = ['veg', 'meat_fish', 'sweet'];
 
-      sectionsMeta.forEach(sec => {
-        const itemsInSec = allEvaluated.filter(x => x.recipe.section === sec.key);
+      sectionKeys.forEach(secKey => {
+        const itemsInSec = allEvaluated.filter(x => x.recipe.section === secKey);
         if (itemsInSec.length === 0) return;
 
         const secBlock = document.createElement('div');
@@ -1986,11 +2622,11 @@
         headerDiv.className = 'flex flex-wrap items-center justify-between gap-2 px-1';
         headerDiv.innerHTML = `
           <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-stone-900">${sec.title}</h3>
-            <p class="text-xs text-stone-500">${sec.desc}</p>
+            <h3 class="text-base sm:text-lg font-extrabold text-stone-900">${secHeadings[secKey].title}</h3>
+            <p class="text-xs text-stone-500">${secHeadings[secKey].desc}</p>
           </div>
           <span class="px-3 py-1 rounded-full text-xs font-bold bg-olive-50 text-olive-700 border border-olive-200/70">
-            ${itemsInSec.length} recepata
+            ${t('recipesBadge')(itemsInSec.length)}
           </span>
         `;
         secBlock.appendChild(headerDiv);
@@ -1998,7 +2634,6 @@
         const grid = document.createElement('div');
         grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
 
-        // Prikaz prvih 30 u sekciji uz gumb "Prikaži sve" ako ih ima više (radi brzine na mobitelu)
         const initialLimit = 30;
         const initialSlice = itemsInSec.slice(0, initialLimit);
         initialSlice.forEach(({ recipe, match }) => {
@@ -2013,7 +2648,7 @@
           const moreBtn = document.createElement('button');
           moreBtn.type = 'button';
           moreBtn.className = 'px-4 py-2 rounded-xl bg-white hover:bg-olive-50 text-olive-700 border border-stone-200 text-xs font-semibold shadow-2xs transition-all cursor-pointer';
-          moreBtn.textContent = `Prikaži preostalih ${itemsInSec.length - initialLimit} recepata u ovoj sekciji ↓`;
+          moreBtn.textContent = t('showMoreBtn')(itemsInSec.length - initialLimit);
           moreBtn.addEventListener('click', () => {
             itemsInSec.slice(initialLimit).forEach(({ recipe, match }) => {
               grid.appendChild(createRecipeCard(recipe, match));
@@ -2029,7 +2664,7 @@
     }
 
     // =========================================================================
-    // 8. MODAL DETALJA RECEPTA
+    // 10. MODAL DETALJA RECEPTA
     // =========================================================================
     const recipeModal = document.getElementById('recipe-modal');
 
@@ -2039,12 +2674,20 @@
       document.getElementById('modal-emoji').textContent = recipe.emoji || '🍽️';
       document.getElementById('modal-category').textContent = getMealBadgeLabel(recipe);
       document.getElementById('modal-time').textContent = `⏱️ ${recipe.time}`;
-      document.getElementById('modal-title').textContent = recipe.title;
+      const kcalEl = document.getElementById('modal-kcal');
+      if (recipe.kcal) {
+        kcalEl.textContent = `🔥 ${recipe.kcal} kcal`;
+        kcalEl.classList.remove('hidden');
+      } else {
+        kcalEl.classList.add('hidden');
+      }
+      document.getElementById('modal-title').textContent = getRecipeTitle(recipe);
 
       // Sastojci
       const ingList = document.getElementById('modal-ingredients');
       ingList.innerHTML = recipe.ingredients.map(ing => {
         const owned = selectedIngredients.has(ing);
+        const label = getIngredientDisplayName(ing);
         return `
           <li class="flex items-center gap-2 px-3 py-1.5 rounded-xl border ${
             owned
@@ -2052,14 +2695,14 @@
               : 'bg-white border-stone-200/80 text-stone-700'
           }">
             <span>${owned ? '✅' : '▫️'}</span>
-            <span class="capitalize">${ing}</span>
+            <span>${label}</span>
           </li>
         `;
       }).join('');
 
       // Koraci pripreme
       const steps = getDetailedSteps(recipe);
-      document.getElementById('modal-steps-count').textContent = `${steps.length} koraka`;
+      document.getElementById('modal-steps-count').textContent = t('stepsCount')(steps.length);
       const stepsEl = document.getElementById('modal-steps');
       stepsEl.innerHTML = steps.map((stepText, idx) => `
         <li class="flex items-start gap-3 bg-stone-50/70 p-3 rounded-2xl border border-stone-200/60">
@@ -2073,7 +2716,7 @@
       // Savjet kuhara
       document.getElementById('modal-tip-text').textContent = getChefTip(recipe);
 
-      // Gumb za brisanje (prikazuje se za vlastite recepte)
+      // Gumb za brisanje
       const deleteBtn = document.getElementById('btn-delete-recipe');
       if (recipe.isCustom) {
         deleteBtn.classList.remove('hidden');
@@ -2081,25 +2724,25 @@
         deleteBtn.classList.add('hidden');
       }
 
-      // Ažuriraj favorit i planer unutar modala
+      // Favorit i planer
       document.getElementById('modal-fav-icon').textContent = favoriteIds.has(recipe.id) ? '❤️' : '🤍';
-      const assignedDay = Object.keys(weeklyPlan).find(d => weeklyPlan[d] === recipe.id) || '';
-      document.getElementById('modal-plan-day').value = assignedDay;
+      const assignedDayIdx = Object.keys(weeklyPlan).find(d => weeklyPlan[d] === recipe.id) || '';
+      document.getElementById('modal-plan-day').value = assignedDayIdx;
 
-      // Pripremi tajmer prema vremenu recepta ako trenutno ne odbrojava
+      // Tajmer
       if (!timerRunning) {
         const parsedMins = parseInt(recipe.time, 10);
         timerSeconds = (!isNaN(parsedMins) && parsedMins > 0 ? parsedMins : 25) * 60;
-        timerRecipeTitle = recipe.title;
+        timerRecipeRef = recipe;
         updateTimerDisplays();
       }
 
-      // Osvježi tekst gumba za kupovinu
+      // Kupovina gumb
       const missingCount = recipe.ingredients.filter(i => !selectedIngredients.has(i)).length;
       document.getElementById('btn-add-missing-text').textContent =
         missingCount > 0 && selectedIngredients.size > 0
-          ? `Dodaj fali (${missingCount}) u kupovinu`
-          : 'Dodaj sve u kupovinu';
+          ? t('addMissingBtn')(missingCount)
+          : t('addAllShopBtn');
 
       recipeModal.classList.remove('hidden');
     }
@@ -2115,7 +2758,6 @@
       if (e.target === recipeModal) closeRecipeModal();
     });
 
-    // Brisanje vlastitog recepta (uz Admin provjeru)
     document.getElementById('btn-delete-recipe').addEventListener('click', () => {
       if (!activeModalRecipe || !activeModalRecipe.isCustom) return;
       const targetId = activeModalRecipe.id;
@@ -2127,14 +2769,13 @@
         await syncRecipesToCloud();
         closeRecipeModal();
         renderRecipes();
-        showToast('Recept je uspješno obrisan.', '🗑️');
+        showToast(t('toasts').recipeDeleted, '🗑️');
       });
     });
 
     // =========================================================================
-    // 9. POVEZIVANJE SVIH GUMBA, FILTARA, ADMIN PRIJAVE I DODAVANJA RECEPATA
+    // 11. POVEZIVANJE SVIH GUMBA, FILTARA, ADMIN PRIJAVE I DODAVANJA RECEPATA
     // =========================================================================
-    // Pretraga namirnica
     const ingSearchInput = document.getElementById('ingredient-search');
     const clearSearchBtn = document.getElementById('btn-clear-search');
     ingSearchInput.addEventListener('input', (e) => {
@@ -2149,7 +2790,6 @@
       renderIngredients();
     });
 
-    // Očisti odabrane namirnice
     document.getElementById('btn-clear-ingredients').addEventListener('click', () => {
       selectedIngredients.clear();
       updateSelectedCounter();
@@ -2157,7 +2797,6 @@
       renderRecipes();
     });
 
-    // Preklopnik Svi recepti vs Mogu kuhati
     const btnModeAll = document.getElementById('mode-all');
     const btnModeMatch = document.getElementById('mode-match');
 
@@ -2170,7 +2809,7 @@
 
     btnModeMatch.addEventListener('click', () => {
       if (selectedIngredients.size === 0) {
-        showToast('Prvo označi barem jednu namirnicu s lijeve strane!', '🧊');
+        showToast(t('toasts').selectIngFirst, '🧊');
         return;
       }
       viewMode = 'match';
@@ -2179,7 +2818,6 @@
       renderRecipes();
     });
 
-    // Gumbi za sekcije (Sve, Vegetarijanska, Meso i riba, Slatko, Favoriti)
     const sectionPills = document.querySelectorAll('.section-pill');
     sectionPills.forEach(pill => {
       pill.addEventListener('click', () => {
@@ -2195,7 +2833,6 @@
       });
     });
 
-    // Tražilica recepata
     const recipeSearchInput = document.getElementById('recipe-search');
     const clearRecipeSearchBtn = document.getElementById('btn-clear-recipe-search');
     recipeSearchInput.addEventListener('input', (e) => {
@@ -2210,7 +2847,6 @@
       renderRecipes();
     });
 
-    // Padajući izbornici
     document.getElementById('filter-meal-type').addEventListener('change', (e) => {
       filterMealType = e.target.value;
       renderRecipes();
@@ -2224,7 +2860,6 @@
       renderRecipes();
     });
 
-    // Poništavanje svih filtara
     function resetAllFilters() {
       filterSection = 'all';
       filterMealType = 'all';
@@ -2256,7 +2891,6 @@
     document.getElementById('btn-reset-dropdowns').addEventListener('click', resetAllFilters);
     document.getElementById('btn-empty-reset').addEventListener('click', resetAllFilters);
 
-    // Gumb "Iznenadi me!"
     document.getElementById('btn-surprise').addEventListener('click', () => {
       const pool = getAllRecipes();
       if (pool.length === 0) return;
@@ -2264,7 +2898,6 @@
       openRecipeModal(randomRecipe);
     });
 
-    // Admin prijava / odjava
     const authModal = document.getElementById('auth-modal');
     document.getElementById('btn-admin-status').addEventListener('click', () => {
       if (isAdminUnlocked) {
@@ -2273,7 +2906,7 @@
           sessionStorage.removeItem(STORAGE_KEY_AUTH);
         } catch (e) {}
         updateAdminUI();
-        showToast('Admin način je zaključan.', '🔒');
+        showToast(t('toasts').adminLocked, '🔒');
       } else {
         requireAdmin(() => {});
       }
@@ -2302,7 +2935,7 @@
         } catch (err) {}
         updateAdminUI();
         authModal.classList.add('hidden');
-        showToast(`Dobrodošao, ${ADMIN_CONFIG.username}! Uređivanje je otključano.`, '🔓');
+        showToast(t('toasts').adminWelcome(ADMIN_CONFIG.username), '🔓');
         if (typeof pendingAdminAction === 'function') {
           const action = pendingAdminAction;
           pendingAdminAction = null;
@@ -2313,7 +2946,6 @@
       }
     });
 
-    // Dodavanje novog recepta
     const addRecipeModal = document.getElementById('add-recipe-modal');
     function closeAddModal() {
       addRecipeModal.classList.add('hidden');
@@ -2332,7 +2964,7 @@
 
     document.getElementById('add-recipe-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const title = document.getElementById('new-title').value.trim();
+      const titleInput = document.getElementById('new-title').value.trim();
       const section = document.getElementById('new-section').value;
       const mealType = document.getElementById('new-meal-type').value;
       const prepStyle = document.getElementById('new-prep-style').value;
@@ -2340,17 +2972,31 @@
       const rawIngs = document.getElementById('new-ingredients').value;
       const rawSteps = document.getElementById('new-steps').value;
 
-      const forbiddenPork = ['svinjetin', 'slanin', 'šunk', 'pršut', 'kobasic', 'kulen', 'pancet', 'čvarc'];
-      const fullCheck = `${title} ${rawIngs} ${rawSteps}`.toLowerCase();
+      const forbiddenPork = [
+        'svinjetin', 'slanin', 'šunk', 'pršut', 'kobasic', 'kulen', 'pancet', 'čvarc',
+        'schwein', 'speck', 'schinken', 'bratwurst', 'salami'
+      ];
+      const fullCheck = `${titleInput} ${rawIngs} ${rawSteps}`.toLowerCase();
       if (forbiddenPork.some(word => fullCheck.includes(word))) {
-        showToast('Aplikacija je 100% bez svinjetine — zamijeni taj sastojak.', '🚫');
+        showToast(t('toasts').noPorkAllowed, '🚫');
         return;
       }
+
+      // Mapiraj unesene sastojke (bilo na HR ili DE) na standardni ID ako postoji
+      const reverseMap = {};
+      INGREDIENT_CATEGORIES.forEach(cat => {
+        cat.items.forEach(item => {
+          reverseMap[item.id.toLowerCase()] = item.id;
+          reverseMap[item.name.hr.toLowerCase()] = item.id;
+          reverseMap[item.name.de.toLowerCase()] = item.id;
+        });
+      });
 
       const ingredients = rawIngs
         .split(',')
         .map(s => s.trim().toLowerCase())
-        .filter(Boolean);
+        .filter(Boolean)
+        .map(s => reverseMap[s] || s);
 
       const steps = rawSteps
         .split('\n')
@@ -2360,7 +3006,7 @@
       const emojiMap = { veg: '🥗', meat_fish: '🍗', sweet: '🥞' };
       const newRecipe = {
         id: 'custom-' + Date.now(),
-        title,
+        title: { hr: titleInput, de: titleInput },
         section,
         mealTypes: [mealType],
         prepStyle,
@@ -2381,14 +3027,12 @@
       document.getElementById('new-time').value = '25 min';
       closeAddModal();
       renderRecipes();
-      showToast(`Recept „${title}“ je dodan!`, '✅');
+      showToast(t('toasts').recipeAdded(titleInput), '✅');
     });
 
     // =========================================================================
-    // 10. NOVI MODULI: DARK MODE, KUPOVINA, FAVORITI, TJEDNI PLANER, TAJMER, CLOUD
+    // 12. MODULI: DARK MODE, KUPOVINA, FAVORITI, TJEDNI PLANER, TAJMER, CLOUD
     // =========================================================================
-
-    // --- A. TAMNI NAČIN RADA (DARK MODE) ---
     function applyDarkMode(isDark) {
       document.documentElement.classList.toggle('dark', isDark);
       document.getElementById('dark-mode-icon').textContent = isDark ? '☀️' : '🌙';
@@ -2408,7 +3052,7 @@
       }
     } catch (e) {}
 
-    // --- B. FAVORITI ---
+    // --- FAVORITI ---
     function saveFavorites() {
       document.getElementById('fav-count-pill').textContent = favoriteIds.size;
       try {
@@ -2419,10 +3063,10 @@
     function toggleFavorite(recipeId) {
       if (favoriteIds.has(recipeId)) {
         favoriteIds.delete(recipeId);
-        showToast('Uklonjeno iz favorita.', '🤍');
+        showToast(t('toasts').favRemoved, '🤍');
       } else {
         favoriteIds.add(recipeId);
-        showToast('Spremljeno u favorite!', '❤️');
+        showToast(t('toasts').favAdded, '❤️');
       }
       saveFavorites();
       if (activeModalRecipe && activeModalRecipe.id === recipeId) {
@@ -2435,7 +3079,7 @@
       if (activeModalRecipe) toggleFavorite(activeModalRecipe.id);
     });
 
-    // --- C. POPIS ZA KUPOVINU (SHOPPING LISTA) ---
+    // --- POPIS ZA KUPOVINU ---
     function saveShoppingList() {
       const remaining = shoppingList.filter(item => !item.bought).length;
       document.getElementById('shopping-badge').textContent = remaining;
@@ -2446,8 +3090,8 @@
 
     function addItemsToShopping(items) {
       let addedCount = 0;
-      items.forEach(name => {
-        const clean = name.trim().toLowerCase();
+      items.forEach(ingKey => {
+        const clean = ingKey.trim().toLowerCase();
         if (!clean) return;
         const exists = shoppingList.some(i => i.name.toLowerCase() === clean && !i.bought);
         if (!exists) {
@@ -2465,34 +3109,37 @@
       if (shoppingList.length === 0) {
         container.innerHTML = `
           <p class="text-xs text-stone-400 text-center py-6">
-            Popis za kupovinu je prazan. Dodaj sastojke iz recepta ili upiši iznad.
+            ${t('shopEmpty')}
           </p>
         `;
         return;
       }
 
-      container.innerHTML = shoppingList.map(item => `
-        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-stone-50 border border-stone-200/70">
-          <label class="flex items-center gap-2.5 flex-1 cursor-pointer select-none">
-            <input
-              type="checkbox"
-              data-shop-toggle="${item.id}"
-              ${item.bought ? 'checked' : ''}
-              class="w-4 h-4 accent-olive-600 rounded cursor-pointer"
-            />
-            <span class="text-sm capitalize ${item.bought ? 'line-through text-stone-400' : 'text-stone-800 font-medium'}">
-              ${item.name}
-            </span>
-          </label>
-          <button
-            type="button"
-            data-shop-del="${item.id}"
-            class="text-xs text-stone-400 hover:text-red-500 px-1.5 py-0.5 cursor-pointer"
-          >
-            ✕
-          </button>
-        </div>
-      `).join('');
+      container.innerHTML = shoppingList.map(item => {
+        const label = getIngredientDisplayName(item.name);
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-stone-50 border border-stone-200/70">
+            <label class="flex items-center gap-2.5 flex-1 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                data-shop-toggle="${item.id}"
+                ${item.bought ? 'checked' : ''}
+                class="w-4 h-4 accent-olive-600 rounded cursor-pointer"
+              />
+              <span class="text-sm ${item.bought ? 'line-through text-stone-400' : 'text-stone-800 font-medium'}">
+                ${label}
+              </span>
+            </label>
+            <button
+              type="button"
+              data-shop-del="${item.id}"
+              class="text-xs text-stone-400 hover:text-red-500 px-1.5 py-0.5 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        `;
+      }).join('');
 
       container.querySelectorAll('[data-shop-toggle]').forEach(cb => {
         cb.addEventListener('change', () => {
@@ -2542,13 +3189,13 @@
     function buildShoppingShareText() {
       const toBuy = shoppingList.filter(i => !i.bought);
       if (toBuy.length === 0) return '';
-      return '🛒 Popis za kupovinu:\n' + toBuy.map(i => `• ${i.name}`).join('\n');
+      return t('whatsappShareHeader') + toBuy.map(i => `• ${getIngredientDisplayName(i.name)}`).join('\n');
     }
 
     document.getElementById('btn-copy-shopping').addEventListener('click', () => {
       const text = buildShoppingShareText();
       if (!text) {
-        showToast('Nema nekupljenih stavki na popisu.', 'ℹ️');
+        showToast(t('toasts').noUnbought, 'ℹ️');
         return;
       }
       const tempArea = document.createElement('textarea');
@@ -2557,13 +3204,13 @@
       tempArea.select();
       document.execCommand('copy');
       document.body.removeChild(tempArea);
-      showToast('Popis kopiran u međuspremnik!', '📋');
+      showToast(t('toasts').copiedList, '📋');
     });
 
     document.getElementById('btn-whatsapp-shopping').addEventListener('click', () => {
       const text = buildShoppingShareText();
       if (!text) {
-        showToast('Dodaj barem jednu namirnicu na popis.', 'ℹ️');
+        showToast(t('toasts').addOneShop, 'ℹ️');
         return;
       }
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
@@ -2574,13 +3221,10 @@
       const missing = activeModalRecipe.ingredients.filter(i => !selectedIngredients.has(i));
       const targetList = (missing.length > 0 && selectedIngredients.size > 0) ? missing : activeModalRecipe.ingredients;
       const added = addItemsToShopping(targetList);
-      showToast(
-        added > 0 ? `Dodano ${added} sastojaka na popis za kupovinu!` : 'Svi ti sastojci su već na popisu.',
-        '🛒'
-      );
+      showToast(t('toasts').addedToShop(added), '🛒');
     });
 
-    // --- D. TJEDNI PLANER OBROKA ---
+    // --- TJEDNI PLANER OBROKA (INDEKSI DANA 0..6 RADI AUTOMATSKOG PRIJEVODA) ---
     function saveWeeklyPlan() {
       try {
         localStorage.setItem(STORAGE_KEY_PLANNER, JSON.stringify(weeklyPlan));
@@ -2590,22 +3234,24 @@
     function renderWeeklyPlanner() {
       const container = document.getElementById('planner-days-container');
       const allRecipes = getAllRecipes();
+      const daysArr = t('days');
 
-      container.innerHTML = DAYS_OF_WEEK.map(day => {
-        const recId = weeklyPlan[day];
+      container.innerHTML = daysArr.map((dayName, idx) => {
+        const key = String(idx);
+        const recId = weeklyPlan[key];
         const rec = recId ? allRecipes.find(r => r.id === recId) : null;
 
         return `
           <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-stone-50 border border-stone-200/70">
             <div class="min-w-0 flex-1">
-              <span class="block text-[11px] font-bold uppercase tracking-wider text-olive-700">${day}</span>
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-olive-700">${dayName}</span>
               ${rec
-                ? `<button type="button" data-plan-open="${rec.id}" class="text-left text-xs sm:text-sm font-bold text-stone-900 hover:text-olive-700 truncate block w-full cursor-pointer mt-0.5">${rec.emoji || '🍽️'} ${rec.title}</button>`
-                : `<span class="text-xs text-stone-400">Nije odabrano jelo</span>`
+                ? `<button type="button" data-plan-open="${rec.id}" class="text-left text-xs sm:text-sm font-bold text-stone-900 hover:text-olive-700 truncate block w-full cursor-pointer mt-0.5">${rec.emoji || '🍽️'} ${getRecipeTitle(rec)}</button>`
+                : `<span class="text-xs text-stone-400">${t('noDishChosen')}</span>`
               }
             </div>
             ${rec
-              ? `<button type="button" data-plan-remove="${day}" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-xs text-stone-500 hover:text-red-600 cursor-pointer shrink-0">Ukloni</button>`
+              ? `<button type="button" data-plan-remove="${key}" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-xs text-stone-500 hover:text-red-600 cursor-pointer shrink-0">${t('removeBtn')}</button>`
               : ''
             }
           </div>
@@ -2643,35 +3289,37 @@
 
     document.getElementById('modal-plan-day').addEventListener('change', (e) => {
       if (!activeModalRecipe) return;
-      const chosenDay = e.target.value;
-      Object.keys(weeklyPlan).forEach(d => {
-        if (weeklyPlan[d] === activeModalRecipe.id) delete weeklyPlan[d];
+      const chosenIdx = e.target.value;
+      Object.keys(weeklyPlan).forEach(k => {
+        if (weeklyPlan[k] === activeModalRecipe.id) delete weeklyPlan[k];
       });
-      if (chosenDay) {
-        weeklyPlan[chosenDay] = activeModalRecipe.id;
-        showToast(`Dodano u plan za: ${chosenDay}`, '📅');
+      if (chosenIdx !== '') {
+        weeklyPlan[chosenIdx] = activeModalRecipe.id;
+        const dayLabel = t('days')[Number(chosenIdx)] || '';
+        showToast(t('toasts').addedToPlan(dayLabel), '📅');
       }
       saveWeeklyPlan();
     });
 
     document.getElementById('btn-planner-autofill').addEventListener('click', () => {
       const lunchPool = getAllRecipes().filter(r => (r.mealTypes || []).includes('rucak'));
-      DAYS_OF_WEEK.forEach(day => {
-        if (!weeklyPlan[day] && lunchPool.length > 0) {
+      for (let i = 0; i < 7; i++) {
+        const key = String(i);
+        if (!weeklyPlan[key] && lunchPool.length > 0) {
           const pick = lunchPool[Math.floor(Math.random() * lunchPool.length)];
-          weeklyPlan[day] = pick.id;
+          weeklyPlan[key] = pick.id;
         }
-      });
+      }
       saveWeeklyPlan();
       renderWeeklyPlanner();
-      showToast('Prazni dani su popunjeni prijedlozima za ručak!', '🎲');
+      showToast(t('toasts').planAutofilled, '🎲');
     });
 
     document.getElementById('btn-planner-clear').addEventListener('click', () => {
       weeklyPlan = {};
       saveWeeklyPlan();
       renderWeeklyPlanner();
-      showToast('Tjedni plan je očišćen.', '🗑️');
+      showToast(t('toasts').planCleared, '🗑️');
     });
 
     document.getElementById('btn-planner-to-shop').addEventListener('click', () => {
@@ -2686,14 +3334,14 @@
         }
       });
       if (needed.length === 0) {
-        showToast('Nema dodatnih sastojaka za kupovinu iz plana.', 'ℹ️');
+        showToast(t('toasts').noPlanShop, 'ℹ️');
         return;
       }
       const added = addItemsToShopping(needed);
-      showToast(`Dodano ${added} sastojaka iz tjednog plana u kupovinu!`, '🛒');
+      showToast(t('toasts').planAddedShop(added), '🛒');
     });
 
-    // --- E. KUHINJSKI TAJMER (WEB AUDIO API) ---
+    // --- KUHINJSKI TAJMER ---
     function formatTimeMMSS(totalSec) {
       const m = Math.floor(totalSec / 60);
       const s = totalSec % 60;
@@ -2721,10 +3369,11 @@
 
     function updateTimerDisplays() {
       const formatted = formatTimeMMSS(timerSeconds);
+      const labelTitle = timerRecipeRef ? getRecipeTitle(timerRecipeRef) : t('timerTitle');
       document.getElementById('modal-timer-display').textContent = formatted;
       document.getElementById('floating-timer-display').textContent = formatted;
-      document.getElementById('floating-timer-label').textContent = timerRecipeTitle || 'Kuhinjski tajmer';
-      document.getElementById('btn-timer-toggle').textContent = timerRunning ? 'Pauza' : 'Start';
+      document.getElementById('floating-timer-label').textContent = labelTitle;
+      document.getElementById('btn-timer-toggle').textContent = timerRunning ? t('timerPause') : t('timerStart');
 
       const floatingEl = document.getElementById('floating-timer');
       if (timerRunning) {
@@ -2755,9 +3404,10 @@
           timerSeconds--;
           updateTimerDisplays();
         } else {
+          const doneTitle = timerRecipeRef ? getRecipeTitle(timerRecipeRef) : '';
           stopTimer();
           playTimerChime();
-          showToast(`Vrijeme je isteklo! (${timerRecipeTitle || 'Jelo je gotovo'})`, '⏰');
+          showToast(t('toasts').timerDone(doneTitle), '⏰');
         }
       }, 1000);
     });
@@ -2781,7 +3431,7 @@
 
     document.getElementById('btn-floating-timer-stop').addEventListener('click', stopTimer);
 
-    // --- F. ONLINE BAZA RECEPATA (FIREBASE SYNC) ---
+    // --- ONLINE BAZA RECEPATA (FIREBASE SYNC) ---
     function normalizeFirebaseUrl(url) {
       return url.trim().replace(/\/+$/, '');
     }
@@ -2832,7 +3482,7 @@
       await syncRecipesToCloud();
       await loadRecipesFromCloud();
       cloudModal.classList.add('hidden');
-      showToast('Online baza povezana i sinkronizirana!', '🌐');
+      showToast(t('toasts').cloudConnected, '🌐');
     });
 
     document.getElementById('btn-cloud-disconnect').addEventListener('click', () => {
@@ -2842,10 +3492,10 @@
         localStorage.removeItem(STORAGE_KEY_CLOUD_URL);
       } catch (err) {}
       cloudModal.classList.add('hidden');
-      showToast('Online baza je odspojena.', '🔌');
+      showToast(t('toasts').cloudDisconnected, '🔌');
     });
 
-    // --- G. PWA PODRŠKA (IKONA APLIKACIJE, MANIFEST I INSTALACIJA NA MOBITEL) ---
+    // --- PWA PODRŠKA ---
     let deferredInstallPrompt = null;
 
     function generateAppIconDataUrl(size) {
@@ -2855,7 +3505,6 @@
       const ctx = canvas.getContext('2d');
       if (!ctx) return '';
 
-      // Pozadina u maslinasto-zelenoj boji s zaobljenim rubovima
       const radius = size * 0.22;
       ctx.fillStyle = '#4f643b';
       ctx.beginPath();
@@ -2871,13 +3520,11 @@
       ctx.closePath();
       ctx.fill();
 
-      // Unutarnji topli prsten (tanjur / tava)
       ctx.fillStyle = '#faf8f5';
       ctx.beginPath();
       ctx.arc(size * 0.5, size * 0.5, size * 0.34, 0, Math.PI * 2);
       ctx.fill();
 
-      // Drška tave
       ctx.strokeStyle = '#344129';
       ctx.lineWidth = size * 0.065;
       ctx.lineCap = 'round';
@@ -2886,7 +3533,6 @@
       ctx.lineTo(size * 0.88, size * 0.88);
       ctx.stroke();
 
-      // Jaje na oko u sredini
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.arc(size * 0.48, size * 0.48, size * 0.21, 0, Math.PI * 2);
@@ -2922,9 +3568,9 @@
         }
 
         const manifestObj = {
-          name: 'Što kuhati danas? — Pametni planer obroka',
+          name: 'Što kuhati danas? / Was kochen wir heute?',
           short_name: 'Što kuhati?',
-          description: 'Pametni planer obroka s 500 recepata (100% bez svinjetine), popisom za kupovinu i tjednim planerom.',
+          description: 'Pametni planer obroka s 500 recepata (HR/DE, 100% bez svinjetine).',
           start_url: window.location.href,
           display: 'standalone',
           orientation: 'portrait-primary',
@@ -2961,14 +3607,12 @@
       deferredInstallPrompt = null;
       directInstallBox.classList.add('hidden');
       pwaModal.classList.add('hidden');
-      showToast('Aplikacija je uspješno instalirana na početni zaslon!', '🎉');
+      showToast(t('toasts').pwaInstalled, '🎉');
     });
 
     btnInstallPwa.addEventListener('click', () => {
       const netStatusEl = document.getElementById('pwa-network-status');
-      netStatusEl.textContent = navigator.onLine
-        ? '🟢 Online • Spremno za instalaciju'
-        : '🟠 Offline • Svih 500 recepata radi i bez interneta';
+      netStatusEl.textContent = navigator.onLine ? t('pwaOnlineStatus') : t('pwaOfflineStatus');
       pwaModal.classList.remove('hidden');
     });
 
@@ -2990,21 +3634,19 @@
     });
 
     window.addEventListener('offline', () => {
-      showToast('Nema interneta — aplikacija nastavlja raditi offline!', '📴');
+      showToast(t('toasts').offlineMode, '📴');
     });
     window.addEventListener('online', () => {
-      showToast('Ponovno ste povezani s internetom.', '🌐');
+      showToast(t('toasts').onlineMode, '🌐');
     });
 
     // =========================================================================
-    // 11. POKRETANJE APLIKACIJE
+    // 13. POKRETANJE APLIKACIJE
     // =========================================================================
     initPWA();
-    updateAdminUI();
     saveFavorites();
     saveShoppingList();
-    renderIngredients();
-    renderRecipes();
+    applyLanguageToEntireApp();
     loadRecipesFromCloud();
   </script>
 </body>
