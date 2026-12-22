@@ -136,6 +136,10 @@
     html.dark .text-amber-900\/90 {
       color: #fde68a !important;
     }
+    html.dark .daily-corner-banner {
+      background: linear-gradient(135deg, #1e241b 0%, #24211c 100%) !important;
+      border-color: #374132 !important;
+    }
     html.dark ::-webkit-scrollbar-track {
       background: #1c1d1a;
     }
@@ -169,6 +173,90 @@
     .admin-btn-fancy:hover #admin-lock-icon {
       display: inline-block;
       animation: lockWiggle 0.45s ease-in-out;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .live-dot {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+    @keyframes marqueeSlide {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .live-marquee-track {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: marqueeSlide 24s linear infinite;
+    }
+    .live-marquee-wrap:hover .live-marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes ornamentFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(6deg); }
+    }
+    .ornament-float {
+      animation: ornamentFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes cardGlowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(79, 100, 59, 0.14); }
+      50% { box-shadow: 0 8px 26px -4px rgba(217, 107, 67, 0.22); }
+    }
+    .daily-corner-banner {
+      position: relative;
+      overflow: hidden;
+      animation: cardGlowPulse 4s ease-in-out infinite;
+    }
+    @keyframes bannerSwap {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .banner-swap {
+      animation: bannerSwap 0.45s ease-out;
+    }
+    @keyframes liveDotColor {
+      0%, 100% { background-color: #10b981; transform: scale(1); opacity: 1; }
+      50% { background-color: #f97316; transform: scale(1.38); opacity: 0.72; }
+    }
+    .live-dot-24h {
+      animation: liveDotColor 2.2s ease-in-out infinite;
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-130%) skewX(-18deg); }
+      100% { transform: translateX(260%) skewX(-18deg); }
+    }
+    .cta-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      animation: shimmerSweep 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .daily-card-lift {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .daily-card-lift:hover,
+    .daily-card-lift:active {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 10px 22px -8px rgba(79, 100, 59, 0.25);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot, .live-dot-24h, .live-marquee-track, .ornament-float, .daily-corner-banner, .banner-swap, .cta-shimmer::after {
+        animation: none !important;
+      }
+      .daily-card-lift {
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -283,7 +371,173 @@
   </header>
 
   <!-- GLAVNI SADRŽAJ -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- POSEBAN ODJELJAK: DNEVNI KUHINJSKI KUTAK (AUTOMATSKA 24H IZMJENA) -->
+    <section
+      id="daily-corner-section"
+      class="daily-corner-banner rounded-3xl border border-olive-200/80 shadow-xs p-4 sm:p-5 transition-all"
+      style="background: linear-gradient(135deg, #f5f7f2 0%, #fdf9f4 100%);"
+    >
+      <!-- Dekorativni lebdeći kuhinjski ukrasi -->
+      <span aria-hidden="true" class="ornament-float pointer-events-none select-none hidden sm:inline-block absolute -top-2 right-12 text-2xl opacity-75">🌿</span>
+      <span aria-hidden="true" class="ornament-float pointer-events-none select-none hidden sm:inline-block absolute bottom-2 right-4 text-xl opacity-70" style="animation-delay: 1.2s;">✨</span>
+
+      <!-- Zaglavlje dnevnog odjeljka -->
+      <div class="flex flex-wrap items-center justify-between gap-3 relative z-10">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="lbl-daily-corner-title" class="text-base sm:text-lg font-extrabold text-stone-900">
+              Dnevni kuhinjski kutak
+            </h2>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-olive-600/10 text-olive-800 border border-olive-600/20">
+              <span class="w-2 h-2 rounded-full live-dot-24h"></span>
+              <span>24h LIVE</span>
+              <span class="opacity-40">•</span>
+              <span id="lbl-daily-24h-badge">Novo svakih 24h</span>
+            </span>
+          </div>
+          <p id="daily-date-label" class="text-xs text-stone-500 mt-0.5">
+            Današnje izdanje
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Odbrojavanje do sljedeće automatske izmjene u ponoć -->
+          <div class="px-3 py-1.5 rounded-xl bg-white/90 border border-stone-200/80 text-xs font-medium text-stone-700 flex items-center gap-1.5 shadow-2xs">
+            <span>⏳</span>
+            <span id="lbl-daily-countdown-prefix">Sljedeća objava za:</span>
+            <span id="daily-countdown-timer" class="font-mono font-extrabold text-olive-700">00:00:00</span>
+          </div>
+
+          <button
+            id="btn-toggle-daily-corner"
+            type="button"
+            class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white border border-stone-200/80 text-xs font-semibold text-stone-700 transition-all cursor-pointer"
+          >
+            Sakrij ▲
+          </button>
+        </div>
+      </div>
+
+      <!-- Animirana traka napretka 24h ciklusa -->
+      <div class="mt-3 relative z-10">
+        <div class="w-full h-1.5 rounded-full bg-stone-200/80 overflow-hidden">
+          <div
+            id="daily-24h-progress"
+            class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-amber-500 to-terracotta-500 transition-all duration-1000"
+            style="width: 0%;"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Pokretna traka sa slovima i izmjeničnim porukama -->
+      <div class="live-marquee-wrap mt-3.5 rounded-2xl bg-stone-900/95 text-amber-200 border border-stone-700/70 py-2 px-3 text-xs font-semibold relative z-10">
+        <div id="daily-marquee-track" class="live-marquee-track gap-8">
+          <span>✨ 24h LIVE • Novo jelo dana automatski u ponoć</span>
+          <span>🍅 Svježe ideje iz frižidera</span>
+          <span>🥗 100% bez svinjetine</span>
+          <span>✨ 24h LIVE • Novo jelo dana automatski u ponoć</span>
+          <span>🍅 Svježe ideje iz frižidera</span>
+          <span>🥗 100% bez svinjetine</span>
+        </div>
+      </div>
+
+      <!-- Izmjenični živi banner koji se rotira svakih nekoliko sekundi -->
+      <div id="daily-rotating-banner" class="banner-swap mt-3 rounded-2xl bg-white/90 border border-olive-200/80 px-4 py-2.5 flex items-center justify-between gap-3 relative z-10">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="daily-banner-emoji" class="text-xl ornament-float shrink-0">🔥</span>
+          <p id="daily-banner-text" class="text-xs sm:text-sm font-bold text-stone-800 truncate">
+            Učitavanje dnevnih novosti...
+          </p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="btn-pause-banner"
+            type="button"
+            title="Pauza / Nastavi"
+            class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[11px] font-bold cursor-pointer"
+          >
+            ⏸
+          </button>
+          <button
+            id="btn-next-banner"
+            type="button"
+            title="Sljedeća kartica"
+            class="px-2.5 py-1 rounded-lg bg-olive-50 hover:bg-olive-100 text-olive-800 text-[11px] font-bold cursor-pointer"
+          >
+            ↻
+          </button>
+        </div>
+      </div>
+
+      <!-- Tri dnevne kartice koje se same mijenjaju svakih 24 sata -->
+      <div id="daily-corner-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-4 relative z-10">
+        <!-- 1. Kartica: Jelo dana -->
+        <div class="daily-card-lift bg-white rounded-2xl border border-stone-200/80 p-4 flex flex-col justify-between gap-3 shadow-2xs">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span id="lbl-daily-dish-tag" class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-olive-50 text-olive-800 border border-olive-200/70">
+                🍽️ Jelo dana
+              </span>
+              <span id="daily-dish-meta" class="text-[11px] font-medium text-stone-500">
+                ⏱️ 25 min
+              </span>
+            </div>
+            <h3 id="daily-dish-title" class="text-sm font-extrabold text-stone-900 leading-snug">
+              Jelo dana
+            </h3>
+            <p id="daily-dish-ings" class="text-xs text-stone-600 leading-relaxed">
+              Sastojci...
+            </p>
+          </div>
+          <button
+            id="btn-open-daily-dish"
+            type="button"
+            class="cta-shimmer w-full py-2 px-3 rounded-xl bg-olive-600 hover:bg-olive-700 text-white text-xs font-semibold transition-all cursor-pointer active:scale-95"
+          >
+            <span id="lbl-open-daily-dish">Pogledaj recept dana</span> →
+          </button>
+        </div>
+
+        <!-- 2. Kartica: Kulinarska zanimljivost -->
+        <div class="daily-card-lift bg-white rounded-2xl border border-stone-200/80 p-4 flex flex-col justify-between gap-2.5 shadow-2xs">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span id="lbl-daily-fact-tag" class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/70">
+                💡 Kulinarska zanimljivost
+              </span>
+              <span id="daily-edition-number" class="text-[11px] font-mono font-semibold text-stone-400">
+                #1
+              </span>
+            </div>
+            <h3 id="daily-fact-title" class="text-sm font-extrabold text-stone-900 leading-snug">
+              Zanimljivost dana
+            </h3>
+            <p id="daily-fact-body" class="text-xs text-stone-600 leading-relaxed">
+              Tekst zanimljivosti...
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Kartica: Zlatni trik kuhara za danas -->
+        <div class="daily-card-lift bg-white rounded-2xl border border-stone-200/80 p-4 flex flex-col justify-between gap-2.5 shadow-2xs">
+          <div class="space-y-2">
+            <span id="lbl-daily-hack-tag" class="inline-block px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-terracotta-50 text-terracotta-600 border border-terracotta-100">
+              👨‍🍳 Trik dana u kuhinji
+            </span>
+            <h3 id="daily-hack-title" class="text-sm font-extrabold text-stone-900 leading-snug">
+              Trik dana
+            </h3>
+            <p id="daily-hack-body" class="text-xs text-stone-600 leading-relaxed">
+              Tekst savjeta...
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DVOSTUPACNI PRIKAZ: FRIŽIDER + RECEPTI -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
       <!-- LIJEVI STUPAC: ODABIR NAMIRNICA -->
@@ -1157,6 +1411,7 @@
     const STORAGE_KEY_PLANNER = 'sto_kuhati_planner_v1';
     const STORAGE_KEY_DARK = 'sto_kuhati_dark_mode_v1';
     const STORAGE_KEY_CLOUD_URL = 'sto_kuhati_firebase_url_v1';
+    const STORAGE_KEY_DAILY_COLLAPSED = 'sto_kuhati_daily_collapsed_v1';
 
     let currentLang = 'hr';
     try {
@@ -1179,6 +1434,16 @@
         adminUnlocked: 'Nagato • Otključano',
         surprise: 'Iznenadi me!',
         addRecipe: 'Dodaj recept',
+        dailyCornerTitle: 'Dnevni kuhinjski kutak',
+        daily24hBadge: 'Novo svakih 24h',
+        dailyCountdownPrefix: 'Sljedeća objava za:',
+        dailyHide: 'Sakrij ▲',
+        dailyShow: 'Prikaži ▼',
+        dailyDishTag: '🍽️ Jelo dana',
+        openDailyDish: 'Pogledaj recept dana',
+        dailyFactTag: '💡 Kulinarska zanimljivost',
+        dailyHackTag: '👨‍🍳 Trik dana u kuhinji',
+        dailyDatePrefix: 'Dnevno izdanje •',
         fridgeTitle: 'Što imaš u frižideru?',
         selectedPrefix: 'Odabrano:',
         selectedSuffix: 'namirnica',
@@ -1337,7 +1602,8 @@
           cloudDisconnected: 'Online baza je odspojena.',
           pwaInstalled: 'Aplikacija je uspješno instalirana na početni zaslon!',
           offlineMode: 'Nema interneta — aplikacija nastavlja raditi offline!',
-          onlineMode: 'Ponovno ste povezani s internetom.'
+          onlineMode: 'Ponovno ste povezani s internetom.',
+          dailyUpdated: 'Stiglo je novo dnevno izdanje recepata i zanimljivosti!'
         }
       },
       de: {
@@ -1351,6 +1617,16 @@
         adminUnlocked: 'Nagato • Entsperrt',
         surprise: 'Überrasch mich!',
         addRecipe: 'Rezept hinzufügen',
+        dailyCornerTitle: 'Tägliche Küchenecke',
+        daily24hBadge: 'Alle 24 Std. neu',
+        dailyCountdownPrefix: 'Nächstes Update in:',
+        dailyHide: 'Ausblenden ▲',
+        dailyShow: 'Anzeigen ▼',
+        dailyDishTag: '🍽️ Gericht des Tages',
+        openDailyDish: 'Rezept des Tages ansehen',
+        dailyFactTag: '💡 Kulinarisches Wissen',
+        dailyHackTag: '👨‍🍳 Küchentrick des Tages',
+        dailyDatePrefix: 'Tagesausgabe •',
         fridgeTitle: 'Was hast du im Kühlschrank?',
         selectedPrefix: 'Ausgewählt:',
         selectedSuffix: 'Zutaten',
@@ -1509,7 +1785,8 @@
           cloudDisconnected: 'Online-Datenbank wurde getrennt.',
           pwaInstalled: 'Die App wurde erfolgreich auf dem Startbildschirm installiert!',
           offlineMode: 'Keine Internetverbindung — die App läuft offline weiter!',
-          onlineMode: 'Sie sind wieder mit dem Internet verbunden.'
+          onlineMode: 'Sie sind wieder mit dem Internet verbunden.',
+          dailyUpdated: 'Neue Tagesausgabe mit Rezepten und Kochwissen ist da!'
         }
       }
     };
@@ -1517,6 +1794,169 @@
     function t(key) {
       return UI_TEXT[currentLang][key];
     }
+
+    // =========================================================================
+    // 1B. DNEVNE KULINARSKE ZANIMLJIVOSTI I TRIKOVI (AUTOMATSKA 24H ROTACIJA)
+    // =========================================================================
+    const DAILY_FACTS = [
+      {
+        title: { hr: 'Zašto tjesteninu nikada ne treba ispirati vodom?', de: 'Warum man Pasta niemals mit Wasser abspülen sollte' },
+        body: {
+          hr: 'Ispiranje kuhane tjestenine ispire dragocjeni površinski sloj škroba koji pomaže da se umak savršeno poveže i zalijepi za svaki zalogaj.',
+          de: 'Durch das Abspülen wird die wertvolle Stärkeschicht auf den Nudeln entfernt, die dafür sorgt, dass die Sauce perfekt an der Pasta haftet.'
+        }
+      },
+      {
+        title: { hr: 'Tajna savršeno mekanog mesa u gulašu', de: 'Das Geheimnis für butterzartes Fleisch im Gulasch' },
+        body: {
+          hr: 'Luk pirjan na laganoj vatri najmanje 15 minuta oslobađa prirodne šećere i daje prirodnu gustoću umaku bez potrebe za dodavanjem brašna.',
+          de: 'Zwiebeln, die mindestens 15 Minuten sanft gedünstet werden, setzen natürlichen Zucker frei und binden die Sauce ganz ohne Mehl.'
+        }
+      },
+      {
+        title: { hr: 'Kako prepoznati potpuno svježe jaje bez razbijanja?', de: 'Wie man ein frisches Ei erkennt, ohne es aufzuschlagen' },
+        body: {
+          hr: 'Stavi jaje u čašu hladne vode: svježe jaje odmah potone i leži vodoravno na dnu, dok starije jaje ispliva jer se unutar ljuske povećao zračni džep.',
+          de: 'Lege das Ei in ein Glas kaltes Wasser: Ein frisches Ei sinkt sofort waagerecht zu Boden, während ein älteres Ei nach oben steigt.'
+        }
+      },
+      {
+        title: { hr: 'Zašto češnjak postaje gorak ako zagori?', de: 'Warum Knoblauch bitter wird, wenn er anbrennt' },
+        body: {
+          hr: 'Češnjak sadrži manje vode od luka i brzo karamelizira — dodaj ga u tavu tek zadnjih 30 do 45 sekundi pirjanja za čistu, slatku aromu.',
+          de: 'Knoblauch enthält weniger Wasser als Zwiebeln und verbrennt schnell — gib ihn erst in den letzten 30–45 Sekunden in die Pfanne.'
+        }
+      },
+      {
+        title: { hr: 'Limunov sok kao prirodni pojačivač okusa', de: 'Zitronensaft als natürlicher Geschmacksverstärker' },
+        body: {
+          hr: 'Nekoliko kapi svježeg limuna na kraju kuhanja juhe, rižota ili pečenog povrća podiže sve ostale arome i smanjuje potrebu za dodatnom soli.',
+          de: 'Ein paar Spritzer frischer Zitronensaft am Ende des Kochens heben alle Aromen von Suppen, Risotto oder Ofengemüse hervor.'
+        }
+      },
+      {
+        title: { hr: 'Zašto odmor od 5 minuta čini odrezak sočnijim?', de: 'Warum 5 Minuten Ruhezeit Steaks und Fleisch saftiger machen' },
+        body: {
+          hr: 'Tijekom pečenja sokovi se povlače u sredinu mesa. Kratko mirovanje prije rezanja omogućuje im da se ravnomjerno vrate u svako vlakno.',
+          de: 'Beim Braten ziehen sich die Fleischsäfte in die Mitte zurück. Kurzes Ruhen vor dem Anschneiden verteilt sie wieder gleichmäßig im Fleisch.'
+        }
+      },
+      {
+        title: { hr: 'Maslinovo ulje i mediteranska dugovječnost', de: 'Olivenöl und die mediterrane Küche' },
+        body: {
+          hr: 'Ekstra djevičansko maslinovo ulje bogato je polifenolima koji čuvaju srce, a najbolju aromu zadržava kada se doda pred sam kraj kuhanja.',
+          de: 'Natives Olivenöl extra ist reich an Polyphenolen und behält sein volles Aroma am besten, wenn es kurz vor dem Servieren zugegeben wird.'
+        }
+      },
+      {
+        title: { hr: 'Kako riža za rižoto ostaje kremasta bez vrhnja?', de: 'Wie Risotto auch ohne Sahne herrlich cremig wird' },
+        body: {
+          hr: 'Sorta riže poput Arborio ili Carnaroli sadrži visok udio amilopektina koji se stalnim miješanjem i toplim temeljcem pretvara u prirodnu kremu.',
+          de: 'Risottoreis wie Arborio oder Carnaroli gibt beim langsamen Rühren mit heißer Brühe Stärke ab und wird ganz ohne Sahne cremig.'
+        }
+      },
+      {
+        title: { hr: 'Prstohvat soli u svakom slatkom kolaču', de: 'Eine Prise Salz in jedem süßen Kuchen' },
+        body: {
+          hr: 'Mala količina soli blokira receptore gorčine i istovremeno pojačava slatkoću čokolade, vanilije, karamela i pečenog voća.',
+          de: 'Eine kleine Prise Salz dämpft Bitterstoffe und intensiviert gleichzeitig die Süße von Schokolade, Vanille und gebackenem Obst.'
+        }
+      },
+      {
+        title: { hr: 'Zašto krumpir za pire treba staviti u hladnu vodu?', de: 'Warum Kartoffeln für Püree in kaltes Wasser gehören' },
+        body: {
+          hr: 'Kada krumpir krene kuhati iz hladne vode, ravnomjerno omekša od kore prema sredini i ne raspada se izvana prije nego što je gotov iznutra.',
+          de: 'Wenn Kartoffeln in kaltem Wasser aufgesetzt werden, garen sie gleichmäßig von außen nach innen, ohne außen zu zerfallen.'
+        }
+      },
+      {
+        title: { hr: 'Šampinjoni vole vruću i prostranu tavu', de: 'Champignons lieben eine heiße, geräumige Pfanne' },
+        body: {
+          hr: 'Gljive sadrže preko 85% vode — ako ih pečeš u manjim turama na jakoj vatri, dobit će zlatnu koricu i orašast okus umjesto da se kuhaju.',
+          de: 'Pilze bestehen zu über 85% aus Wasser — brate sie portionsweise bei hoher Hitze, damit sie goldbraun rösten statt im eigenen Saft zu kochen.'
+        }
+      },
+      {
+        title: { hr: 'Čarolija prženja začina na suhoj tavi', de: 'Die Magie gerösteter Gewürze in der trockenen Pfanne' },
+        body: {
+          hr: 'Kumin, korijander, papar ili sezam zagrijani 60 sekundi na suhoj tavi oslobađaju eterična ulja i daju jelu dvostruko dublji miris.',
+          de: 'Kreuzkümmel, Koriander, Pfeffer oder Sesam entfalten nach 60 Sekunden in der trockenen Pfanne ihre ätherischen Öle für doppeltes Aroma.'
+        }
+      }
+    ];
+
+    const DAILY_HACKS = [
+      {
+        title: { hr: 'Kako brzo oguliti mladi krumpir ili đumbir', de: 'Junge Kartoffeln oder Ingwer blitzschnell schälen' },
+        body: {
+          hr: 'Umjesto noža, koristi rub obične čajne žličice — skida samo najtanji sloj korice bez bacanja zdravog dijela namirnice.',
+          de: 'Nutze statt eines Messers den Rand eines Teelöffels — so entfernst du nur die hauchdünne Schale ohne Verlust.'
+        }
+      },
+      {
+        title: { hr: 'Spriječi kipljenje vode iz lonca drvenom kuhačom', de: 'Überkochen mit einem Holzlöffel verhindern' },
+        body: {
+          hr: 'Položi suhu drvenu kuhaču preko vrha lonca dok kuhaš tjesteninu ili krumpir — drvo razbija mjehuriće pjene čim je dodirnu.',
+          de: 'Lege einen trockenen Holzlöffel quer über den Topfrand — das Holz lässt aufsteigende Schaumblasen sofort platzen.'
+        }
+      },
+      {
+        title: { hr: 'Svježe začinsko bilje kao prvog dana cijeli tjedan', de: 'Frische Kräuter eine ganze Woche lang knackig halten' },
+        body: {
+          hr: 'Peršin, korijander ili bosiljak stavi u čašu s malo vode poput buketa cvijeća i lagano prekrij vrećicom u hladnjaku.',
+          de: 'Stelle Petersilie, Koriander oder Basilikum wie einen Blumenstrauß in ein Glas Wasser und decke sie locker ab.'
+        }
+      },
+      {
+        title: { hr: 'Više soka iz svakog limuna i limete', de: 'Mehr Saft aus jeder Zitrone und Limette gewinnen' },
+        body: {
+          hr: 'Prije rezanja čvrsto provaljaj limun dlanom po radnoj ploči 10 sekundi — tako pucaju opne unutar ploda i dobivaš do 30% više soka.',
+          de: 'Rolle die Zitrone vor dem Aufschneiden 10 Sekunden kräftig über die Arbeitsplatte — das löst die Fruchtkammern und bringt bis zu 30% mehr Saft.'
+        }
+      },
+      {
+        title: { hr: 'Kako spasiti preslanu juhu ili varivo', de: 'Eine versalzene Suppe oder einen Eintopf retten' },
+        body: {
+          hr: 'Ubaci jedan oguljeni sirovi krumpir prerezan na pola i kuhaj 10 minuta — krumpir će upiti višak soli, a zatim ga jednostavno izvadi.',
+          de: 'Gib eine geschälte, halbierte rohe Kartoffel für 10 Minuten mit in den Topf — sie nimmt überschüssiges Salz auf.'
+        }
+      },
+      {
+        title: { hr: 'Rezanje luka bez suza u očima', de: 'Zwiebeln schneiden ohne Tränen in den Augen' },
+        body: {
+          hr: 'Ohladi luk 20 minuta u hladnjaku prije rezanja i koristi vrlo oštar nož kako bi se oslobodilo znatno manje iritirajućih para.',
+          de: 'Lege die Zwiebel vor dem Schneiden 20 Minuten in den Kühlschrank und nutze ein sehr scharfes Messer.'
+        }
+      },
+      {
+        title: { hr: 'Hrskave palačinke i uštipci bez viška masnoće', de: 'Luftige Pfannkuchen und Teig ohne Klümpchen' },
+        body: {
+          hr: 'Dodaj 2 žlice mineralne (gazirane) vode u smjesu za palačinke neposredno prije pečenja — bit će lagane, rupičaste i mekane.',
+          de: 'Gib kurz vor dem Backen 2 Esslöffel Sprudelwasser in den Pfannkuchenteig — so werden sie besonders locker und luftig.'
+        }
+      },
+      {
+        title: { hr: 'Kako omekšati tvrdi maslac za 2 minute', de: 'Harte Butter in 2 Minuten streichzart machen' },
+        body: {
+          hr: 'Ulij vruću vodu u staklenu čašu, izlij vodu nakon 15 sekundi pa toplu čašu poklopi preko kocke maslaca na tanjuriću.',
+          de: 'Fülle ein Glas kurz mit heißem Wasser, gieße es aus und stülpe das warme Glas für 2 Minuten über das Stück Butter.'
+        }
+      },
+      {
+        title: { hr: 'Savršeno bistra domaća juha', de: 'Kristallklare hausgemachte Brühe kochen' },
+        body: {
+          hr: 'Temeljac uvijek kuhaj na najslabijoj vatri da tek lagano struji — burno ključanje muti juhu i razbija masnoću u sitne kapljice.',
+          de: 'Lasse Brühe immer nur ganz sanft simmern statt sprudelnd zu kochen — so bleibt die Suppe herrlich klar.'
+        }
+      },
+      {
+        title: { hr: 'Da se smeđi šećer ili grožđice ne stvrdnu', de: 'Braunen Zucker dauerhaft weich halten' },
+        body: {
+          hr: 'U staklenku sa smeđim šećerom ubaci krišku svježe jabuke ili komadić kruha — vlaga će ga održati sipkim mjesecima.',
+          de: 'Lege ein Stück Apfel oder Brot mit in das Glas zum braunen Zucker — die leichte Feuchtigkeit hält ihn monatelang locker.'
+        }
+      }
+    ];
 
     // =========================================================================
     // 2. KATEGORIJE I DVOJEZIČNI POPIS NAMIRNICA (HR + DE, BEZ SVINJETINE)
@@ -1624,7 +2064,6 @@
       }
     ];
 
-    // Brzi rječnik za prijevod pojedinačnih namirnica iz HR ID-a u DE ili HR
     const INGREDIENT_LABEL_MAP = {};
     INGREDIENT_CATEGORIES.forEach(cat => {
       cat.items.forEach(item => {
@@ -1716,7 +2155,6 @@
       { id: 'cur-65', title: { hr: 'Knedle sa šljivama ili džemom u krušnim mrvicama', de: 'Kartoffelknödel mit Pflaumenmus in Butterbröseln' }, section: 'sweet', mealTypes: ['rucak', 'slatko'], prepStyle: 'brzo', time: '35 min', kcal: 440, emoji: '🥟', ingredients: ['krumpir', 'brašno', 'jaja', 'maslac', 'džem'] }
     ];
 
-    // Deterministički generator preostalih 435 dvojezičnih recepata (ukupno točno 500 jela, bez svinjetine)
     function buildFull500Catalog() {
       const catalog = [...BASE_CURATED_RECIPES];
       let counter = catalog.length + 1;
@@ -1946,7 +2384,6 @@
         ];
       }
 
-      // HRVATSKI POSTUPAK (5 KORAKA)
       if (recipe.section === 'sweet') {
         if (recipe.prepStyle === 'pecnica') {
           return [
@@ -2097,6 +2534,202 @@
     }
 
     // =========================================================================
+    // 5B. DNEVNI KUHINJSKI KUTAK — AUTOMATSKA 24H ROTACIJA I ODBROJAVANJE
+    // =========================================================================
+    let isDailyCornerCollapsed = false;
+    try {
+      isDailyCornerCollapsed = localStorage.getItem(STORAGE_KEY_DAILY_COLLAPSED) === 'true';
+    } catch (e) {}
+
+    let lastRenderedDayStamp = '';
+    let activeDailyDish = null;
+
+    function getCurrentDayNumber() {
+      const now = new Date();
+      const localMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.floor(localMidnight.getTime() / 86400000);
+    }
+
+    function getLocalDateKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+    }
+
+    function renderDailyCorner() {
+      const dayNum = getCurrentDayNumber();
+      lastRenderedDayStamp = getLocalDateKey();
+
+      // Naslov i oznake odjeljka
+      document.getElementById('lbl-daily-corner-title').textContent = t('dailyCornerTitle');
+      document.getElementById('lbl-daily-24h-badge').textContent = t('daily24hBadge');
+      document.getElementById('lbl-daily-countdown-prefix').textContent = t('dailyCountdownPrefix');
+      document.getElementById('lbl-daily-dish-tag').textContent = t('dailyDishTag');
+      document.getElementById('lbl-open-daily-dish').textContent = t('openDailyDish');
+      document.getElementById('lbl-daily-fact-tag').textContent = t('dailyFactTag');
+      document.getElementById('lbl-daily-hack-tag').textContent = t('dailyHackTag');
+
+      // Formatirani datum za odabrani jezik
+      const locale = currentLang === 'de' ? 'de-DE' : 'hr-HR';
+      const dateStr = new Date().toLocaleDateString(locale, {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      document.getElementById('daily-date-label').textContent = `${t('dailyDatePrefix')} ${dateStr}`;
+
+      // 1) Jelo dana (deterministički odabir iz baze svih recepata svakih 24h)
+      const allPool = getAllRecipes();
+      const dishIndex = ((dayNum * 17) + 5) % allPool.length;
+      activeDailyDish = allPool[dishIndex] || allPool[0];
+      if (activeDailyDish) {
+        document.getElementById('daily-dish-meta').textContent = `⏱️ ${activeDailyDish.time}${activeDailyDish.kcal ? ` • ${activeDailyDish.kcal} kcal` : ''}`;
+        document.getElementById('daily-dish-title').textContent = `${activeDailyDish.emoji || '🍽️'} ${getRecipeTitle(activeDailyDish)}`;
+        const ingsPreview = activeDailyDish.ingredients.map(i => getIngredientDisplayName(i)).join(', ');
+        document.getElementById('daily-dish-ings').textContent = ingsPreview;
+      }
+
+      // 2) Kulinarska zanimljivost dana
+      const factObj = DAILY_FACTS[dayNum % DAILY_FACTS.length];
+      document.getElementById('daily-edition-number').textContent = `#${(dayNum % 365) + 1}`;
+      document.getElementById('daily-fact-title').textContent = factObj.title[currentLang];
+      document.getElementById('daily-fact-body').textContent = factObj.body[currentLang];
+
+      // 3) Trik dana u kuhinji
+      const hackObj = DAILY_HACKS[(dayNum * 3 + 1) % DAILY_HACKS.length];
+      document.getElementById('daily-hack-title').textContent = hackObj.title[currentLang];
+      document.getElementById('daily-hack-body').textContent = hackObj.body[currentLang];
+
+      // Pokretna traka i izmjenični banner (HR / DE)
+      const marqueeItems = currentLang === 'de'
+        ? [
+            '✨ 24h LIVE • Neues Tagesgericht automatisch um Mitternacht',
+            '🍅 Frische Ideen aus deinem Kühlschrank',
+            '🥗 100% ohne Schweinefleisch',
+            '👨‍🍳 Täglich neue Küchentricks'
+          ]
+        : [
+            '✨ 24h LIVE • Novo jelo dana automatski u ponoć',
+            '🍅 Svježe ideje iz frižidera',
+            '🥗 100% bez svinjetine',
+            '👨‍🍳 Novi kuharski trikovi svaki dan'
+          ];
+      const repeated = [...marqueeItems, ...marqueeItems].map(txt => `<span>${txt}</span>`).join('');
+      const marqueeTrack = document.getElementById('daily-marquee-track');
+      if (marqueeTrack) marqueeTrack.innerHTML = repeated;
+
+      renderRotatingBanner();
+
+      // Stanje sažimanja kartica
+      const gridEl = document.getElementById('daily-corner-grid');
+      const toggleBtn = document.getElementById('btn-toggle-daily-corner');
+      if (gridEl) {
+        gridEl.classList.toggle('hidden', isDailyCornerCollapsed);
+      }
+      if (toggleBtn) {
+        toggleBtn.textContent = isDailyCornerCollapsed ? t('dailyShow') : t('dailyHide');
+      }
+    }
+
+    function updateDailyCountdown() {
+      const now = new Date();
+      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+      const diffMs = Math.max(0, nextMidnight - now);
+
+      const totalSec = Math.floor(diffMs / 1000);
+      const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const secs = String(totalSec % 60).padStart(2, '0');
+
+      const timerEl = document.getElementById('daily-countdown-timer');
+      if (timerEl) {
+        timerEl.textContent = `${hrs}:${mins}:${secs}`;
+      }
+
+      const progressEl = document.getElementById('daily-24h-progress');
+      if (progressEl) {
+        const dayMs = 86400000;
+        const pct = Math.min(100, Math.max(0, ((dayMs - diffMs) / dayMs) * 100));
+        progressEl.style.width = `${pct.toFixed(1)}%`;
+      }
+
+      if (lastRenderedDayStamp && lastRenderedDayStamp !== getLocalDateKey()) {
+        renderDailyCorner();
+        renderRotatingBanner();
+        renderRecipes();
+        showToast(t('toasts').dailyUpdated, '📰');
+      }
+    }
+
+    document.getElementById('btn-toggle-daily-corner').addEventListener('click', () => {
+      isDailyCornerCollapsed = !isDailyCornerCollapsed;
+      try {
+        localStorage.setItem(STORAGE_KEY_DAILY_COLLAPSED, isDailyCornerCollapsed ? 'true' : 'false');
+      } catch (e) {}
+      renderDailyCorner();
+    });
+
+    let rotatingBannerIndex = 0;
+    let isBannerPaused = false;
+
+    function getRotatingBanners() {
+      const dishTitle = activeDailyDish ? getRecipeTitle(activeDailyDish) : '';
+      const dayNum = getCurrentDayNumber();
+      const factTitle = DAILY_FACTS[dayNum % DAILY_FACTS.length].title[currentLang];
+      const hackTitle = DAILY_HACKS[(dayNum * 3 + 1) % DAILY_HACKS.length].title[currentLang];
+
+      if (currentLang === 'de') {
+        return [
+          { emoji: '🍽️', text: `Gericht des Tages: ${dishTitle}` },
+          { emoji: '💡', text: `Wissen: ${factTitle}` },
+          { emoji: '👨‍🍳', text: `Küchentrick: ${hackTitle}` }
+        ];
+      }
+      return [
+        { emoji: '🍽️', text: `Jelo dana: ${dishTitle}` },
+        { emoji: '💡', text: `Zanimljivost: ${factTitle}` },
+        { emoji: '👨‍🍳', text: `Trik u kuhinji: ${hackTitle}` }
+      ];
+    }
+
+    function renderRotatingBanner() {
+      const banners = getRotatingBanners();
+      const current = banners[rotatingBannerIndex % banners.length];
+      const bannerEl = document.getElementById('daily-rotating-banner');
+      const emojiEl = document.getElementById('daily-banner-emoji');
+      const textEl = document.getElementById('daily-banner-text');
+      if (!bannerEl || !emojiEl || !textEl || !current) return;
+
+      emojiEl.textContent = current.emoji;
+      textEl.textContent = current.text;
+      bannerEl.classList.remove('banner-swap');
+      void bannerEl.offsetWidth;
+      bannerEl.classList.add('banner-swap');
+    }
+
+    document.getElementById('btn-next-banner').addEventListener('click', () => {
+      rotatingBannerIndex = (rotatingBannerIndex + 1) % 3;
+      renderRotatingBanner();
+    });
+
+    document.getElementById('btn-pause-banner').addEventListener('click', (e) => {
+      isBannerPaused = !isBannerPaused;
+      e.currentTarget.textContent = isBannerPaused ? '▶' : '⏸';
+    });
+
+    setInterval(() => {
+      if (isBannerPaused) return;
+      rotatingBannerIndex = (rotatingBannerIndex + 1) % 3;
+      renderRotatingBanner();
+    }, 5500);
+
+    document.getElementById('btn-open-daily-dish').addEventListener('click', () => {
+      if (activeDailyDish) {
+        openRecipeModal(activeDailyDish);
+      }
+    });
+
+    // =========================================================================
     // 6. POTPUNO AŽURIRANJE CIJELOG SUČELJA PRI PROMJENI JEZIKA (HR <-> DE)
     // =========================================================================
     function applyLanguageToEntireApp() {
@@ -2105,7 +2738,6 @@
         ? 'Was kochen wir heute? — Intelligenter Essensplaner'
         : 'Što kuhati danas? — Pametni planer obroka';
 
-      // Vizualni isticaj aktivnog jezika na gumbu 🌐 🇭🇷 HR | 🇩🇪 DE
       const pillHr = document.getElementById('lang-pill-hr');
       const pillDe = document.getElementById('lang-pill-de');
       if (currentLang === 'hr') {
@@ -2116,7 +2748,6 @@
         pillHr.className = 'px-1.5 py-0.5 rounded-lg text-stone-600 transition-all';
       }
 
-      // Zaglavlje
       document.getElementById('app-title').textContent = t('appTitle');
       document.getElementById('app-subtitle').textContent = t('appSubtitle');
       document.getElementById('lbl-install').textContent = t('install');
@@ -2126,6 +2757,9 @@
       document.getElementById('lbl-surprise').textContent = t('surprise');
       document.getElementById('lbl-add-recipe').textContent = t('addRecipe');
       updateAdminUI();
+
+      // Dnevni kuhinjski kutak
+      renderDailyCorner();
 
       // Lijevi stupac (Frižider)
       document.getElementById('lbl-fridge-title').textContent = t('fridgeTitle');
@@ -2683,7 +3317,6 @@
       }
       document.getElementById('modal-title').textContent = getRecipeTitle(recipe);
 
-      // Sastojci
       const ingList = document.getElementById('modal-ingredients');
       ingList.innerHTML = recipe.ingredients.map(ing => {
         const owned = selectedIngredients.has(ing);
@@ -2700,7 +3333,6 @@
         `;
       }).join('');
 
-      // Koraci pripreme
       const steps = getDetailedSteps(recipe);
       document.getElementById('modal-steps-count').textContent = t('stepsCount')(steps.length);
       const stepsEl = document.getElementById('modal-steps');
@@ -2713,10 +3345,8 @@
         </li>
       `).join('');
 
-      // Savjet kuhara
       document.getElementById('modal-tip-text').textContent = getChefTip(recipe);
 
-      // Gumb za brisanje
       const deleteBtn = document.getElementById('btn-delete-recipe');
       if (recipe.isCustom) {
         deleteBtn.classList.remove('hidden');
@@ -2724,12 +3354,10 @@
         deleteBtn.classList.add('hidden');
       }
 
-      // Favorit i planer
       document.getElementById('modal-fav-icon').textContent = favoriteIds.has(recipe.id) ? '❤️' : '🤍';
       const assignedDayIdx = Object.keys(weeklyPlan).find(d => weeklyPlan[d] === recipe.id) || '';
       document.getElementById('modal-plan-day').value = assignedDayIdx;
 
-      // Tajmer
       if (!timerRunning) {
         const parsedMins = parseInt(recipe.time, 10);
         timerSeconds = (!isNaN(parsedMins) && parsedMins > 0 ? parsedMins : 25) * 60;
@@ -2737,7 +3365,6 @@
         updateTimerDisplays();
       }
 
-      // Kupovina gumb
       const missingCount = recipe.ingredients.filter(i => !selectedIngredients.has(i)).length;
       document.getElementById('btn-add-missing-text').textContent =
         missingCount > 0 && selectedIngredients.size > 0
@@ -2768,6 +3395,7 @@
         } catch (e) {}
         await syncRecipesToCloud();
         closeRecipeModal();
+        renderDailyCorner();
         renderRecipes();
         showToast(t('toasts').recipeDeleted, '🗑️');
       });
@@ -2982,7 +3610,6 @@
         return;
       }
 
-      // Mapiraj unesene sastojke (bilo na HR ili DE) na standardni ID ako postoji
       const reverseMap = {};
       INGREDIENT_CATEGORIES.forEach(cat => {
         cat.items.forEach(item => {
@@ -3026,6 +3653,7 @@
       e.target.reset();
       document.getElementById('new-time').value = '25 min';
       closeAddModal();
+      renderDailyCorner();
       renderRecipes();
       showToast(t('toasts').recipeAdded(titleInput), '✅');
     });
@@ -3224,7 +3852,7 @@
       showToast(t('toasts').addedToShop(added), '🛒');
     });
 
-    // --- TJEDNI PLANER OBROKA (INDEKSI DANA 0..6 RADI AUTOMATSKOG PRIJEVODA) ---
+    // --- TJEDNI PLANER OBROKA ---
     function saveWeeklyPlan() {
       try {
         localStorage.setItem(STORAGE_KEY_PLANNER, JSON.stringify(weeklyPlan));
@@ -3393,67 +4021,70 @@
     document.getElementById('btn-timer-toggle').addEventListener('click', () => {
       if (timerRunning) {
         stopTimer();
-        return;
-      }
-      if (timerSeconds <= 0) timerSeconds = 60;
-      timerRunning = true;
-      updateTimerDisplays();
-
-      timerInterval = setInterval(() => {
-        if (timerSeconds > 0) {
+      } else {
+        if (timerSeconds <= 0) timerSeconds = 60;
+        if (activeModalRecipe) timerRecipeRef = activeModalRecipe;
+        timerRunning = true;
+        updateTimerDisplays();
+        timerInterval = setInterval(() => {
           timerSeconds--;
-          updateTimerDisplays();
-        } else {
-          const doneTitle = timerRecipeRef ? getRecipeTitle(timerRecipeRef) : '';
-          stopTimer();
-          playTimerChime();
-          showToast(t('toasts').timerDone(doneTitle), '⏰');
-        }
-      }, 1000);
-    });
-
-    document.getElementById('btn-timer-plus').addEventListener('click', () => {
-      timerSeconds += 60;
-      updateTimerDisplays();
+          if (timerSeconds <= 0) {
+            timerSeconds = 0;
+            stopTimer();
+            playTimerChime();
+            const dishName = timerRecipeRef ? getRecipeTitle(timerRecipeRef) : '';
+            showToast(t('toasts').timerDone(dishName), '⏰');
+          } else {
+            updateTimerDisplays();
+          }
+        }, 1000);
+      }
     });
 
     document.getElementById('btn-timer-minus').addEventListener('click', () => {
       timerSeconds = Math.max(60, timerSeconds - 60);
       updateTimerDisplays();
     });
-
+    document.getElementById('btn-timer-plus').addEventListener('click', () => {
+      timerSeconds += 60;
+      updateTimerDisplays();
+    });
     document.getElementById('btn-timer-reset').addEventListener('click', () => {
       stopTimer();
       const parsedMins = activeModalRecipe ? parseInt(activeModalRecipe.time, 10) : 25;
       timerSeconds = (!isNaN(parsedMins) && parsedMins > 0 ? parsedMins : 25) * 60;
       updateTimerDisplays();
     });
-
     document.getElementById('btn-floating-timer-stop').addEventListener('click', stopTimer);
 
-    // --- ONLINE BAZA RECEPATA (FIREBASE SYNC) ---
-    function normalizeFirebaseUrl(url) {
-      return url.trim().replace(/\/+$/, '');
+    // --- ONLINE BAZA (FIREBASE SYNC) ---
+    function getNormalizedFirebaseEndpoint() {
+      if (!firebaseDbUrl) return '';
+      const clean = firebaseDbUrl.trim().replace(/\/+$/, '');
+      return `${clean}/custom_recipes.json`;
     }
 
     async function loadRecipesFromCloud() {
-      if (!firebaseDbUrl) return;
+      const endpoint = getNormalizedFirebaseEndpoint();
+      if (!endpoint) return;
       try {
-        const res = await fetch(`${normalizeFirebaseUrl(firebaseDbUrl)}/custom_recipes.json`);
+        const res = await fetch(endpoint);
         if (!res.ok) return;
         const data = await res.json();
         if (Array.isArray(data)) {
           customRecipes = data;
           localStorage.setItem(STORAGE_KEY_RECIPES, JSON.stringify(customRecipes));
+          renderDailyCorner();
           renderRecipes();
         }
       } catch (e) {}
     }
 
     async function syncRecipesToCloud() {
-      if (!firebaseDbUrl) return;
+      const endpoint = getNormalizedFirebaseEndpoint();
+      if (!endpoint) return;
       try {
-        await fetch(`${normalizeFirebaseUrl(firebaseDbUrl)}/custom_recipes.json`, {
+        await fetch(endpoint, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(customRecipes)
@@ -3475,7 +4106,7 @@
 
     document.getElementById('cloud-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      firebaseDbUrl = normalizeFirebaseUrl(document.getElementById('cloud-url-input').value);
+      firebaseDbUrl = document.getElementById('cloud-url-input').value.trim();
       try {
         localStorage.setItem(STORAGE_KEY_CLOUD_URL, firebaseDbUrl);
       } catch (err) {}
@@ -3492,161 +4123,178 @@
         localStorage.removeItem(STORAGE_KEY_CLOUD_URL);
       } catch (err) {}
       cloudModal.classList.add('hidden');
-      showToast(t('toasts').cloudDisconnected, '🔌');
+      showToast(t('toasts').cloudDisconnected, 'ℹ️');
     });
 
-    // --- PWA PODRŠKA ---
+    // =========================================================================
+    // 13. PWA PODRŠKA: IKONA APLIKACIJE, MANIFEST I INSTALACIJA NA MOBITEL
+    // =========================================================================
     let deferredInstallPrompt = null;
 
-    function generateAppIconDataUrl(size) {
+    function generateAppIconDataUrl(size = 512) {
       const canvas = document.createElement('canvas');
       canvas.width = size;
       canvas.height = size;
       const ctx = canvas.getContext('2d');
-      if (!ctx) return '';
 
-      const radius = size * 0.22;
+      const r = size * 0.22;
       ctx.fillStyle = '#4f643b';
       ctx.beginPath();
-      ctx.moveTo(radius, 0);
-      ctx.lineTo(size - radius, 0);
-      ctx.quadraticCurveTo(size, 0, size, radius);
-      ctx.lineTo(size, size - radius);
-      ctx.quadraticCurveTo(size, size, size - radius, size);
-      ctx.lineTo(radius, size);
-      ctx.quadraticCurveTo(0, size, 0, size - radius);
-      ctx.lineTo(0, radius);
-      ctx.quadraticCurveTo(0, 0, radius, 0);
+      ctx.moveTo(r, 0);
+      ctx.lineTo(size - r, 0);
+      ctx.quadraticCurveTo(size, 0, size, r);
+      ctx.lineTo(size, size - r);
+      ctx.quadraticCurveTo(size, size, size - r, size);
+      ctx.lineTo(r, size);
+      ctx.quadraticCurveTo(0, size, 0, size - r);
+      ctx.lineTo(0, r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
       ctx.closePath();
       ctx.fill();
 
-      ctx.fillStyle = '#faf8f5';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.lineWidth = size * 0.03;
       ctx.beginPath();
-      ctx.arc(size * 0.5, size * 0.5, size * 0.34, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = '#344129';
-      ctx.lineWidth = size * 0.065;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(size * 0.72, size * 0.72);
-      ctx.lineTo(size * 0.88, size * 0.88);
+      ctx.arc(size / 2, size / 2, size * 0.36, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(size * 0.48, size * 0.48, size * 0.21, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#f59e0b';
-      ctx.beginPath();
-      ctx.arc(size * 0.5, size * 0.5, size * 0.105, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.font = `${Math.round(size * 0.52)}px serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🍳', size / 2, size * 0.53);
 
       return canvas.toDataURL('image/png');
     }
 
-    function initPWA() {
+    function setupPwaManifestAndIcons() {
       try {
         const icon192 = generateAppIconDataUrl(192);
         const icon512 = generateAppIconDataUrl(512);
 
-        if (icon192) {
-          const previewImg = document.getElementById('pwa-preview-icon');
-          if (previewImg) previewImg.src = icon192;
+        const previewImg = document.getElementById('pwa-preview-icon');
+        if (previewImg) previewImg.src = icon192;
 
-          const appleIcon = document.createElement('link');
-          appleIcon.rel = 'apple-touch-icon';
-          appleIcon.href = icon192;
-          document.head.appendChild(appleIcon);
-
-          const favIcon = document.createElement('link');
-          favIcon.rel = 'icon';
-          favIcon.type = 'image/png';
-          favIcon.href = icon192;
-          document.head.appendChild(favIcon);
-        }
+        const appleIcon = document.createElement('link');
+        appleIcon.rel = 'apple-touch-icon';
+        appleIcon.href = icon192;
+        document.head.appendChild(appleIcon);
 
         const manifestObj = {
           name: 'Što kuhati danas? / Was kochen wir heute?',
           short_name: 'Što kuhati?',
-          description: 'Pametni planer obroka s 500 recepata (HR/DE, 100% bez svinjetine).',
+          description: 'Pametni dvojezični planer obroka s 500 recepata (HR / DE)',
           start_url: window.location.href,
           display: 'standalone',
-          orientation: 'portrait-primary',
           background_color: '#faf8f5',
           theme_color: '#4f643b',
           icons: [
-            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            { src: icon192, sizes: '192x192', type: 'image/png' },
+            { src: icon512, sizes: '512x512', type: 'image/png' }
           ]
         };
 
         const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const manifestUrl = URL.createObjectURL(manifestBlob);
         const manifestLink = document.createElement('link');
         manifestLink.rel = 'manifest';
-        manifestLink.href = manifestUrl;
+        manifestLink.href = URL.createObjectURL(manifestBlob);
         document.head.appendChild(manifestLink);
+
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+          const swCode = `
+            const CACHE_NAME = 'sto-kuhati-offline-v3';
+            self.addEventListener('install', (e) => {
+              self.skipWaiting();
+              e.waitUntil(
+                caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {}))
+              );
+            });
+            self.addEventListener('activate', (e) => {
+              e.waitUntil(self.clients.claim());
+            });
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(
+                fetch(e.request)
+                  .then((res) => {
+                    const copy = res.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy)).catch(() => {});
+                    return res;
+                  })
+                  .catch(() => caches.match(e.request))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
       } catch (e) {}
     }
 
     const pwaModal = document.getElementById('pwa-modal');
-    const btnInstallPwa = document.getElementById('btn-install-pwa');
     const directInstallBox = document.getElementById('pwa-direct-install-box');
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
       directInstallBox.classList.remove('hidden');
-      btnInstallPwa.classList.remove('bg-olive-50', 'text-olive-800', 'border-olive-200');
-      btnInstallPwa.classList.add('bg-olive-600', 'text-white', 'border-olive-600', 'shadow-xs');
     });
 
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
       directInstallBox.classList.add('hidden');
       pwaModal.classList.add('hidden');
-      showToast(t('toasts').pwaInstalled, '🎉');
+      showToast(t('toasts').pwaInstalled, '📲');
     });
 
-    btnInstallPwa.addEventListener('click', () => {
-      const netStatusEl = document.getElementById('pwa-network-status');
-      netStatusEl.textContent = navigator.onLine ? t('pwaOnlineStatus') : t('pwaOfflineStatus');
+    function updateNetworkBadge() {
+      const statusEl = document.getElementById('pwa-network-status');
+      if (!statusEl) return;
+      if (navigator.onLine) {
+        statusEl.textContent = t('pwaOnlineStatus');
+        statusEl.className = 'text-xs font-semibold text-emerald-700';
+      } else {
+        statusEl.textContent = t('pwaOfflineStatus');
+        statusEl.className = 'text-xs font-semibold text-amber-700';
+      }
+    }
+
+    window.addEventListener('online', () => {
+      updateNetworkBadge();
+      showToast(t('toasts').onlineMode, '🟢');
+    });
+    window.addEventListener('offline', () => {
+      updateNetworkBadge();
+      showToast(t('toasts').offlineMode, '🟠');
+    });
+
+    document.getElementById('btn-install-pwa').addEventListener('click', () => {
+      updateNetworkBadge();
       pwaModal.classList.remove('hidden');
     });
-
-    document.getElementById('btn-trigger-native-install').addEventListener('click', async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice;
-      if (choice && choice.outcome === 'accepted') {
-        pwaModal.classList.add('hidden');
-      }
-      deferredInstallPrompt = null;
-      directInstallBox.classList.add('hidden');
-    });
-
     document.getElementById('btn-close-pwa').addEventListener('click', () => pwaModal.classList.add('hidden'));
     document.getElementById('btn-pwa-ok').addEventListener('click', () => pwaModal.classList.add('hidden'));
     pwaModal.addEventListener('click', (e) => {
       if (e.target === pwaModal) pwaModal.classList.add('hidden');
     });
 
-    window.addEventListener('offline', () => {
-      showToast(t('toasts').offlineMode, '📴');
-    });
-    window.addEventListener('online', () => {
-      showToast(t('toasts').onlineMode, '🌐');
+    document.getElementById('btn-trigger-native-install').addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      directInstallBox.classList.add('hidden');
     });
 
     // =========================================================================
-    // 13. POKRETANJE APLIKACIJE
+    // 14. INICIJALNO POKRETANJE APLIKACIJE
     // =========================================================================
-    initPWA();
-    saveFavorites();
     saveShoppingList();
+    saveFavorites();
+    updateSelectedCounter();
+    setupPwaManifestAndIcons();
     applyLanguageToEntireApp();
+    updateDailyCountdown();
+    setInterval(updateDailyCountdown, 1000);
     loadRecipesFromCloud();
   </script>
 </body>
