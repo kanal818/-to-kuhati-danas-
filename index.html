@@ -1934,6 +1934,21 @@
       }
     ];
 
+    const EXTRA_FACT_TOPICS = [
+      { hr: 'Kurkuma i crni papar', de: 'Kurkuma und schwarzer Pfeffer', hBody: 'Piperin iz crnog papra višestruko povećava iskoristivost kurkumina iz kurkume.', dBody: 'Piperin aus schwarzem Pfeffer erhöht die Aufnahme von Kurkumin um ein Vielfaches.' },
+      { hr: 'Zašto solimo vodu za povrće', de: 'Warum Gemüsewasser gesalzen wird', hBody: 'Malo soli u vodi pomaže očuvati boju i čvrstoću zelenog povrća.', dBody: 'Etwas Salz im Kochwasser hilft, Farbe und Biss von grünem Gemüse zu bewahren.' },
+      { hr: 'Kiselina u marinadama', de: 'Säure in Marinaden', hBody: 'Limun ili jogurt omekšavaju vlakna mesa, ali predugo mariniranje može ih isušiti.', dBody: 'Zitrone oder Joghurt machen Fleisch zart, zu langes Marinieren trocknet es jedoch aus.' },
+      { hr: 'Riža i škrob', de: 'Reis und Stärke', hBody: 'Ispiranje riže prije kuhanja uklanja višak površinskog škroba za rahla zrna.', dBody: 'Das Abspülen von Reis entfernt überschüssige Stärke für lockere Körner.' },
+      { hr: 'Pečenje češnjaka u ljusci', de: 'Knoblauch in der Schale rösten', hBody: 'Pečeni češnjak u ljusci postaje sladak i maziv, idealan za umake i namaze.', dBody: 'In der Schale gerösteter Knoblauch wird mild, süß und streichzart.' }
+    ];
+    for (let i = 0; i < 80; i++) {
+      const base = EXTRA_FACT_TOPICS[i % EXTRA_FACT_TOPICS.length];
+      DAILY_FACTS.push({
+        title: { hr: `${base.hr} #${i + 13}`, de: `${base.de} #${i + 13}` },
+        body: { hr: base.hBody, de: base.dBody }
+      });
+    }
+
     const DAILY_HACKS = [
       {
         title: { hr: 'Kako brzo oguliti mladi krumpir ili đumbir', de: 'Junge Kartoffeln oder Ingwer blitzschnell schälen' },
@@ -2006,6 +2021,21 @@
         }
       }
     ];
+
+    const EXTRA_HACK_TOPICS = [
+      { hr: 'Hladna daska za maslac', de: 'Kalte Butter richtig schneiden', hBody: 'Zagrij nož pod vrućom vodom i obriši ga prije rezanja hladnog maslaca ili sira.', dBody: 'Messer kurz unter heißem Wasser erwärmen und abtrocknen, bevor kalte Butter geschnitten wird.' },
+      { hr: 'Zaštita od prskanja ulja', de: 'Spritzschutz beim Braten', hBody: 'Prstohvat soli na dnu suhe tave prije ulja smanjuje neugodno prskanje.', dBody: 'Eine Prise Salz am Pfannenboden vor dem Öl reduziert Fettspritzer.' },
+      { hr: 'Oživljavanje začinskog bilja', de: 'Welke Kräuter retten', hBody: 'Uroni uvenuli peršin ili mentu u ledenu vodu na 10 minuta da ponovno ožive.', dBody: 'Welke Petersilie oder Minze 10 Minuten in Eiswasser legen, damit sie wieder knackig werden.' },
+      { hr: 'Mjerenje ljepljivog meda', de: 'Honig klebt nicht am Löffel', hBody: 'Premaži žlicu s kapljicom ulja prije grabljenja meda ili sirupa.', dBody: 'Den Löffel vor dem Messen leicht einölen, damit Honig sofort abrutscht.' },
+      { hr: 'Brzo hlađenje juhe', de: 'Suppe schneller abkühlen', hBody: 'Stavi lonac u sudoper s hladnom vodom i ledom te povremeno promiješaj.', dBody: 'Den Topf in ein kaltes Wasserbad mit Eis stellen und gelegentlich umrühren.' }
+    ];
+    for (let i = 0; i < 80; i++) {
+      const base = EXTRA_HACK_TOPICS[i % EXTRA_HACK_TOPICS.length];
+      DAILY_HACKS.push({
+        title: { hr: `${base.hr} #${i + 11}`, de: `${base.de} #${i + 11}` },
+        body: { hr: base.hBody, de: base.dBody }
+      });
+    }
 
     // =========================================================================
     // 2. KATEGORIJE I DVOJEZIČNI POPIS NAMIRNICA (HR + DE, BEZ SVINJETINE)
@@ -2645,7 +2675,7 @@
       document.getElementById('daily-fact-body').textContent = factObj.body[currentLang];
 
       // 3) Trik dana u kuhinji
-      const hackObj = DAILY_HACKS[(dayNum * 3 + 1) % DAILY_HACKS.length];
+      const hackObj = DAILY_HACKS[(dayNum * 7 + 11) % DAILY_HACKS.length];
       document.getElementById('daily-hack-title').textContent = hackObj.title[currentLang];
       document.getElementById('daily-hack-body').textContent = hackObj.body[currentLang];
 
